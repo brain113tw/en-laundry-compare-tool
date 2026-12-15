@@ -4,7 +4,7 @@
 
 [線上入口](https://brain113tw.github.io/en-laundry-compare-tool/) · [沂恩精緻洗衣坊](https://www.laundry.com.tw/) · [GitHub / Star](https://github.com/brain113tw/en-laundry-compare-tool)
 
-> 線上版本以維護者最後部署為準。本交付包不會自動更新 GitHub；請將解壓縮內容上傳至原專案。
+需要客製化工具或網站？歡迎聯絡 [brain113tw](https://github.com/brain113tw)。
 
 ![工具箱操作介面（合成示意素材，非客戶照片）](docs/screenshots/toolbox.webp)
 
@@ -116,8 +116,33 @@ HEIC／HEIF 在 Safari 17 以上由瀏覽器自己解碼。其他瀏覽器使用
 
 技術參考：[Canvas 輸出](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob) · [localStorage 行為](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) · [Pointer Capture](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture)
 
+## 授權
+
+本專案作者自己的程式與文件以 [MIT License](LICENSE) 授權（Copyright © 2026 Chiang Chiawei）。`vendor/` 裡的第三方元件維持各自原有授權，不會因為這份 MIT 而改授權；其中 libheif-js 為 LGPL-3.0，全文見 [vendor/LICENSE-libheif-js.txt](vendor/LICENSE-libheif-js.txt)，說明見 [第三方元件聲明](vendor/THIRD_PARTY_NOTICES.md)。
+
 ---
 
 > 希望這個工具能幫助相關產業的各位節省時間，把省下的時間留給家人，也留給自己喜歡的事情。
 
 沂恩精緻洗衣坊 · 歡迎在 GitHub 專案按下 ⭐ Star。
+
+## English
+
+A browser-only before/after photo tool and image toolbox for a laundry shop. Photos stay in the browser: no Python app, no backend, and no external API.
+
+**Live demo:** [brain113tw.github.io/en-laundry-compare-tool](https://brain113tw.github.io/en-laundry-compare-tool/)
+
+**Features**
+
+- Before/after compare, titles, and Facebook / Instagram ratio previews
+- Toolbox for one photo or a checked batch: resize, crop, rotate, watermark, privacy mask, marks, and ZIP export
+- iPhone HEIC in Chrome and Edge through a sandboxed decoder in `vendor/`; Safari 17 and later uses the browser
+- Save and reopen a project file, with a warning when work has not been exported yet
+
+**Run locally**
+
+Open `index.html` in Chrome or Edge. Nothing to install, and no local server. Keep the `vendor/` folder next to the HTML to add HEIC photos in Chrome or Edge.
+
+Code and docs by Chiang Chiawei are under the [MIT License](LICENSE) (2026). Components in `vendor/` keep their own licenses; libheif-js is LGPL-3.0.
+
+Need a custom tool or website? Get in touch: [brain113tw](https://github.com/brain113tw).
