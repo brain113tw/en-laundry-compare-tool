@@ -26,6 +26,12 @@ Pages 保持原本 `main / (root)` 設定，本包有 `.nojekyll`。等待對應
 
 GitHub Pages 官方發布來源說明：https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
+## v6.3 新增的檔案
+
+除了 `index.html` 與 `vendor`，v6.3 還有 `manifest.webmanifest`、`sw.js`、`icons/`（兩張圖示），請一併上傳到根目錄。少了它們工具照常使用，只是不能安裝成 App、也沒有離線快取（瀏覽器主控台可能出現 sw.js 找不到的訊息，不影響功能）。
+
+更新後若手機仍顯示舊版，關閉所有分頁再開一次；離線快取採「有網路先抓新版」，通常重新整理一次就會更新。
+
 ## 哪個 HTML 要開
 
 - `index.html`：正式主入口。

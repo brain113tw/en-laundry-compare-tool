@@ -1,0 +1,286 @@
+{
+ "total": 56,
+ "passed": 56,
+ "results": [
+  {
+   "test": "Starts without JS errors",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "Default labels are Chinese",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "No English section headings left in the main workspace",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Label quick button BEFORE / AFTER",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Label quick button 清洗前 / 清洗後",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Label quick button 洗前 / 洗後",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Label change is undoable",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "QR decodes: https://www.laundry.com.tw/",
+   "passed": true,
+   "detail": "https://www.laundry.com.tw/"
+  },
+  {
+   "test": "QR decodes: https://a.co",
+   "passed": true,
+   "detail": "https://a.co"
+  },
+  {
+   "test": "QR decodes: https://www.laundry.com.tw/products/clothes-care",
+   "passed": true,
+   "detail": "https://www.laundry.com.tw/products/clothes-care-guide?id=12345&ref=fb"
+  },
+  {
+   "test": "QR decodes: https://www.laundry.com.tw/路/測試",
+   "passed": true,
+   "detail": "https://www.laundry.com.tw/路/測試"
+  },
+  {
+   "test": "QR too long returns null",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "QR in the rendered output decodes to the shop URL",
+   "passed": true,
+   "detail": "https://www.laundry.com.tw/"
+  },
+  {
+   "test": "QR with a non-http URL draws nothing",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "QR corner option moves the code",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Subject detection finds both subjects",
+   "passed": true,
+   "detail": "[{'cx': 0.50390625, 'cy': 0.528125, 'w': 0.7109375, 'h': 0.55625}, {'cx': 0.5625, 'cy': 0.60625, 'w': 0.3125, 'h': 0.3125}]"
+  },
+  {
+   "test": "Auto-align gives both photos a transform",
+   "passed": true,
+   "detail": "{\"before\":{\"scale\":132.2,\"x\":-0.5,\"y\":-3.7,\"rotation\":0},\"after\":{\"scale\":235.4,\"x\":-14.7,\"y\":-25,\"rotation\":0}}"
+  },
+  {
+   "test": "Auto-align: subjects end up the same height (±6%)",
+   "passed": true,
+   "detail": "(np.int64(777), np.int64(781))"
+  },
+  {
+   "test": "Auto-align: subjects share the same vertical centre (±4% of height)",
+   "passed": true,
+   "detail": "(np.float64(388.5), np.float64(390.5))"
+  },
+  {
+   "test": "Auto-align is undoable",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Auto-align refuses rotated photos with a message",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Large exposure gap shows a plain-language hint",
+   "passed": true,
+   "detail": "洗前約 55、洗後約 80（0–100），兩張光線差很多，會影響對比是否公平。建議用同一光源、同一角度重拍；也可勾選右側「拍攝光線一致」。"
+  },
+  {
+   "test": "Exposure match narrows the brightness gap but not completely (capped)",
+   "passed": true,
+   "detail": "(108.1, 62.3)"
+  },
+  {
+   "test": "Exposure match off restores the original pixels",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Slider view opens and editor hides",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Moving the slider changes the picture",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Dragging on the canvas moves the divider",
+   "passed": true,
+   "detail": "20"
+  },
+  {
+   "test": "Back to the editor from the slider",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Caption fills the title and writes a post text",
+   "passed": true,
+   "detail": "【洗前洗後】球鞋除臭保養案例\n左邊是洗前、右邊是洗後。\n處理方式：除臭保養（依材"
+  },
+  {
+   "test": "Caption text has none of the banned claim words",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Caption copy reaches the clipboard",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Copy image puts a PNG on the clipboard",
+   "passed": true,
+   "detail": "['image/png']"
+  },
+  {
+   "test": "Share sends a JPG file to the share sheet",
+   "passed": true,
+   "detail": "{'n': 'a_before_compare.jpg', 't': 'image/jpeg', 's': 132957}"
+  },
+  {
+   "test": "Share button is hidden when the browser has no Web Share",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Ctrl+V of an image adds a photo with a readable name",
+   "passed": true,
+   "detail": "['貼上_20261215_233657_1.png']"
+  },
+  {
+   "test": "Pasting plain text is left alone",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Pasting while typing in a text box is left alone",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Pair by order makes 2 batch cases (1→2, 3→4)",
+   "passed": true,
+   "detail": "[['IMG_0001.png', 'IMG_0002.png'], ['IMG_0003.png', 'IMG_0004.png']]"
+  },
+  {
+   "test": "A second pass has nothing left to pair",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Reload brings back watermark and label colour",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Reload does not bring back the title",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Undo is empty right after the settings are restored",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Turning memory off deletes the stored settings",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "With memory off nothing is stored",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Reset restores the defaults",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "A corrupt stored setting is ignored",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "An old settings file keeps its BEFORE / AFTER text and gets defaults for new fields",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "A favourite saved by v6.2 is still listed",
+   "passed": true,
+   "detail": "舊版型\n1080×1080 · custom · #ffffff\n套用\n刪除"
+  },
+  {
+   "test": "Service worker registers over http",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Manifest has Chinese name, standalone display and icons",
+   "passed": true,
+   "detail": "沂恩對比圖管理器"
+  },
+  {
+   "test": "Offline reload still shows the tool",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "No request leaves the local server",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "Mobile: the preview canvas starts within the first screen",
+   "passed": true,
+   "detail": "476"
+  },
+  {
+   "test": "Mobile: no horizontal scrolling",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Mobile: header buttons are tall enough to tap",
+   "passed": true,
+   "detail": "0"
+  },
+  {
+   "test": "No unhandled JS errors in the whole run",
+   "passed": true,
+   "detail": "[]"
+  }
+ ]
+}

@@ -45,8 +45,8 @@ pinned = re.search(r"version: '([\d.]+)', file: '([^']+)', sha256: '([0-9a-f]{64
 record('The bundled library is the pinned, unmodified libheif-js build', hashlib.sha256(blocks[0][1].encode('utf-8')).hexdigest() == pinned.group(3), pinned.group(1))
 main_policy = re.findall(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)">', index_html)[0]
 directives = {d.split()[0]: d.split()[1:] for d in main_policy.split(';') if d.strip()}
-record('The main page gained only the permission to frame its own decoder page',
-       directives['frame-src'] == ["'self'"] and directives['default-src'] == ["'none'"] and directives['connect-src'] == ["'none'"] and directives['worker-src'] == ["'none'"]
+record('The main page gained only the permissions to frame its own decoder page and to register its own offline worker (v6.3)',
+       directives['frame-src'] == ["'self'"] and directives['default-src'] == ["'none'"] and directives['connect-src'] == ["'none'"] and directives['worker-src'] == ["'self'"] and directives['manifest-src'] == ["'self'"]
        and directives['object-src'] == ["'none'"] and all(s.startswith("'sha256-") for s in directives['script-src']) and 'eval' not in main_policy, main_policy[:60])
 notices = root / 'vendor' / 'THIRD_PARTY_NOTICES.md'
 licence = root / 'vendor' / 'LICENSE-libheif-js.txt'
@@ -60,6 +60,8 @@ site = work / 'site'                                   # the tool with its vendo
 (site / 'vendor').mkdir(parents=True)
 shutil.copy(root / 'index.html', site / 'index.html')
 shutil.copy(root / 'vendor' / 'heic-decoder.html', site / 'vendor' / 'heic-decoder.html')
+shutil.copy(root / 'sw.js', site / 'sw.js')                       # v6.3: a normal deployment carries the offline worker next to index.html
+shutil.copy(root / 'manifest.webmanifest', site / 'manifest.webmanifest')
 for folder in ('lone', 'lone_web'):                    # index.html copied somewhere on its own: opened from disk, and on a web server
     (work / folder).mkdir()
     shutil.copy(root / 'index.html', work / folder / 'index.html')
