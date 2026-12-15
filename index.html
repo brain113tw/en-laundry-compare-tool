@@ -8,8 +8,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="description" content="沂恩洗前洗後對比圖工具。照片在瀏覽器處理，支援 WEBP、PNG、SVG、批次和慣用版型。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YOgUP7TtainwlP16RKYRMnojI36Q70Cf0YgF+8J1dZU=' 'sha256-BEkjZxOY28wEdw9IkdgWBdJU3cZGclspbiFhhEtbfKI=' 'sha256-u1eZmfGiHznyqKygJo9/2RXFQGTnxyDdED6eg0UBW6U='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'self'; worker-src 'self'; media-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-<title>沂恩對比圖管理器 v6.3｜批次與安全區</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fbMo0jTaYxwUwSQfvLIxwGRTSI0aWbNaSo2kt+6+Z60=' 'sha256-BEkjZxOY28wEdw9IkdgWBdJU3cZGclspbiFhhEtbfKI=' 'sha256-4lqtdi9fgbOED2wgtxUA9NDesnxIjfi5pe8wqv83tVc=' 'sha256-3WKwcIqoStpQtiwTyJVkjEfCrSU5naJ6YFZ4zVlPlLY='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'self'; worker-src 'self'; media-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>沂恩對比圖管理器 v6.4｜批次與安全區</title>
 <style>
 :root{--bg:#edf1f3;--panel:#fff;--ink:#22332f;--muted:#657773;--line:#dce5e1;--green:#126750;--pale:#ecf5f0;--gold:#a77028;--amber:#fff4df;--red:#a63e34;--shadow:0 10px 30px #16352912}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI","Microsoft JhengHei",system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:8px 12px;white-space:nowrap}button:hover{background:var(--pale);border-color:#a5cbb9}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--green);border-color:var(--green);color:#fff}button.primary:hover{background:#0b5340}button.danger{color:var(--red)}input,select{max-width:100%;min-width:0;border:1px solid #ccd8d1;border-radius:7px;background:#fff;padding:7px 8px;color:var(--ink)}input[type=number]{width:100%}input[type=range]{padding:0;width:100%;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green);width:16px;height:16px;flex-shrink:0}input[type=color]{width:100%;height:35px;padding:3px}input:focus,select:focus,button:focus-visible{outline:2px solid #3d9a77;outline-offset:2px}button.small{font-size:12px;padding:5px 9px}h2,h3,p{margin:0}h2{font-size:16px}h3{font-size:13px;margin:0 0 10px}.subtle{font-size:12px;color:var(--muted)}.rowflex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1;min-width:0}.pill{display:inline-block;background:var(--pale);color:var(--green);font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px}.tiny{font-size:11px}.app{height:100vh;height:100dvh;min-height:550px;display:flex;flex-direction:column}.top{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.mark{display:grid;place-items:center;background:var(--green);color:white;border-radius:10px;width:39px;height:39px;font-weight:700;letter-spacing:1px;font-size:13px}.brand{font-weight:700;font-size:16px}.brand small{display:block;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:1px}.top .actions{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:258px minmax(280px,1fr) 326px;flex:1;min-height:0}.library{position:relative;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}.tabs{display:flex;gap:5px;padding:12px;border-bottom:1px solid var(--line)}.tabs button{flex:1;border-color:transparent;background:transparent;font-size:13px}.tabs button.active{background:var(--pale);border-color:#d1e8db;color:var(--green);font-weight:700}.libpane{display:none;flex:1;flex-direction:column;min-height:0}.libpane.active{display:flex}.libhead{padding:12px;display:grid;gap:9px}.drop{padding:15px 8px;border:1.5px dashed #abc5b9;border-radius:10px;text-align:center;color:var(--green);background:#f8fbf9;font-size:12px}.dragover{outline:3px solid #21956c;outline-offset:-3px;background:#e7f7ed!important}.library.drop-active{outline:3px solid #21956c;outline-offset:-3px;background:#eef9f3!important}.library.drop-active .drop{background:#dff4e8;border-color:#21956c}.drop-mask{display:none;position:absolute;inset:0;z-index:50;background:#0d6b4f22;border:3px dashed #0d6b4f;pointer-events:none;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#0d6b4f}.library.drop-active .drop-mask{display:flex}.scroll{overflow:auto;min-height:0;flex:1;padding:0 8px 12px}.file{padding:9px 7px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:9px;border:1px solid transparent;border-radius:9px;margin:3px 0}.file:hover{background:#f5f8f6}.file.selected{background:var(--pale);border-color:#b3d2c3}.file img{width:52px;height:58px;object-fit:cover;border-radius:6px;background:#e9eeec}.fname{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fmeta{font-size:10px;color:var(--muted);margin:2px 0 5px}.file-actions{display:flex;gap:5px}.file-actions button{padding:2px 7px;font-size:11px}.file-actions .chosen{background:var(--green);color:white}.libfoot{padding:12px;border-top:1px solid var(--line)}.libfoot.projbar{border-top:0;padding-top:0}.empty{color:var(--muted);font-size:12px;padding:24px 12px;text-align:center;line-height:1.9}.case{border:1px solid var(--line);padding:10px;border-radius:9px;margin:6px 2px}.case.active{border-color:var(--green);box-shadow:inset 3px 0 var(--green);background:#f8fcfa}.case-title{font-size:12px;font-weight:600;word-break:break-all}.case-names{font-size:10px;color:var(--muted);word-break:break-all;margin:6px 0}.check{display:flex;align-items:center;gap:7px;font-size:12px}.workspace{min-width:0;min-height:0;overflow:auto}.workspace-header{padding:14px 18px;background:#f9fbfa;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}.workspace-header .rowflex{gap:10px}.worktabs{display:flex;gap:6px}.worktabs button.active{background:var(--ink);color:white;border-color:var(--ink)}.editor-section{padding:16px 18px}.stage{min-height:290px;display:flex;align-items:center;justify-content:center;padding:18px;background:repeating-conic-gradient(#e4eae7 0% 25%,#e8eeeb 0% 50%) 50% / 18px 18px;border:1px solid #d3ddd7;border-radius:12px}.preview-wrap{position:relative;box-shadow:var(--shadow);line-height:0;flex-shrink:0;background:#fff;max-width:100%}#preview{display:block;width:100%;height:100%}#overlay{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#overlay.moving{cursor:grabbing}.stagehint{font-size:11px;color:var(--muted);padding:8px 1px}.source-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:7px}.source-card{border:1px solid var(--line);border-radius:9px;background:#fff;padding:11px;font-size:12px;overflow:hidden}.source-card b{display:block;color:var(--green);font-size:11px;margin-bottom:3px}.source-card span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.source-card small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.notice{background:var(--amber);border:1px solid #efdab4;color:#78551c;padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.6;margin-top:10px}.notice:empty{display:none}.info-strip{border-radius:10px;border:1px solid var(--line);background:white;padding:12px 14px;margin-top:12px}.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.sizes>div{background:#f6f9f7;border-radius:7px;padding:8px;text-align:center}.sizes small{display:block;font-size:10px;letter-spacing:.6px;color:var(--muted)}.sizes strong{font-size:13px}.calc-detail{margin-top:7px;font-size:10px;color:var(--muted);overflow-wrap:anywhere}.social-section{padding:16px 18px}.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.social-card{background:white;border:1px solid var(--line);border-radius:11px;padding:12px}.social-card h3{font-size:12px;margin-bottom:8px}.social-display{height:220px;display:flex;align-items:center;justify-content:center;background:#f4f6f5;border:1px solid #e1e8e4;border-radius:6px;overflow:hidden}.social-display canvas{max-width:100%;max-height:100%;width:auto;height:auto;display:block}.social-meta{min-height:36px;font-size:11px;color:var(--muted);padding-top:8px}.social-card button{margin-top:7px}.settings{border-left:1px solid var(--line);background:white;overflow:auto;padding:0 15px 18px}.settings details{border-bottom:1px solid var(--line);padding:14px 0}.settings summary{list-style:none;font-weight:700;font-size:13px;cursor:pointer}.settings summary:after{content:'+';float:right;color:#769286}.settings details[open] summary:after{content:'−'}.settings .content{padding-top:11px}.formrow{display:grid;grid-template-columns:minmax(0,1fr) 145px;align-items:center;gap:8px;margin:8px 0}.formrow label{font-size:12px}.formrow input[type=text],.formrow select{width:100%;font-size:12px}.formrow.double{grid-template-columns:1fr 1fr}.formrow.double label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.presets button{padding:5px 4px;font-size:11px}.adjust-card{margin-top:10px;background:#f7faf8;border:1px solid #e0ebe5;border-radius:8px;padding:10px}.favorite-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;background:#f8fbf9;padding:7px}.favorite-item .favname{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.favorite-item .favmeta{font-size:10px;color:var(--muted);margin-top:2px}.adjust-card .formrow{grid-template-columns:1fr 105px}.help{font-size:11px;color:var(--muted);line-height:1.6;margin-top:7px}.range-readout{text-align:right;color:var(--green);font-size:11px}.footer{display:flex;align-items:center;gap:10px;min-height:32px;padding:5px 15px;background:#fff;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}#status{flex:1;overflow-wrap:anywhere}#status.error{color:var(--red)}.footer .local{white-space:nowrap}.hidden{display:none!important}#log{font:11px/1.6 "Microsoft JhengHei",sans-serif;white-space:pre-wrap;word-break:break-all;max-height:160px;overflow:auto;background:#f5f8f6;border-radius:7px;padding:9px;margin:8px 0 0}.progress{height:5px;background:#dcece4;border-radius:9px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--green);width:0}.v5-label{font-size:10px;letter-spacing:1px;color:var(--green);font-weight:700}.keyhint{font-family:monospace;background:#f0f5f2;border:1px solid #dce7e0;border-radius:4px;padding:1px 4px}#confirmClear{display:none}.touchbar{display:none}.settings-heading{padding-top:16px;font-size:11px;letter-spacing:1px;color:var(--muted)}
@@ -55,8 +55,8 @@ body.tool-open{overflow:hidden}body.tool-open>.app{visibility:hidden}
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="mark" aria-hidden="true">EN</div><div><div class="brand">沂恩對比圖管理器 <span class="pill">v6.3</span></div><small class="subtle">案例素材・批次製作・裁切檢查</small></div><div class="actions"><button id="toolboxOpen" class="primary">圖片工具箱・單張 / 批次</button><button id="pickFiles">＋ 加入照片</button><button id="pickFolder">加入資料夾</button><button id="undoBtn" title="Ctrl+Z">↶ 上一步</button><button id="redoBtn" title="Ctrl+Y">↷ 下一步</button><button id="exportSettings">匯出設定</button><button id="importSettings">匯入設定</button><button class="primary export" data-format="webp" id="exportWebp">輸出 WEBP</button><button class="export" data-format="png" id="exportPng">PNG</button><button class="export" data-format="svg" id="exportSvg">SVG</button></div><input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.webp,.bmp,.gif" hidden><input type="file" id="folderInput" webkitdirectory directory multiple hidden><input type="file" id="settingsInput" accept="application/json,.json" hidden><input type="file" id="projectInput" accept=".enproj,.zip" hidden></header>
-<nav class="supportbar" aria-label="工具連結"><span>v6.3 單張 / 批次工具箱・本機處理</span><div><a href="https://github.com/brain113tw/en-laundry-compare-tool" target="_blank" rel="noopener noreferrer">☆ GitHub Star</a><a href="https://www.laundry.com.tw/" target="_blank" rel="noopener noreferrer">沂恩正式網站</a><a href="docs/USER_GUIDE.html" target="_blank" rel="noopener noreferrer">使用說明／列印</a></div></nav>
+<header class="top"><div class="mark" aria-hidden="true">EN</div><div><div class="brand">沂恩對比圖管理器 <span class="pill">v6.4</span></div><small class="subtle">案例素材・批次製作・裁切檢查</small></div><div class="actions"><button id="toolboxOpen" class="primary">圖片工具箱・單張 / 批次</button><button id="pickFiles">＋ 加入照片</button><button id="pickFolder">加入資料夾</button><button id="undoBtn" title="Ctrl+Z">↶ 上一步</button><button id="redoBtn" title="Ctrl+Y">↷ 下一步</button><button id="exportSettings">匯出設定</button><button id="importSettings">匯入設定</button><button class="primary export" data-format="webp" id="exportWebp">輸出 WEBP</button><button class="export" data-format="png" id="exportPng">PNG</button><button class="export" data-format="svg" id="exportSvg">SVG</button></div><input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.webp,.bmp,.gif" hidden><input type="file" id="folderInput" webkitdirectory directory multiple hidden><input type="file" id="settingsInput" accept="application/json,.json" hidden><input type="file" id="projectInput" accept=".enproj,.zip" hidden></header>
+<nav class="supportbar" aria-label="工具連結"><span>v6.4 單張 / 批次工具箱・本機處理</span><div><a href="https://github.com/brain113tw/en-laundry-compare-tool" target="_blank" rel="noopener noreferrer">☆ GitHub Star</a><a href="https://www.laundry.com.tw/" target="_blank" rel="noopener noreferrer">沂恩正式網站</a><a href="docs/USER_GUIDE.html" target="_blank" rel="noopener noreferrer">使用說明／列印</a></div></nav>
 <main class="layout">
 <aside class="library"><div class="drop-mask">放開滑鼠即可加入照片 / 資料夾</div>
 <div class="tabs"><button id="photosTab" class="active">照片 <span id="fileCount">0</span></button><button id="casesTab">批次 <span id="caseCount">0</span></button></div>
@@ -112,13 +112,13 @@ body.tool-open{overflow:hidden}body.tool-open>.app{visibility:hidden}
 <input id="favoritesInput" type="file" accept="application/json,.json" hidden>
 <label class="check" style="margin-top:10px"><input id="rememberCfg" type="checkbox">記住我上次的設定（只存在這台電腦；標題與日期不記）</label><div class="rowflex" style="margin:6px 0"><button id="resetCfg" class="small" type="button">還原為預設設定</button></div><p class="storage-note" id="storageNote" role="status"></p><p class="help">慣用版型優先儲存在這台電腦目前瀏覽器的本機儲存空間。若清除瀏覽器資料，可能會消失；重要版型可另外匯出 JSON 備份。</p>
 </div></details>
-<details open><summary>06　加值功能：光線・店家 QR</summary><div class="content"><label class="check"><input id="matchLight" data-field="matchLight" type="checkbox">拍攝光線一致（只修正兩張照片的曝光差）</label><p class="help" id="lightInfo"></p><p class="help">只把兩張照片的整體亮度拉到相近，用來抵消拍攝時光線不同，調整幅度約 ±20%。請不要拿來讓洗後看起來比實際乾淨。</p><label class="check" style="margin-top:10px"><input id="showQR" data-field="showQR" type="checkbox">在成品角落加上店家 QR（掃了前往網站）</label><div class="formrow"><label for="qrUrl">QR 網址</label><input id="qrUrl" data-field="qrUrl" type="text" maxlength="60" value="https://www.laundry.com.tw/"></div><div class="formrow"><label for="qrCorner">QR 位置</label><select id="qrCorner" data-field="qrCorner"><option value="br">右下</option><option value="bl">左下</option><option value="tr">右上</option><option value="tl">左上</option></select></div><div class="formrow"><label for="qrSize">QR 大小（占畫布寬 %）</label><input id="qrSize" data-field="qrSize" type="number" min="8" max="30" value="12"></div><p class="help">網址要以 http:// 或 https:// 開頭，上限 60 字元。QR 會出現在預覽與所有輸出（含批次），並蓋住照片一角，請選不影響主體的角落。輸出後建議用手機掃一次確認。</p></div></details> <details open><summary>07　標題與貼文文案建議</summary><div class="content"><div class="formrow"><label for="capItem">品項</label><select id="capItem"></select></div><div class="formrow"><label for="capTreat">處理方式</label><select id="capTreat"></select></div><div class="rowflex" style="margin:8px 0"><button id="capUse" class="small primary" type="button">填入標題並產生文案</button><button id="capCopy" class="small" type="button">複製文案</button></div><textarea id="capText" rows="8" style="width:100%;border:1px solid #ccd8d1;border-radius:7px;padding:8px;font:inherit" aria-label="貼文文案建議" placeholder="按「填入標題並產生文案」後，這裡會出現可直接貼到 FB / IG / LINE 的文字，可再自行修改。"></textarea><p class="help">文案由本機範本組成，不會上網。請依實際案例修改，並避免寫出無法證明的效果。</p></div></details> <details><summary>操作紀錄 / 限制</summary><div class="content"><p class="help">照片與批次清單只在這個分頁暫存，關閉或重新整理不保留；要保留進度請按照片清單下方的「儲存專案檔」，下次用「開啟專案檔」接續。慣用版型不含照片。資料夾不會被改名、覆寫或刪除。支援 JPEG / PNG / WEBP / BMP；GIF 固定載入時的一幀。HEIC／HEIF：Safari 17 以上直接解碼；其他瀏覽器改用隨附的解碼元件（vendor 資料夾需和這個 HTML 放在一起），每張約 1 秒到數秒，Display P3 的照片會換算成 sRGB。解碼元件是 libheif（LGPL-3.0），授權說明在 vendor 資料夾。</p><pre id="log">準備就緒。</pre></div></details>
+<details open><summary>06　加值功能：光線・店家 QR</summary><div class="content"><label class="check"><input id="matchLight" data-field="matchLight" type="checkbox">拍攝光線一致（只修正兩張照片的曝光差）</label><p class="help" id="lightInfo"></p><p class="help">只把兩張照片的整體亮度拉到相近，用來抵消拍攝時光線不同，調整幅度約 ±20%。請不要拿來讓洗後看起來比實際乾淨。</p><label class="check" style="margin-top:10px"><input id="showQR" data-field="showQR" type="checkbox">在成品角落加上店家 QR（掃了前往網站）</label><div class="formrow"><label for="qrUrl">QR 網址</label><input id="qrUrl" data-field="qrUrl" type="text" maxlength="60" value="https://www.laundry.com.tw/"></div><div class="formrow"><label for="qrCorner">QR 位置</label><select id="qrCorner" data-field="qrCorner"><option value="br">右下</option><option value="bl">左下</option><option value="tr">右上</option><option value="tl">左上</option></select></div><div class="formrow"><label for="qrSize">QR 大小（占畫布寬 %）</label><input id="qrSize" data-field="qrSize" type="number" min="8" max="30" value="12"></div><p class="help">網址要以 http:// 或 https:// 開頭，上限 60 字元。QR 會出現在預覽與所有輸出（含批次），並蓋住照片一角，請選不影響主體的角落。輸出後建議用手機掃一次確認。</p></div></details> <details open><summary>07　標題與貼文文案建議</summary><div class="content"><div class="formrow"><label for="capItem">品項</label><select id="capItem"></select></div><div class="formrow"><label for="capTreat">處理方式</label><select id="capTreat"></select></div><div class="rowflex" style="margin:8px 0"><button id="capUse" class="small primary" type="button">填入標題並產生文案</button><button id="capCopy" class="small" type="button">複製文案</button></div><textarea id="capText" rows="8" style="width:100%;border:1px solid #ccd8d1;border-radius:7px;padding:8px;font:inherit" aria-label="貼文文案建議" placeholder="按「填入標題並產生文案」後，這裡會出現可直接貼到 FB / IG / LINE 的文字，可再自行修改。"></textarea><p class="help">文案由本機範本組成，不會上網。請依實際案例修改，並避免寫出無法證明的效果。</p></div></details> <details open><summary>08　圈出污漬放大（自己圈，自動放大）</summary><div class="content"><div class="rowflex"><button id="callMode" class="small" type="button">開始圈選污漬</button><button id="callClear" class="small danger" type="button">清除全部放大圈</button></div><p class="help">按「開始圈選污漬」後，在洗前或洗後的照片上按住拖曳，圈出污漬（手機用手指）。工具會在角落放一個放大圖，並在原位畫圈、用同色虛線連起來。洗前的圈是橘色、洗後是藍色；每張照片最多 3 個。</p><div id="callList" style="display:grid;gap:6px;margin:8px 0"></div><div class="formrow"><label for="callZoom">放大倍率 <output id="callZoomOut">3.0 倍</output></label><input id="callZoom" type="range" min="2" max="4" step="0.1" value="3"></div><div class="formrow"><label for="callCorner">放大圖位置</label><select id="callCorner"><option value="br">右下</option><option value="bl">左下</option><option value="tr">右上</option><option value="tl">左上</option></select></div><label class="check"><input id="callLabelOn" type="checkbox" checked>放大圖下方顯示小標籤</label><div class="formrow"><label for="callLabel">標籤文字</label><input id="callLabel" type="text" maxlength="12" value="放大"></div><p class="help">放大圖會出現在預覽與所有輸出（含批次、WEBP / PNG / SVG）。圈選的位置跟著照片走：移動、縮放、旋轉照片時，圈也會跟著移動。</p></div></details> <details><summary>操作紀錄 / 限制</summary><div class="content"><p class="help">照片與批次清單只在這個分頁暫存，關閉或重新整理不保留；要保留進度請按照片清單下方的「儲存專案檔」，下次用「開啟專案檔」接續。慣用版型不含照片。資料夾不會被改名、覆寫或刪除。支援 JPEG / PNG / WEBP / BMP；GIF 固定載入時的一幀。HEIC／HEIF：Safari 17 以上直接解碼；其他瀏覽器改用隨附的解碼元件（vendor 資料夾需和這個 HTML 放在一起），每張約 1 秒到數秒，Display P3 的照片會換算成 sRGB。解碼元件是 libheif（LGPL-3.0），授權說明在 vendor 資料夾。</p><pre id="log">準備就緒。</pre></div></details>
 </aside>
 </main><footer class="footer"><span class="pill">● 本機處理</span><span id="status" role="status" aria-live="polite">加入兩張照片即可開始；不需要 Python 或安裝套件。</span><span class="local">不傳照片・不修改原圖</span><div class="mission">希望這個工具能幫助相關產業的各位節省時間，把省下的時間留給家人，也留給自己喜歡的事情。</div></footer>
 </div>
 
 <section id="tbApp" class="hidden" role="dialog" aria-modal="true" aria-label="沂恩圖片工具箱">
-<header class="tb-header"><div class="tb-brand"><span class="tb-monogram">EN</span><div><strong>沂恩圖片工具箱 <span class="pill">v6.3</span></strong><small>單機處理 · 原圖不變 · 單張與批次</small></div></div><div class="tb-top-actions">
+<header class="tb-header"><div class="tb-brand"><span class="tb-monogram">EN</span><div><strong>沂恩圖片工具箱 <span class="pill">v6.4</span></strong><small>單機處理 · 原圖不變 · 單張與批次</small></div></div><div class="tb-top-actions">
 <button id="tbBack">← 回對比工作區</button><button id="tbPick">＋ 加入照片</button><button id="tbFolder">加入資料夾</button><button id="tbUndo">↶ 上一步</button><button id="tbRedo">↷ 下一步</button><button class="primary" id="tbExport">輸出目前單張</button></div></header>
 <div class="tb-body"><nav class="tb-rail" aria-label="圖片工具"><button type="button" class="active" data-tb-tab="size"><span class="tb-icon" aria-hidden="true">↔</span>尺寸壓縮</button><button type="button" class="" data-tb-tab="crop"><span class="tb-icon" aria-hidden="true">⌑</span>裁切</button><button type="button" class="" data-tb-tab="rotate"><span class="tb-icon" aria-hidden="true">↻</span>旋轉</button><button type="button" class="" data-tb-tab="adjust"><span class="tb-icon" aria-hidden="true">◐</span>一般加強</button><button type="button" class="" data-tb-tab="mark"><span class="tb-icon" aria-hidden="true">Ⓐ</span>浮水印</button><button type="button" class="" data-tb-tab="privacy"><span class="tb-icon" aria-hidden="true">▦</span>隱私遮蔽</button><button type="button" class="" data-tb-tab="draw"><span class="tb-icon" aria-hidden="true">↗</span>標記圖卡</button><button type="button" class="" data-tb-tab="batch"><span class="tb-icon" aria-hidden="true">▤</span>批次輸出</button><button type="button" class="" data-tb-tab="presets"><span class="tb-icon" aria-hidden="true">☆</span>慣用版型</button></nav>
 <aside class="tb-library"><div class="tb-lib-head"><div class="tb-countline"><b>照片 <span id="tbCount">0</span></b><span id="tbCheckedCount">勾選 0 張</span></div><input id="tbSearch" placeholder="搜尋檔名…" aria-label="工具箱搜尋"><div class="tb-choose"><button id="tbSelectAll">勾選搜尋結果</button><button id="tbSelectNone">取消全部</button></div><div class="tb-choose"><button id="tbSaveProject" title="把照片與全部編輯存成一個檔案，下次可接續">儲存專案檔</button><button id="tbOpenProject" title="開啟先前儲存的專案檔">開啟專案檔</button></div></div><div id="tbFiles"></div><div class="tb-lib-foot"><b>拖照片到這裡也能加入。</b><br>點縮圖 = 編輯；勾選 = 納入批次。每張保留自己的裁切和遮蔽。</div></aside>
@@ -145,10 +145,10 @@ const FAVORITES_KEY='en_compare_favorites_v1';
 let favorites=[];
 // Unsaved-work guard. Each piece of work (the loose comparison, every batch case, every toolbox photo) remembers the state that last reached the disk as an export or in a project file. View state such as the open photo or the ticks is not work.
 const kept={compare:null,cases:new Map()};
-const looseKey=()=>JSON.stringify([S.before,S.after,S.cfg,S.tr]),caseKey=c=>JSON.stringify(c.doc);
+let looseKey=()=>JSON.stringify([S.before,S.after,S.cfg,S.tr]),caseKey=c=>JSON.stringify(c.doc);
 // The comparison in the editor counts on its own only while it is not one of the batch cases; those are tracked case by case.
 function looseDirty(){if(S.activeCase||(!item(S.before)&&!item(S.after))||looseKey()===kept.compare)return false;const now=JSON.stringify(currentDoc());return !S.cases.some(c=>caseKey(c)===now);}
-function keepExported(doc,caseId){const text=JSON.stringify(doc);if(caseId)kept.cases.set(caseId,text);else kept.compare=JSON.stringify([doc.before,doc.after,doc.cfg,doc.tr]);
+function keepExported(doc,caseId){const text=JSON.stringify(doc);if(caseId)kept.cases.set(caseId,text);else kept.compare=JSON.stringify([[doc.before,doc.after,doc.cfg,doc.tr],doc.calls||{before:[],after:[]}]);
   // A batch case that holds exactly this comparison has reached the disk with it.
   for(const c of S.cases)if(caseKey(c)===text)kept.cases.set(c.id,text);}
 function keepAll(){syncCase();kept.compare=looseKey();kept.cases=new Map(S.cases.map(c=>[c.id,caseKey(c)]));globalThis.EnToolbox?.keepAll?.();}
@@ -1080,7 +1080,7 @@ init62();
 
 </script>
 <script>
-/* v6.3 additions: shop-owner helpers. Pure browser code: no network, no model downloads, no keys. */
+/* v6.4 additions: shop-owner helpers. Pure browser code: no network, no model downloads, no keys. */
 (()=>{
 'use strict';
 const q=id=>document.getElementById(id);
@@ -1355,6 +1355,197 @@ function init63(){
   loadLast();setInterval(saveLast,1500);
 }
 init63();
+})();
+</script>
+<script>
+/* v6.4: manual stain callouts. The user circles a spot; a magnified inset of it is placed in a corner. No detection, no downloads, no network. */
+(()=>{
+'use strict';
+const q=id=>document.getElementById(id);
+const MAX_PER_SIDE=3,ZOOM_MIN=2,ZOOM_MAX=4;
+const COLORS={before:'#d9480f',after:'#1565c0'};
+const COLOR_NAMES={before:'橘色',after:'藍色'};
+const freshOpts=()=>({zoom:3,corner:'br',labelOn:true,label:'放大'});
+const freshCalls=()=>({before:[],after:[]});
+S.calls=freshCalls();S.callOpts=freshOpts();
+const num=(v,a,b,d)=>typeof v==='number'&&Number.isFinite(v)?clamp(v,a,b):d;
+function cleanCalls(raw){
+  const out=freshCalls();if(!raw||typeof raw!=='object'||Array.isArray(raw))return out;
+  for(const side of ['before','after']){const arr=Array.isArray(raw[side])?raw[side]:[];
+    for(const c of arr){if(out[side].length>=MAX_PER_SIDE)break;if(!c||typeof c!=='object')continue;
+      const x=num(c.x,0,1,NaN),y=num(c.y,0,1,NaN),r=num(c.r,.004,.5,NaN);if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(r))continue;
+      out[side].push({x,y,r});}}
+  return out;}
+function cleanOpts(raw){const o=freshOpts();if(!raw||typeof raw!=='object'||Array.isArray(raw))return o;
+  o.zoom=num(raw.zoom,ZOOM_MIN,ZOOM_MAX,3);if(['br','bl','tr','tl'].includes(raw.corner))o.corner=raw.corner;
+  if(typeof raw.labelOn==='boolean')o.labelOn=raw.labelOn;
+  if(typeof raw.label==='string')o.label=cutText(raw.label.replace(/[\u0000-\u001f\u007f]/g,''),12);return o;}
+globalThis.cleanCalls=cleanCalls;globalThis.cleanOpts=cleanOpts;
+
+/* ---------- state plumbing: history, documents, project files ---------- */
+const _currentDoc=currentDoc;
+currentDoc=function(){const d=_currentDoc();d.calls=clone(S.calls);d.callOpts=clone(S.callOpts);return d;};
+const _capture=captureState;
+captureState=function(){const s=_capture();s.calls=clone(S.calls);s.callOpts=clone(S.callOpts);return s;};
+const _apply=applyState;
+applyState=function(s){_apply(s);S.calls=s.calls?cleanCalls(s.calls):freshCalls();S.callOpts=s.callOpts?cleanOpts(s.callOpts):freshOpts();syncCallUI();};
+const _loadCase=loadCase;
+loadCase=function(c){_loadCase(c);S.calls=c.doc.calls?cleanCalls(c.doc.calls):freshCalls();S.callOpts=c.doc.callOpts?cleanOpts(c.doc.callOpts):freshOpts();syncCallUI();commit();};
+const _assign=assign;
+assign=function(side,id){const had=item(id)&&S[side]!==id;_assign(side,id);if(had&&S[side]===id){S.calls[side]=[];syncCallUI();commit();}};
+{
+  const swapBtn=q('swap'),prev=swapBtn.onclick;
+  swapBtn.onclick=function(e){if(S.busy)return prev?.call(this,e);[S.calls.before,S.calls.after]=[S.calls.after,S.calls.before];prev?.call(this,e);syncCallUI();commit();};
+  const newBtn=q('newCompare'),prevNew=newBtn.onclick;
+  newBtn.onclick=function(e){prevNew?.call(this,e);S.calls=freshCalls();syncCallUI();commit();};
+}
+const _looseKey=looseKey;
+looseKey=()=>JSON.stringify([JSON.parse(_looseKey()),S.calls]);
+
+/* project file: optional fields; a file without them opens with no callouts */
+const _saveProject=saveProject;
+saveProject=async function(){
+  // Reuse the original writer but inject the callout data: intercept the JSON by wrapping zipFiles for this call only.
+  const origZip=zipFiles;let injected=false;
+  zipFiles=async function(entries){
+    try{const e=entries.find(x=>x.name==='project.json');if(e&&!injected){injected=true;syncCase();
+      const data=JSON.parse(await e.blob.text());const pid=new Map(S.items.map((i,n)=>[i.id,'p'+(n+1)]));
+      data.compare.calls=clone(S.calls);data.compare.callOpts=clone(S.callOpts);
+      const live=S.cases.filter(c=>pid.has(c.doc.before)&&pid.has(c.doc.after));
+      if(Array.isArray(data.compare.cases))data.compare.cases.forEach((c,i)=>{const src=live[i];if(src){c.doc.calls=clone(src.doc.calls||freshCalls());c.doc.callOpts=clone(src.doc.callOpts||freshOpts());}});
+      e.blob=new Blob([JSON.stringify(data)],{type:'application/json'});}}catch(_){}
+    return origZip(entries);};
+  try{return await _saveProject();}finally{zipFiles=origZip;}
+};
+q('saveProject').onclick=()=>saveProject();
+const _sanitizeProject=sanitizeProject;
+sanitizeProject=function(obj){
+  const plan=_sanitizeProject(obj);
+  const c=obj.compare;
+  plan.compare.calls=cleanCalls(c.calls);plan.compare.callOpts=cleanOpts(c.callOpts);
+  if(Array.isArray(c.cases)){let i=0;for(const x of c.cases){if(!isRecord(x)||!isRecord(x.doc))continue;const b=x.doc.before,a=x.doc.after;if(typeof b!=='string'||typeof a!=='string'||!plan.ids.has(b)||!plan.ids.has(a))continue;const pc=plan.compare.cases[i++];if(pc){pc.doc.calls=cleanCalls(x.doc.calls);pc.doc.callOpts=cleanOpts(x.doc.callOpts);}}}
+  return plan;};
+const _install=installProject;
+installProject=function(plan,st){
+  const idMap=_install(plan,st),c=plan.compare;
+  S.calls=cleanCalls(c.calls);S.callOpts=cleanOpts(c.callOpts);
+  // installProject creates cases in the order of plan.compare.cases (skipping ones whose photos failed), so match them in order.
+  let i=0;for(const k of c.cases){const cs=S.cases[i];if(!cs)break;i++;cs.doc.calls=cleanCalls(k.doc.calls);cs.doc.callOpts=cleanOpts(k.doc.callOpts);}
+  const act=S.cases.find(x=>x.id===S.activeCase);if(act){S.calls=cleanCalls(act.doc.calls);S.callOpts=cleanOpts(act.doc.callOpts);}
+  syncCallUI();commit();return idMap;};
+
+/* ---------- geometry ---------- */
+function srcToCanvas(rec,box,tr,fit,u,v){const g=imageGeometry(rec,box,tr,fit),a=g.rot*Math.PI/180,dx=(u-.5)*g.w,dy=(v-.5)*g.h;return {x:g.cx+dx*Math.cos(a)-dy*Math.sin(a),y:g.cy+dx*Math.sin(a)+dy*Math.cos(a),s:g.s,rot:g.rot};}
+function canvasToSrc(rec,box,tr,fit,x,y){const g=imageGeometry(rec,box,tr,fit),a=-g.rot*Math.PI/180,dx=x-g.cx,dy=y-g.cy,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);return {u:lx/g.w+.5,v:ly/g.h+.5};}
+function callList(doc){const calls=doc.calls||freshCalls(),out=[];for(const side of ['before','after'])(calls[side]||[]).forEach((c,i)=>out.push({side,i,c}));return out;}
+function layoutInsets(g,doc,list){
+  const o=doc.callOpts||freshOpts(),n=list.length;if(!n)return [];
+  const labelH=o.labelOn&&o.label?Math.round(g.W*.026):0,gap=Math.round(g.W*.012),pad=Math.round(g.W*.02);
+  let d=Math.round(g.W*(n<=2?.24:.2));
+  const availH=g.H-(g.tH||0)-2*pad;
+  while(n*(d+labelH)+(n-1)*gap>availH&&d>30)d-=2;
+  const left=o.corner==='bl'||o.corner==='tl',top=o.corner==='tl'||o.corner==='tr';
+  const cx=left?pad+d/2:g.W-pad-d/2,total=n*(d+labelH)+(n-1)*gap;
+  const c=doc.cfg,barTop=c.showWatermarkBar?g.H*(c.watermarkBarY||97)/100-g.H*(c.watermarkBarH||6)/200:g.H;
+  let y=top?(g.tH||0)+pad:Math.min(g.H,barTop)-pad-total;
+  return list.map(()=>{const cy=y+d/2;y+=d+labelH+gap;return {cx,cy,r:d/2,labelH};});
+}
+globalThis.calloutLayout=(doc)=>{const g=geometry(doc);return layoutInsets(g,doc,callList(doc));};
+
+/* ---------- drawing ---------- */
+function drawCallouts(ctx,g,doc,quick){
+  const list=callList(doc);if(!list.length)return;
+  const o=doc.callOpts||freshOpts(),ins=layoutInsets(g,doc,list),unit=g.W/1600;
+  const lf=typeof lightFactors==='function'?lightFactors(doc):null;
+  const spots=list.map(({side,c})=>{const rec=item(doc[side]);if(!rec)return null;const p=srcToCanvas(rec,g[side],doc.tr[side],doc.cfg.fit,c.x,c.y);return {...p,R:c.r*Math.min(rec.w,rec.h)*p.s,rec};});
+  // circles on the original spots and connecting lines (under the insets)
+  list.forEach(({side},k)=>{const s=spots[k],t=ins[k];if(!s||!t)return;const col=COLORS[side];
+    ctx.save();ctx.beginPath();ctx.rect(g[side].x,g[side].y,g[side].w,g[side].h);ctx.clip();
+    ctx.strokeStyle=col;ctx.lineWidth=Math.max(2,3.2*unit);ctx.beginPath();ctx.arc(s.x,s.y,Math.max(3,s.R),0,Math.PI*2);ctx.stroke();ctx.restore();
+    const dx=t.cx-s.x,dy=t.cy-s.y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
+    if(len>s.R+t.r){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=Math.max(1.5,2.2*unit);ctx.setLineDash([9*unit,6*unit]);ctx.beginPath();ctx.moveTo(s.x+ux*s.R,s.y+uy*s.R);ctx.lineTo(t.cx-ux*(t.r+3*unit),t.cy-uy*(t.r+3*unit));ctx.stroke();ctx.restore();}});
+  // insets
+  list.forEach(({side,i,c},k)=>{const s=spots[k],t=ins[k];if(!s||!t)return;const col=COLORS[side],rec=s.rec;
+    const rSrc=c.r*Math.min(rec.w,rec.h),mag=(s.R*o.zoom)/rSrc,a=s.rot*Math.PI/180;
+    ctx.save();ctx.beginPath();ctx.arc(t.cx,t.cy,t.r,0,Math.PI*2);ctx.clip();ctx.fillStyle=doc.cfg.background;ctx.fillRect(t.cx-t.r,t.cy-t.r,t.r*2,t.r*2);
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    if(lf&&Math.abs(lf[side]-1)>.005)ctx.filter='brightness('+lf[side].toFixed(3)+')';
+    ctx.translate(t.cx,t.cy);ctx.rotate(a);ctx.scale(mag,mag);ctx.drawImage(rec.img,-c.x*rec.w,-c.y*rec.h);ctx.restore();
+    ctx.save();ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(4,9*unit);ctx.beginPath();ctx.arc(t.cx,t.cy,t.r,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle=col;ctx.lineWidth=Math.max(2.5,5*unit);ctx.beginPath();ctx.arc(t.cx,t.cy,t.r,0,Math.PI*2);ctx.stroke();
+    // number badge
+    const bx=t.cx-t.r*.72,by=t.cy-t.r*.72,br=Math.max(9,t.r*.17);ctx.fillStyle=col;ctx.beginPath();ctx.arc(bx,by,br,0,Math.PI*2);ctx.fill();ctx.lineWidth=Math.max(1.5,2.5*unit);ctx.strokeStyle='#fff';ctx.stroke();
+    ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='700 '+Math.round(br*1.25)+'px "Microsoft JhengHei",sans-serif';ctx.fillText(String(i+1),bx,by+br*.05);
+    if(t.labelH){const txt=(side==='before'?'洗前':'洗後')+(i+1)+'・'+o.label;ctx.font='600 '+Math.round(g.W*.019)+'px "Microsoft JhengHei",sans-serif';const tw=ctx.measureText(txt).width+Math.round(g.W*.016),th=Math.round(t.labelH*.82),lx=t.cx-tw/2,ly=t.cy+t.r+Math.round(t.labelH*.12);
+      rounded(ctx,lx,ly,tw,th,th*.3,col);ctx.fillStyle='#fff';ctx.fillText(txt,t.cx,ly+th/2);}
+    ctx.restore();});
+}
+globalThis.drawCallouts=drawCallouts;
+{
+  const _render=renderCanvas;
+  renderCanvas=function(target,doc,maxEdge=0,quick=false){const g=_render(target,doc,maxEdge,quick);if(g&&doc&&doc.calls){const cx=target.getContext('2d');try{cx.save();cx.setTransform(target.width/g.W,0,0,target.height/g.H,0,0);drawCallouts(cx,g,doc,quick);}catch(_){}finally{cx.setTransform(1,0,0,1,0,0);}}return g;};
+}
+
+/* ---------- interaction: circle a spot ---------- */
+let callMode=false,draft=null;
+function setMode(on){callMode=!!on&&ready();const b=q('callMode');b.classList.toggle('primary',callMode);b.textContent=callMode?'結束圈選':'開始圈選污漬';overlay.style.cursor=callMode?'crosshair':'';
+  if(callMode)status('圈選模式：在洗前或洗後的照片上，按住拖曳圈出污漬（用手指或滑鼠都可以）。完成後再按一次「結束圈選」。');}
+function draftCircle(){if(!draft)return null;const x0=Math.min(draft.a.x,draft.b.x),x1=Math.max(draft.a.x,draft.b.x),y0=Math.min(draft.a.y,draft.b.y),y1=Math.max(draft.a.y,draft.b.y);return {cx:(x0+x1)/2,cy:(y0+y1)/2,r:Math.hypot(x1-x0,y1-y0)/2};}
+function drawDraft(){if(!draft||!geom)return;const c=draftCircle(),o=overlay.getContext('2d');drawOverlay();o.save();o.strokeStyle=COLORS[draft.side];o.lineWidth=3;o.setLineDash([8,6]);o.beginPath();o.arc(c.cx,c.cy,c.r,0,Math.PI*2);o.stroke();o.restore();}
+function addCall(side,cx,cy,radCanvas){
+  const rec=item(S[side]);if(!rec)return false;
+  if(S.calls[side].length>=MAX_PER_SIDE){status((side==='before'?'洗前':'洗後')+'已經有 3 個放大圈，請先刪除一個再圈。',true);return false;}
+  const box=geom[side],p=canvasToSrc(rec,box,S.tr[side],S.cfg.fit,cx,cy),g=imageGeometry(rec,box,S.tr[side],S.cfg.fit);
+  const r=clamp(radCanvas/g.s/Math.min(rec.w,rec.h),.006,.5);
+  checkpoint();S.calls[side].push({x:clamp(p.u,0,1),y:clamp(p.v,0,1),r});syncCallUI();commit();pushHistory();
+  status('已在'+(side==='before'?'洗前':'洗後')+'加上第 '+S.calls[side].length+' 個放大圈（'+COLOR_NAMES[side]+'）。可調整倍率、角落，或在清單中刪除。');return true;}
+globalThis.enAddCallout=(side,x,y,r)=>{checkpoint();if(S.calls[side].length>=MAX_PER_SIDE)return false;S.calls[side].push({x,y,r});syncCallUI();commit();pushHistory();return true;};
+
+overlay.addEventListener('pointerdown',e=>{
+  if(!callMode||!ready()||!geom||S.busy||e.button!==0)return;
+  const p=canvasPoint(e);let side=null;if(p.y>=geom.tH&&p.y<=geom.H){if(p.x>=geom.before.x&&p.x<=geom.before.x+geom.before.w)side='before';else if(p.x>=geom.after.x&&p.x<=geom.after.x+geom.after.w)side='after';}
+  e.preventDefault();e.stopImmediatePropagation();
+  if(!side)return;
+  if(S.calls[side].length>=MAX_PER_SIDE){status((side==='before'?'洗前':'洗後')+'已經有 3 個放大圈，請先刪除一個再圈。',true);return;}
+  try{overlay.setPointerCapture(e.pointerId);}catch(_){}
+  draft={id:e.pointerId,side,a:{x:p.x,y:p.y},b:{x:p.x,y:p.y}};
+},true);
+overlay.addEventListener('pointermove',e=>{if(!draft||e.pointerId!==draft.id)return;e.preventDefault();e.stopImmediatePropagation();const p=canvasPoint(e);draft.b={x:p.x,y:p.y};drawDraft();},true);
+function finishDraft(e,cancel){if(!draft||e.pointerId!==draft.id)return;e.stopImmediatePropagation();const d=draft;draft=null;try{overlay.releasePointerCapture(e.pointerId);}catch(_){}
+  const c=(()=>{const x0=Math.min(d.a.x,d.b.x),x1=Math.max(d.a.x,d.b.x),y0=Math.min(d.a.y,d.b.y),y1=Math.max(d.a.y,d.b.y);return {cx:(x0+x1)/2,cy:(y0+y1)/2,r:Math.hypot(x1-x0,y1-y0)/2};})(),disp=q('previewWrap').clientWidth||overlay.width,minR=geom.W/disp*7;
+  drawOverlay();
+  if(cancel)return;
+  if(c.r<minR){status('圈得太小了，請按住拖曳圈出污漬的範圍。',true);return;}
+  addCall(d.side,c.cx,c.cy,c.r);}
+overlay.addEventListener('pointerup',e=>finishDraft(e,false),true);
+overlay.addEventListener('pointercancel',e=>finishDraft(e,true),true);
+
+/* ---------- panel ---------- */
+function syncCallUI(){
+  if(!q('callList'))return;
+  const o=S.callOpts;q('callZoom').value=o.zoom;q('callZoomOut').textContent=o.zoom.toFixed(1)+' 倍';q('callCorner').value=o.corner;q('callLabelOn').checked=o.labelOn;q('callLabel').value=o.label;
+  const root=q('callList');root.replaceChildren();let n=0;
+  for(const side of ['before','after'])S.calls[side].forEach((c,i)=>{n++;const row=document.createElement('div');row.className='rowflex between callrow';row.style.cssText='border-left:5px solid '+COLORS[side]+';padding:3px 6px;background:#f7faf8;border-radius:6px';
+    const t=document.createElement('span');t.textContent=(side==='before'?'洗前':'洗後')+' '+(i+1);const del=document.createElement('button');del.type='button';del.className='small danger';del.textContent='刪除';del.disabled=S.busy;
+    del.onclick=()=>{if(S.busy)return;checkpoint();S.calls[side].splice(i,1);syncCallUI();commit();pushHistory();status('已刪除一個放大圈；按「上一步」可復原。');};
+    row.append(t,del);root.append(row);});
+  if(!n){const e=document.createElement('p');e.className='help';e.textContent='尚未圈選。按「開始圈選污漬」，再到照片上拖曳圈出污漬。';root.append(e);}
+  q('callClear').disabled=S.busy||!n;
+}
+globalThis.syncCallUI=syncCallUI;
+function init64(){
+  q('callMode').onclick=()=>{if(!ready()){status('請先加入並指定洗前 / 洗後照片。',true);return;}setMode(!callMode);};
+  q('callZoom').oninput=e=>{S.callOpts.zoom=clamp(Math.round(Number(e.target.value)*10)/10,ZOOM_MIN,ZOOM_MAX);q('callZoomOut').textContent=S.callOpts.zoom.toFixed(1)+' 倍';commit();};
+  q('callZoom').onchange=()=>pushHistory();
+  q('callCorner').onchange=e=>{checkpoint();S.callOpts.corner=e.target.value;commit();pushHistory();};
+  q('callLabelOn').onchange=e=>{checkpoint();S.callOpts.labelOn=e.target.checked;commit();pushHistory();};
+  q('callLabel').oninput=e=>{S.callOpts.label=cutText(e.target.value,12);commit();};
+  q('callLabel').onchange=()=>pushHistory();
+  q('callClear').onclick=()=>{if(S.busy)return;checkpoint();S.calls=freshCalls();syncCallUI();commit();pushHistory();status('已清除全部放大圈；按「上一步」可復原。');};
+  const _sync=syncControls;syncControls=function(){_sync();syncCallUI();};
+  syncCallUI();
+}
+init64();
 })();
 </script>
 </body>

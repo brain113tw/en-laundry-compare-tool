@@ -1,0 +1,216 @@
+{
+ "total": 42,
+ "passed": 42,
+ "results": [
+  {
+   "test": "Starts without JS errors",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "Panel exists with Chinese labels",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Version shows v6.4",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "No callouts at start",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Circle mode turns on",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Mouse drag on the before photo adds one callout",
+   "passed": true,
+   "detail": "{\"before\":[{\"x\":0.49999998427131653,\"y\":0.6000000377330392,\"r\":0.07498355836086701}],\"after\":[]}"
+  },
+  {
+   "test": "Callout centre matches the circled spot",
+   "passed": true,
+   "detail": "{'x': 0.49999998427131653, 'y': 0.6000000377330392, 'r': 0.07498355836086701}"
+  },
+  {
+   "test": "Callout radius matches the drag size",
+   "passed": true,
+   "detail": "{'x': 0.49999998427131653, 'y': 0.6000000377330392, 'r': 0.07498355836086701}"
+  },
+  {
+   "test": "Mouse drag on the after photo adds one callout there",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "A tiny drag is ignored with a hint",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Three callouts on one photo are allowed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "A fourth callout on the same photo is refused",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Undo removes the last added callout",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Redo brings it back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Delete button removes that callout",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Undo restores a deleted callout",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Circle mode turns off",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Outside circle mode, dragging still moves the photo and adds no callout",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Inset shows the circled stain, magnified by the chosen zoom (width within 8%)",
+   "passed": true,
+   "detail": "(241, 238.8)"
+  },
+  {
+   "test": "Inset keeps the stain detail (yellow dot inside the magenta square)",
+   "passed": true,
+   "detail": "6465.0"
+  },
+  {
+   "test": "Zoom 4x shows the stain about twice as large as zoom 2x",
+   "passed": true,
+   "detail": "{2: np.int64(160), 4: np.int64(322)}"
+  },
+  {
+   "test": "A circle outline is drawn on the original spot",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Choosing the top-left corner moves the inset",
+   "passed": true,
+   "detail": "{'cx': 224, 'cy': 224, 'r': 192, 'labelH': 0}"
+  },
+  {
+   "test": "Optional label under the inset changes the output",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Exported PNG matches the rendered document (mean diff 0.00)",
+   "passed": true,
+   "detail": "0.0"
+  },
+  {
+   "test": "Exported WEBP matches the rendered document (mean diff 0.66)",
+   "passed": true,
+   "detail": "0.659"
+  },
+  {
+   "test": "Exported SVG embeds the same picture with the callouts",
+   "passed": true,
+   "detail": "0.0"
+  },
+  {
+   "test": "Preview shows the inset in the same place",
+   "passed": true,
+   "detail": "0.8145549886621315"
+  },
+  {
+   "test": "Adding to the batch stores the callouts with the case",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Reopening a batch case restores its callouts",
+   "passed": true,
+   "detail": "{\"before\":[{\"x\":0.49999998427131653,\"y\":0.6000000377330392,\"r\":0.07498355836086701}],\"after\":[]}"
+  },
+  {
+   "test": "Batch ZIP output contains the callout inset",
+   "passed": true,
+   "detail": "(['c.webp'], 0.8139919704861112)"
+  },
+  {
+   "test": "Project file stores the callouts",
+   "passed": true,
+   "detail": "['before', 'after', 'selected', 'activeSide', 'cfg', 'tr', 'filename', 'batchFormat', 'cases', 'calls', 'callOpts']"
+  },
+  {
+   "test": "Reopening the project restores callouts of the batch case",
+   "passed": true,
+   "detail": "[{\"before\":[{\"x\":0.49999998427131653,\"y\":0.6000000377330392,\"r\":0.07498355836086701}],\"after\":[]}]"
+  },
+  {
+   "test": "An old settings file loads and leaves callouts alone",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "Old project data without callouts gives empty callouts",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Bad callout data is cleaned instead of breaking",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Swapping before/after carries the callouts with the photos",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Putting a different photo on a side clears that side's callouts",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "No unhandled JS errors in the whole run",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "Mobile: a finger drag circles a stain and adds a callout",
+   "passed": true,
+   "detail": "{'x': 0.500000006205102, 'y': 0.5999999716445267, 'r': 0.07498514660521932}"
+  },
+  {
+   "test": "Mobile: no horizontal scrolling",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Mobile: no JS errors",
+   "passed": true,
+   "detail": "[]"
+  }
+ ]
+}
