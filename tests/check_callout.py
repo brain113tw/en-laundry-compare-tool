@@ -43,7 +43,7 @@ with sync_playwright() as p:
     page.locator('#fileInput').set_input_files([str(work / 'c_before.png'), str(work / 'c_after.png')])
     page.wait_for_function('() => !S.importing && S.items.length >= 2'); page.wait_for_timeout(300)
     record('Panel exists with Chinese labels', '圈出污漬放大' in page.locator('#settings').inner_text())
-    record('Version shows v6.4', 'v6.4' in page.locator('.brand').inner_text())
+    record('Version shows v6.5', 'v6.5' in page.locator('.brand').inner_text())
     record('No callouts at start', page.evaluate('S.calls.before.length+S.calls.after.length') == 0)
     plain = render(page)
 

@@ -1,0 +1,236 @@
+{
+ "total": 46,
+ "passed": 46,
+ "results": [
+  {
+   "test": "[chromium] Panel 09 exists with Traditional Chinese title",
+   "passed": true,
+   "detail": "09　點陣圖轉向量圖（PNG/JPG → SVG）"
+  },
+  {
+   "test": "[chromium] Help text says what suits and what does not",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "[chromium] Settings controls exist: colours, detail, smoothing, transparent background",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "[chromium] Download disabled before any conversion",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "[chromium] Version label shows v6.5",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "[chromium] File over 5 MB is rejected with a Chinese message",
+   "passed": true,
+   "detail": "這個檔案是 6.45 MB，超過 5 MB 上限，請先把圖片縮小或壓縮後再試。"
+  },
+  {
+   "test": "[chromium] Wrong type rejected with a Chinese message: WEBP",
+   "passed": true,
+   "detail": "只支援 PNG 或 JPG 圖片，這個檔案不是，請換一張。"
+  },
+  {
+   "test": "[chromium] Wrong type rejected with a Chinese message: TXT",
+   "passed": true,
+   "detail": "只支援 PNG 或 JPG 圖片，這個檔案不是，請換一張。"
+  },
+  {
+   "test": "[chromium] Wrong type rejected with a Chinese message: GIF renamed to .png",
+   "passed": true,
+   "detail": "只支援 PNG 或 JPG 圖片，這個檔案不是，請換一張。"
+  },
+  {
+   "test": "[chromium] PNG converts to well-formed SVG",
+   "passed": true,
+   "detail": "paths=5 bytes=2605"
+  },
+  {
+   "test": "[chromium] Tracing ran in a Web Worker",
+   "passed": true,
+   "detail": "worker"
+  },
+  {
+   "test": "[chromium] SVG has no script, no external references",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "[chromium] SVG only contains svg and path elements",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "[chromium] SVG file size is shown",
+   "passed": true,
+   "detail": "SVG 檔案大小：2.5 KB（原圖 5.1 KB）・路徑 5 條・轉換尺寸 600 × 600・0.1 秒"
+  },
+  {
+   "test": "[chromium] Download enabled after conversion",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "[chromium] Both previews show an image",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "[chromium] Rendered SVG matches the source colours (green ring, white inner square)",
+   "passed": true,
+   "detail": "((18, 103, 80, 255), (255, 255, 255, 255))"
+  },
+  {
+   "test": "[chromium] Download saves a .svg file with the SVG content",
+   "passed": true,
+   "detail": "logo_向量.svg"
+  },
+  {
+   "test": "[chromium] JPG converts to SVG",
+   "passed": true,
+   "detail": "53"
+  },
+  {
+   "test": "[chromium] Colour count setting changes the palette",
+   "passed": true,
+   "detail": "(3, 2)"
+  },
+  {
+   "test": "[chromium] Detail setting changes the result",
+   "passed": true,
+   "detail": "(1179, 442972)"
+  },
+  {
+   "test": "[chromium] Smoothing setting changes the result",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "[chromium] Without the option the white background stays opaque",
+   "passed": true,
+   "detail": "(254, 254, 254, 255)"
+  },
+  {
+   "test": "[chromium] Transparent background option makes the JPG background transparent",
+   "passed": true,
+   "detail": "((0, 0, 0, 0), (0, 0, 0, 0))"
+  },
+  {
+   "test": "[chromium] Transparent background keeps the shape and enclosed white areas",
+   "passed": true,
+   "detail": "((18, 103, 80, 255), (18, 103, 80, 255))"
+  },
+  {
+   "test": "[chromium] Transparent SVG has no fully transparent paths left",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "[chromium] PNG with transparency keeps its transparent background when the option is on",
+   "passed": true,
+   "detail": "(0, 0, 0, 0)"
+  },
+  {
+   "test": "[chromium] Large image (3000x2000) is downscaled to at most 1024 px before tracing",
+   "passed": true,
+   "detail": "(1024, 683)"
+  },
+  {
+   "test": "[chromium] Downscaled result keeps the aspect ratio in viewBox",
+   "passed": true,
+   "detail": "<svg width=\"1024\" height=\"683\" viewBox=\"0 0 1024 683\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" desc=\"Created wit"
+  },
+  {
+   "test": "[chromium] Very large SVG shows a warning",
+   "passed": true,
+   "detail": "(1874344, 'SVG 檔案很大（1.79 MB）。可以減少顏色數、降低細節或提高平滑；一般照片不適合轉成向量圖。')"
+  },
+  {
+   "test": "[chromium] Drag and drop onto the panel converts the image",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "[chromium] Drop onto the panel does not add the file to the compare photo list",
+   "passed": true,
+   "detail": "(0, 0)"
+  },
+  {
+   "test": "[chromium] Drop of a WEBP is rejected with a Chinese message",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "[chromium] Paste while focus is in the panel converts the image",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "[chromium] Paste into the panel does not add the file to the compare photo list",
+   "passed": true,
+   "detail": "(0, 0)"
+  },
+  {
+   "test": "[chromium] Paste outside the panel still adds to the compare photo list",
+   "passed": true,
+   "detail": "(0, 1)"
+  },
+  {
+   "test": "[chromium] Vector settings stored under their own key en_compare_vec_v1",
+   "passed": true,
+   "detail": "{\"type\":\"en-compare-vector\",\"version\":1,\"colors\":5,\"detail\":5,\"smooth\":3,\"transparent\":true}"
+  },
+  {
+   "test": "[chromium] Vector settings are restored after reload",
+   "passed": true,
+   "detail": "['5', '3', True]"
+  },
+  {
+   "test": "[chromium] Corrupt saved vector settings fall back to defaults",
+   "passed": true,
+   "detail": "['8', '5', '1', False]"
+  },
+  {
+   "test": "[chromium] Out-of-range saved vector settings are clamped",
+   "passed": true,
+   "detail": "['32', '1', '1', False]"
+  },
+  {
+   "test": "[chromium] Clear removes image and result",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "[chromium] file:// open: conversion still works (main-thread fallback)",
+   "passed": true,
+   "detail": "('main', [])"
+  },
+  {
+   "test": "[chromium] No external network requests",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "[chromium] Worker file loaded from the same site",
+   "passed": true,
+   "detail": "21"
+  },
+  {
+   "test": "[chromium] No banned words in the new panel",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "[chromium] No JS errors",
+   "passed": true,
+   "detail": "[]"
+  }
+ ]
+}

@@ -8,8 +8,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="description" content="沂恩洗前洗後對比圖工具。照片在瀏覽器處理，支援 WEBP、PNG、SVG、批次和慣用版型。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fbMo0jTaYxwUwSQfvLIxwGRTSI0aWbNaSo2kt+6+Z60=' 'sha256-BEkjZxOY28wEdw9IkdgWBdJU3cZGclspbiFhhEtbfKI=' 'sha256-4lqtdi9fgbOED2wgtxUA9NDesnxIjfi5pe8wqv83tVc=' 'sha256-3WKwcIqoStpQtiwTyJVkjEfCrSU5naJ6YFZ4zVlPlLY='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'self'; worker-src 'self'; media-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-<title>沂恩對比圖管理器 v6.4｜批次與安全區</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fbMo0jTaYxwUwSQfvLIxwGRTSI0aWbNaSo2kt+6+Z60=' 'sha256-BEkjZxOY28wEdw9IkdgWBdJU3cZGclspbiFhhEtbfKI=' 'sha256-4lqtdi9fgbOED2wgtxUA9NDesnxIjfi5pe8wqv83tVc=' 'sha256-3WKwcIqoStpQtiwTyJVkjEfCrSU5naJ6YFZ4zVlPlLY=' 'sha256-c+Fy7hG0fHtYzujTrObHayYqRJkoyurpgWmVE1TD4cI=' 'sha256-7VsDa0ZvCI/HxThzhssakRKO/x3af+vBfbeqktnCI0U='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'self'; worker-src 'self'; media-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>沂恩對比圖管理器 v6.5｜批次與安全區</title>
 <style>
 :root{--bg:#edf1f3;--panel:#fff;--ink:#22332f;--muted:#657773;--line:#dce5e1;--green:#126750;--pale:#ecf5f0;--gold:#a77028;--amber:#fff4df;--red:#a63e34;--shadow:0 10px 30px #16352912}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI","Microsoft JhengHei",system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:8px 12px;white-space:nowrap}button:hover{background:var(--pale);border-color:#a5cbb9}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--green);border-color:var(--green);color:#fff}button.primary:hover{background:#0b5340}button.danger{color:var(--red)}input,select{max-width:100%;min-width:0;border:1px solid #ccd8d1;border-radius:7px;background:#fff;padding:7px 8px;color:var(--ink)}input[type=number]{width:100%}input[type=range]{padding:0;width:100%;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green);width:16px;height:16px;flex-shrink:0}input[type=color]{width:100%;height:35px;padding:3px}input:focus,select:focus,button:focus-visible{outline:2px solid #3d9a77;outline-offset:2px}button.small{font-size:12px;padding:5px 9px}h2,h3,p{margin:0}h2{font-size:16px}h3{font-size:13px;margin:0 0 10px}.subtle{font-size:12px;color:var(--muted)}.rowflex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1;min-width:0}.pill{display:inline-block;background:var(--pale);color:var(--green);font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px}.tiny{font-size:11px}.app{height:100vh;height:100dvh;min-height:550px;display:flex;flex-direction:column}.top{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.mark{display:grid;place-items:center;background:var(--green);color:white;border-radius:10px;width:39px;height:39px;font-weight:700;letter-spacing:1px;font-size:13px}.brand{font-weight:700;font-size:16px}.brand small{display:block;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:1px}.top .actions{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:258px minmax(280px,1fr) 326px;flex:1;min-height:0}.library{position:relative;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}.tabs{display:flex;gap:5px;padding:12px;border-bottom:1px solid var(--line)}.tabs button{flex:1;border-color:transparent;background:transparent;font-size:13px}.tabs button.active{background:var(--pale);border-color:#d1e8db;color:var(--green);font-weight:700}.libpane{display:none;flex:1;flex-direction:column;min-height:0}.libpane.active{display:flex}.libhead{padding:12px;display:grid;gap:9px}.drop{padding:15px 8px;border:1.5px dashed #abc5b9;border-radius:10px;text-align:center;color:var(--green);background:#f8fbf9;font-size:12px}.dragover{outline:3px solid #21956c;outline-offset:-3px;background:#e7f7ed!important}.library.drop-active{outline:3px solid #21956c;outline-offset:-3px;background:#eef9f3!important}.library.drop-active .drop{background:#dff4e8;border-color:#21956c}.drop-mask{display:none;position:absolute;inset:0;z-index:50;background:#0d6b4f22;border:3px dashed #0d6b4f;pointer-events:none;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#0d6b4f}.library.drop-active .drop-mask{display:flex}.scroll{overflow:auto;min-height:0;flex:1;padding:0 8px 12px}.file{padding:9px 7px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:9px;border:1px solid transparent;border-radius:9px;margin:3px 0}.file:hover{background:#f5f8f6}.file.selected{background:var(--pale);border-color:#b3d2c3}.file img{width:52px;height:58px;object-fit:cover;border-radius:6px;background:#e9eeec}.fname{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fmeta{font-size:10px;color:var(--muted);margin:2px 0 5px}.file-actions{display:flex;gap:5px}.file-actions button{padding:2px 7px;font-size:11px}.file-actions .chosen{background:var(--green);color:white}.libfoot{padding:12px;border-top:1px solid var(--line)}.libfoot.projbar{border-top:0;padding-top:0}.empty{color:var(--muted);font-size:12px;padding:24px 12px;text-align:center;line-height:1.9}.case{border:1px solid var(--line);padding:10px;border-radius:9px;margin:6px 2px}.case.active{border-color:var(--green);box-shadow:inset 3px 0 var(--green);background:#f8fcfa}.case-title{font-size:12px;font-weight:600;word-break:break-all}.case-names{font-size:10px;color:var(--muted);word-break:break-all;margin:6px 0}.check{display:flex;align-items:center;gap:7px;font-size:12px}.workspace{min-width:0;min-height:0;overflow:auto}.workspace-header{padding:14px 18px;background:#f9fbfa;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}.workspace-header .rowflex{gap:10px}.worktabs{display:flex;gap:6px}.worktabs button.active{background:var(--ink);color:white;border-color:var(--ink)}.editor-section{padding:16px 18px}.stage{min-height:290px;display:flex;align-items:center;justify-content:center;padding:18px;background:repeating-conic-gradient(#e4eae7 0% 25%,#e8eeeb 0% 50%) 50% / 18px 18px;border:1px solid #d3ddd7;border-radius:12px}.preview-wrap{position:relative;box-shadow:var(--shadow);line-height:0;flex-shrink:0;background:#fff;max-width:100%}#preview{display:block;width:100%;height:100%}#overlay{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#overlay.moving{cursor:grabbing}.stagehint{font-size:11px;color:var(--muted);padding:8px 1px}.source-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:7px}.source-card{border:1px solid var(--line);border-radius:9px;background:#fff;padding:11px;font-size:12px;overflow:hidden}.source-card b{display:block;color:var(--green);font-size:11px;margin-bottom:3px}.source-card span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.source-card small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.notice{background:var(--amber);border:1px solid #efdab4;color:#78551c;padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.6;margin-top:10px}.notice:empty{display:none}.info-strip{border-radius:10px;border:1px solid var(--line);background:white;padding:12px 14px;margin-top:12px}.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.sizes>div{background:#f6f9f7;border-radius:7px;padding:8px;text-align:center}.sizes small{display:block;font-size:10px;letter-spacing:.6px;color:var(--muted)}.sizes strong{font-size:13px}.calc-detail{margin-top:7px;font-size:10px;color:var(--muted);overflow-wrap:anywhere}.social-section{padding:16px 18px}.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.social-card{background:white;border:1px solid var(--line);border-radius:11px;padding:12px}.social-card h3{font-size:12px;margin-bottom:8px}.social-display{height:220px;display:flex;align-items:center;justify-content:center;background:#f4f6f5;border:1px solid #e1e8e4;border-radius:6px;overflow:hidden}.social-display canvas{max-width:100%;max-height:100%;width:auto;height:auto;display:block}.social-meta{min-height:36px;font-size:11px;color:var(--muted);padding-top:8px}.social-card button{margin-top:7px}.settings{border-left:1px solid var(--line);background:white;overflow:auto;padding:0 15px 18px}.settings details{border-bottom:1px solid var(--line);padding:14px 0}.settings summary{list-style:none;font-weight:700;font-size:13px;cursor:pointer}.settings summary:after{content:'+';float:right;color:#769286}.settings details[open] summary:after{content:'−'}.settings .content{padding-top:11px}.formrow{display:grid;grid-template-columns:minmax(0,1fr) 145px;align-items:center;gap:8px;margin:8px 0}.formrow label{font-size:12px}.formrow input[type=text],.formrow select{width:100%;font-size:12px}.formrow.double{grid-template-columns:1fr 1fr}.formrow.double label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.presets button{padding:5px 4px;font-size:11px}.adjust-card{margin-top:10px;background:#f7faf8;border:1px solid #e0ebe5;border-radius:8px;padding:10px}.favorite-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;background:#f8fbf9;padding:7px}.favorite-item .favname{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.favorite-item .favmeta{font-size:10px;color:var(--muted);margin-top:2px}.adjust-card .formrow{grid-template-columns:1fr 105px}.help{font-size:11px;color:var(--muted);line-height:1.6;margin-top:7px}.range-readout{text-align:right;color:var(--green);font-size:11px}.footer{display:flex;align-items:center;gap:10px;min-height:32px;padding:5px 15px;background:#fff;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}#status{flex:1;overflow-wrap:anywhere}#status.error{color:var(--red)}.footer .local{white-space:nowrap}.hidden{display:none!important}#log{font:11px/1.6 "Microsoft JhengHei",sans-serif;white-space:pre-wrap;word-break:break-all;max-height:160px;overflow:auto;background:#f5f8f6;border-radius:7px;padding:9px;margin:8px 0 0}.progress{height:5px;background:#dcece4;border-radius:9px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--green);width:0}.v5-label{font-size:10px;letter-spacing:1px;color:var(--green);font-weight:700}.keyhint{font-family:monospace;background:#f0f5f2;border:1px solid #dce7e0;border-radius:4px;padding:1px 4px}#confirmClear{display:none}.touchbar{display:none}.settings-heading{padding-top:16px;font-size:11px;letter-spacing:1px;color:var(--muted)}
@@ -51,12 +51,33 @@ body.tool-open{overflow:hidden}body.tool-open>.app{visibility:hidden}
 
 .slider-wrap{max-width:720px;margin:14px auto 0}#sliderCanvas{width:100%;height:auto;display:block;border-radius:10px;background:#fafcfb;border:1px solid var(--line);touch-action:none;cursor:ew-resize}.sharebar{margin-top:10px}#lightHint:empty{display:none}
 @media(max-width:820px){.top{gap:6px}.top .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.top .actions button{padding:9px 4px;min-height:40px}.top .actions #toolboxOpen{grid-column:1/-1}.top .subtle{display:none}.supportbar span{display:none}.supportbar{flex-direction:row;padding:5px 12px}.workspace{order:1}.library{order:2;max-height:none}.settings{order:3}.worktabs button,.sharebar button,.rowflex button.small{min-height:38px}.scroll{max-height:240px}}
+
+/* v6.5 vector panel */
+.vec-drop{border:1.5px dashed #abc5b9;border-radius:10px;background:#f8fbf9;color:var(--green);padding:12px 8px;text-align:center;font-size:12px;margin:6px 0 8px;cursor:pointer}
+.vec-drop.over{outline:3px solid #21956c;outline-offset:-3px;background:#e7f7ed}
+.vec-drop:focus-visible{outline:2px solid #3d9a77;outline-offset:2px}
+.vec-drop small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.vec-btns{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.vec-btns button{flex:1 1 auto}
+.vec-previews{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.vec-previews figure{margin:0;min-width:0}
+.vec-previews figcaption{font-size:11px;color:var(--muted);text-align:center;margin-bottom:3px}
+.vec-box{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f3f5f4}
+.vec-box.checker{background-color:#fff;background-image:linear-gradient(45deg,#dfe5e2 25%,transparent 25%),linear-gradient(-45deg,#dfe5e2 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dfe5e2 75%),linear-gradient(-45deg,transparent 75%,#dfe5e2 75%);background-size:14px 14px;background-position:0 0,0 7px,7px -7px,-7px 0}
+.vec-box img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.vec-box span{font-size:11px;color:var(--muted);padding:4px;text-align:center}
+.vec-msg{font-size:12px;line-height:1.6;margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--pale);color:var(--green)}
+.vec-msg:empty{display:none}
+.vec-msg.bad{background:#fdecea;color:var(--red)}
+.vec-msg.warn{background:var(--amber);color:#78551c}
+.vec-info{font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px}
+.vec-info:empty{display:none}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="mark" aria-hidden="true">EN</div><div><div class="brand">沂恩對比圖管理器 <span class="pill">v6.4</span></div><small class="subtle">案例素材・批次製作・裁切檢查</small></div><div class="actions"><button id="toolboxOpen" class="primary">圖片工具箱・單張 / 批次</button><button id="pickFiles">＋ 加入照片</button><button id="pickFolder">加入資料夾</button><button id="undoBtn" title="Ctrl+Z">↶ 上一步</button><button id="redoBtn" title="Ctrl+Y">↷ 下一步</button><button id="exportSettings">匯出設定</button><button id="importSettings">匯入設定</button><button class="primary export" data-format="webp" id="exportWebp">輸出 WEBP</button><button class="export" data-format="png" id="exportPng">PNG</button><button class="export" data-format="svg" id="exportSvg">SVG</button></div><input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.webp,.bmp,.gif" hidden><input type="file" id="folderInput" webkitdirectory directory multiple hidden><input type="file" id="settingsInput" accept="application/json,.json" hidden><input type="file" id="projectInput" accept=".enproj,.zip" hidden></header>
-<nav class="supportbar" aria-label="工具連結"><span>v6.4 單張 / 批次工具箱・本機處理</span><div><a href="https://github.com/brain113tw/en-laundry-compare-tool" target="_blank" rel="noopener noreferrer">☆ GitHub Star</a><a href="https://www.laundry.com.tw/" target="_blank" rel="noopener noreferrer">沂恩正式網站</a><a href="docs/USER_GUIDE.html" target="_blank" rel="noopener noreferrer">使用說明／列印</a></div></nav>
+<header class="top"><div class="mark" aria-hidden="true">EN</div><div><div class="brand">沂恩對比圖管理器 <span class="pill">v6.5</span></div><small class="subtle">案例素材・批次製作・裁切檢查</small></div><div class="actions"><button id="toolboxOpen" class="primary">圖片工具箱・單張 / 批次</button><button id="pickFiles">＋ 加入照片</button><button id="pickFolder">加入資料夾</button><button id="undoBtn" title="Ctrl+Z">↶ 上一步</button><button id="redoBtn" title="Ctrl+Y">↷ 下一步</button><button id="exportSettings">匯出設定</button><button id="importSettings">匯入設定</button><button class="primary export" data-format="webp" id="exportWebp">輸出 WEBP</button><button class="export" data-format="png" id="exportPng">PNG</button><button class="export" data-format="svg" id="exportSvg">SVG</button></div><input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.webp,.bmp,.gif" hidden><input type="file" id="folderInput" webkitdirectory directory multiple hidden><input type="file" id="settingsInput" accept="application/json,.json" hidden><input type="file" id="projectInput" accept=".enproj,.zip" hidden></header>
+<nav class="supportbar" aria-label="工具連結"><span>v6.5 單張 / 批次工具箱・本機處理</span><div><a href="https://github.com/brain113tw/en-laundry-compare-tool" target="_blank" rel="noopener noreferrer">☆ GitHub Star</a><a href="https://www.laundry.com.tw/" target="_blank" rel="noopener noreferrer">沂恩正式網站</a><a href="docs/USER_GUIDE.html" target="_blank" rel="noopener noreferrer">使用說明／列印</a></div></nav>
 <main class="layout">
 <aside class="library"><div class="drop-mask">放開滑鼠即可加入照片 / 資料夾</div>
 <div class="tabs"><button id="photosTab" class="active">照片 <span id="fileCount">0</span></button><button id="casesTab">批次 <span id="caseCount">0</span></button></div>
@@ -112,13 +133,31 @@ body.tool-open{overflow:hidden}body.tool-open>.app{visibility:hidden}
 <input id="favoritesInput" type="file" accept="application/json,.json" hidden>
 <label class="check" style="margin-top:10px"><input id="rememberCfg" type="checkbox">記住我上次的設定（只存在這台電腦；標題與日期不記）</label><div class="rowflex" style="margin:6px 0"><button id="resetCfg" class="small" type="button">還原為預設設定</button></div><p class="storage-note" id="storageNote" role="status"></p><p class="help">慣用版型優先儲存在這台電腦目前瀏覽器的本機儲存空間。若清除瀏覽器資料，可能會消失；重要版型可另外匯出 JSON 備份。</p>
 </div></details>
-<details open><summary>06　加值功能：光線・店家 QR</summary><div class="content"><label class="check"><input id="matchLight" data-field="matchLight" type="checkbox">拍攝光線一致（只修正兩張照片的曝光差）</label><p class="help" id="lightInfo"></p><p class="help">只把兩張照片的整體亮度拉到相近，用來抵消拍攝時光線不同，調整幅度約 ±20%。請不要拿來讓洗後看起來比實際乾淨。</p><label class="check" style="margin-top:10px"><input id="showQR" data-field="showQR" type="checkbox">在成品角落加上店家 QR（掃了前往網站）</label><div class="formrow"><label for="qrUrl">QR 網址</label><input id="qrUrl" data-field="qrUrl" type="text" maxlength="60" value="https://www.laundry.com.tw/"></div><div class="formrow"><label for="qrCorner">QR 位置</label><select id="qrCorner" data-field="qrCorner"><option value="br">右下</option><option value="bl">左下</option><option value="tr">右上</option><option value="tl">左上</option></select></div><div class="formrow"><label for="qrSize">QR 大小（占畫布寬 %）</label><input id="qrSize" data-field="qrSize" type="number" min="8" max="30" value="12"></div><p class="help">網址要以 http:// 或 https:// 開頭，上限 60 字元。QR 會出現在預覽與所有輸出（含批次），並蓋住照片一角，請選不影響主體的角落。輸出後建議用手機掃一次確認。</p></div></details> <details open><summary>07　標題與貼文文案建議</summary><div class="content"><div class="formrow"><label for="capItem">品項</label><select id="capItem"></select></div><div class="formrow"><label for="capTreat">處理方式</label><select id="capTreat"></select></div><div class="rowflex" style="margin:8px 0"><button id="capUse" class="small primary" type="button">填入標題並產生文案</button><button id="capCopy" class="small" type="button">複製文案</button></div><textarea id="capText" rows="8" style="width:100%;border:1px solid #ccd8d1;border-radius:7px;padding:8px;font:inherit" aria-label="貼文文案建議" placeholder="按「填入標題並產生文案」後，這裡會出現可直接貼到 FB / IG / LINE 的文字，可再自行修改。"></textarea><p class="help">文案由本機範本組成，不會上網。請依實際案例修改，並避免寫出無法證明的效果。</p></div></details> <details open><summary>08　圈出污漬放大（自己圈，自動放大）</summary><div class="content"><div class="rowflex"><button id="callMode" class="small" type="button">開始圈選污漬</button><button id="callClear" class="small danger" type="button">清除全部放大圈</button></div><p class="help">按「開始圈選污漬」後，在洗前或洗後的照片上按住拖曳，圈出污漬（手機用手指）。工具會在角落放一個放大圖，並在原位畫圈、用同色虛線連起來。洗前的圈是橘色、洗後是藍色；每張照片最多 3 個。</p><div id="callList" style="display:grid;gap:6px;margin:8px 0"></div><div class="formrow"><label for="callZoom">放大倍率 <output id="callZoomOut">3.0 倍</output></label><input id="callZoom" type="range" min="2" max="4" step="0.1" value="3"></div><div class="formrow"><label for="callCorner">放大圖位置</label><select id="callCorner"><option value="br">右下</option><option value="bl">左下</option><option value="tr">右上</option><option value="tl">左上</option></select></div><label class="check"><input id="callLabelOn" type="checkbox" checked>放大圖下方顯示小標籤</label><div class="formrow"><label for="callLabel">標籤文字</label><input id="callLabel" type="text" maxlength="12" value="放大"></div><p class="help">放大圖會出現在預覽與所有輸出（含批次、WEBP / PNG / SVG）。圈選的位置跟著照片走：移動、縮放、旋轉照片時，圈也會跟著移動。</p></div></details> <details><summary>操作紀錄 / 限制</summary><div class="content"><p class="help">照片與批次清單只在這個分頁暫存，關閉或重新整理不保留；要保留進度請按照片清單下方的「儲存專案檔」，下次用「開啟專案檔」接續。慣用版型不含照片。資料夾不會被改名、覆寫或刪除。支援 JPEG / PNG / WEBP / BMP；GIF 固定載入時的一幀。HEIC／HEIF：Safari 17 以上直接解碼；其他瀏覽器改用隨附的解碼元件（vendor 資料夾需和這個 HTML 放在一起），每張約 1 秒到數秒，Display P3 的照片會換算成 sRGB。解碼元件是 libheif（LGPL-3.0），授權說明在 vendor 資料夾。</p><pre id="log">準備就緒。</pre></div></details>
+<details open><summary>06　加值功能：光線・店家 QR</summary><div class="content"><label class="check"><input id="matchLight" data-field="matchLight" type="checkbox">拍攝光線一致（只修正兩張照片的曝光差）</label><p class="help" id="lightInfo"></p><p class="help">只把兩張照片的整體亮度拉到相近，用來抵消拍攝時光線不同，調整幅度約 ±20%。請不要拿來讓洗後看起來比實際乾淨。</p><label class="check" style="margin-top:10px"><input id="showQR" data-field="showQR" type="checkbox">在成品角落加上店家 QR（掃了前往網站）</label><div class="formrow"><label for="qrUrl">QR 網址</label><input id="qrUrl" data-field="qrUrl" type="text" maxlength="60" value="https://www.laundry.com.tw/"></div><div class="formrow"><label for="qrCorner">QR 位置</label><select id="qrCorner" data-field="qrCorner"><option value="br">右下</option><option value="bl">左下</option><option value="tr">右上</option><option value="tl">左上</option></select></div><div class="formrow"><label for="qrSize">QR 大小（占畫布寬 %）</label><input id="qrSize" data-field="qrSize" type="number" min="8" max="30" value="12"></div><p class="help">網址要以 http:// 或 https:// 開頭，上限 60 字元。QR 會出現在預覽與所有輸出（含批次），並蓋住照片一角，請選不影響主體的角落。輸出後建議用手機掃一次確認。</p></div></details> <details open><summary>07　標題與貼文文案建議</summary><div class="content"><div class="formrow"><label for="capItem">品項</label><select id="capItem"></select></div><div class="formrow"><label for="capTreat">處理方式</label><select id="capTreat"></select></div><div class="rowflex" style="margin:8px 0"><button id="capUse" class="small primary" type="button">填入標題並產生文案</button><button id="capCopy" class="small" type="button">複製文案</button></div><textarea id="capText" rows="8" style="width:100%;border:1px solid #ccd8d1;border-radius:7px;padding:8px;font:inherit" aria-label="貼文文案建議" placeholder="按「填入標題並產生文案」後，這裡會出現可直接貼到 FB / IG / LINE 的文字，可再自行修改。"></textarea><p class="help">文案由本機範本組成，不會上網。請依實際案例修改，並避免寫出無法證明的效果。</p></div></details> <details open><summary>08　圈出污漬放大（自己圈，自動放大）</summary><div class="content"><div class="rowflex"><button id="callMode" class="small" type="button">開始圈選污漬</button><button id="callClear" class="small danger" type="button">清除全部放大圈</button></div><p class="help">按「開始圈選污漬」後，在洗前或洗後的照片上按住拖曳，圈出污漬（手機用手指）。工具會在角落放一個放大圖，並在原位畫圈、用同色虛線連起來。洗前的圈是橘色、洗後是藍色；每張照片最多 3 個。</p><div id="callList" style="display:grid;gap:6px;margin:8px 0"></div><div class="formrow"><label for="callZoom">放大倍率 <output id="callZoomOut">3.0 倍</output></label><input id="callZoom" type="range" min="2" max="4" step="0.1" value="3"></div><div class="formrow"><label for="callCorner">放大圖位置</label><select id="callCorner"><option value="br">右下</option><option value="bl">左下</option><option value="tr">右上</option><option value="tl">左上</option></select></div><label class="check"><input id="callLabelOn" type="checkbox" checked>放大圖下方顯示小標籤</label><div class="formrow"><label for="callLabel">標籤文字</label><input id="callLabel" type="text" maxlength="12" value="放大"></div><p class="help">放大圖會出現在預覽與所有輸出（含批次、WEBP / PNG / SVG）。圈選的位置跟著照片走：移動、縮放、旋轉照片時，圈也會跟著移動。</p></div></details>
+<details open id="vecPanel"><summary>09　點陣圖轉向量圖（PNG/JPG → SVG）</summary><div class="content">
+<p class="help">把 PNG / JPG 轉成可以任意放大的 SVG 向量圖。全部在這個瀏覽器裡處理，圖片不會上傳。</p>
+<div id="vecDrop" class="vec-drop" tabindex="0" role="button" aria-label="選擇、拖入或貼上 PNG / JPG 圖片">選擇、拖入或貼上 PNG / JPG<small>按這裡選檔；電腦可拖曳進來，或點一下這裡再按 Ctrl+V / ⌘V 貼上。每張上限 5 MB。</small></div>
+<input type="file" id="vecInput" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden>
+<div class="vec-btns"><button type="button" id="vecPick" class="small">選擇圖片</button><button type="button" id="vecClear" class="small" disabled>清除</button></div>
+<div class="formrow"><label for="vecColors">顏色數 <output id="vecColorsOut">8</output></label><input id="vecColors" type="range" min="2" max="32" step="1" value="8"></div>
+<div class="formrow"><label for="vecDetail">細節 <output id="vecDetailOut">5</output></label><input id="vecDetail" type="range" min="1" max="10" step="1" value="5"></div>
+<div class="formrow"><label for="vecSmooth">平滑 <output id="vecSmoothOut">1</output></label><input id="vecSmooth" type="range" min="0" max="5" step="1" value="1"></div>
+<label class="check"><input id="vecTransparent" type="checkbox">背景改成透明（去掉和圖片邊緣相連的底色）</label>
+<p class="help">顏色數：越少越像簡單色塊。細節：越小越會忽略小雜點。平滑：越大邊緣越圓順，太大可能變模糊。</p>
+<div class="vec-previews"><figure><figcaption>原圖</figcaption><div class="vec-box checker" id="vecOrigBox"><span>尚未選擇圖片</span></div></figure><figure><figcaption>轉好的 SVG</figcaption><div class="vec-box checker" id="vecSvgBox"><span>尚未轉換</span></div></figure></div>
+<div class="vec-info" id="vecInfo" aria-live="polite"></div>
+<div class="vec-btns"><button type="button" id="vecDownload" class="primary" disabled>下載 SVG</button></div>
+<div class="vec-msg" id="vecMsg" role="status" aria-live="polite"></div>
+<p class="help"><b>適合：</b>輪廓清楚、色彩單純的 Logo、圖示、插畫、印章或線稿。<br><b>不適合：</b>一般照片（顏色和漸層太多，轉出來檔案很大，也不像原本的照片）。</p>
+<p class="help">轉檔用的是開源元件 imagetracerjs（公眾領域授權），說明在 vendor 資料夾。</p>
+</div></details>
+<details><summary>操作紀錄 / 限制</summary><div class="content"><p class="help">照片與批次清單只在這個分頁暫存，關閉或重新整理不保留；要保留進度請按照片清單下方的「儲存專案檔」，下次用「開啟專案檔」接續。慣用版型不含照片。資料夾不會被改名、覆寫或刪除。支援 JPEG / PNG / WEBP / BMP；GIF 固定載入時的一幀。HEIC／HEIF：Safari 17 以上直接解碼；其他瀏覽器改用隨附的解碼元件（vendor 資料夾需和這個 HTML 放在一起），每張約 1 秒到數秒，Display P3 的照片會換算成 sRGB。解碼元件是 libheif（LGPL-3.0），授權說明在 vendor 資料夾。</p><pre id="log">準備就緒。</pre></div></details>
 </aside>
 </main><footer class="footer"><span class="pill">● 本機處理</span><span id="status" role="status" aria-live="polite">加入兩張照片即可開始；不需要 Python 或安裝套件。</span><span class="local">不傳照片・不修改原圖</span><div class="mission">希望這個工具能幫助相關產業的各位節省時間，把省下的時間留給家人，也留給自己喜歡的事情。</div></footer>
 </div>
 
 <section id="tbApp" class="hidden" role="dialog" aria-modal="true" aria-label="沂恩圖片工具箱">
-<header class="tb-header"><div class="tb-brand"><span class="tb-monogram">EN</span><div><strong>沂恩圖片工具箱 <span class="pill">v6.4</span></strong><small>單機處理 · 原圖不變 · 單張與批次</small></div></div><div class="tb-top-actions">
+<header class="tb-header"><div class="tb-brand"><span class="tb-monogram">EN</span><div><strong>沂恩圖片工具箱 <span class="pill">v6.5</span></strong><small>單機處理 · 原圖不變 · 單張與批次</small></div></div><div class="tb-top-actions">
 <button id="tbBack">← 回對比工作區</button><button id="tbPick">＋ 加入照片</button><button id="tbFolder">加入資料夾</button><button id="tbUndo">↶ 上一步</button><button id="tbRedo">↷ 下一步</button><button class="primary" id="tbExport">輸出目前單張</button></div></header>
 <div class="tb-body"><nav class="tb-rail" aria-label="圖片工具"><button type="button" class="active" data-tb-tab="size"><span class="tb-icon" aria-hidden="true">↔</span>尺寸壓縮</button><button type="button" class="" data-tb-tab="crop"><span class="tb-icon" aria-hidden="true">⌑</span>裁切</button><button type="button" class="" data-tb-tab="rotate"><span class="tb-icon" aria-hidden="true">↻</span>旋轉</button><button type="button" class="" data-tb-tab="adjust"><span class="tb-icon" aria-hidden="true">◐</span>一般加強</button><button type="button" class="" data-tb-tab="mark"><span class="tb-icon" aria-hidden="true">Ⓐ</span>浮水印</button><button type="button" class="" data-tb-tab="privacy"><span class="tb-icon" aria-hidden="true">▦</span>隱私遮蔽</button><button type="button" class="" data-tb-tab="draw"><span class="tb-icon" aria-hidden="true">↗</span>標記圖卡</button><button type="button" class="" data-tb-tab="batch"><span class="tb-icon" aria-hidden="true">▤</span>批次輸出</button><button type="button" class="" data-tb-tab="presets"><span class="tb-icon" aria-hidden="true">☆</span>慣用版型</button></nav>
 <aside class="tb-library"><div class="tb-lib-head"><div class="tb-countline"><b>照片 <span id="tbCount">0</span></b><span id="tbCheckedCount">勾選 0 張</span></div><input id="tbSearch" placeholder="搜尋檔名…" aria-label="工具箱搜尋"><div class="tb-choose"><button id="tbSelectAll">勾選搜尋結果</button><button id="tbSelectNone">取消全部</button></div><div class="tb-choose"><button id="tbSaveProject" title="把照片與全部編輯存成一個檔案，下次可接續">儲存專案檔</button><button id="tbOpenProject" title="開啟先前儲存的專案檔">開啟專案檔</button></div></div><div id="tbFiles"></div><div class="tb-lib-foot"><b>拖照片到這裡也能加入。</b><br>點縮圖 = 編輯；勾選 = 納入批次。每張保留自己的裁切和遮蔽。</div></aside>
@@ -1546,6 +1585,1428 @@ function init64(){
   syncCallUI();
 }
 init64();
+})();
+</script>
+<script>
+/* BEGIN imagetracerjs 1.2.6 (unmodified, The Unlicense). Same copy as inside vendor/vector-worker.js; used only when a Web Worker cannot start (e.g. some file:// cases). See vendor/THIRD_PARTY_NOTICES.md. */
+/*
+	imagetracer.js version 1.2.6
+	Simple raster image tracer and vectorizer written in JavaScript.
+	andras@jankovics.net
+*/
+
+/*
+
+The Unlicense / PUBLIC DOMAIN
+
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to http://unlicense.org/
+
+*/
+
+(function(){ 'use strict';
+
+function ImageTracer(){
+	var _this = this;
+
+	this.versionnumber = '1.2.6',
+	
+	////////////////////////////////////////////////////////////
+	//
+	//  API
+	//
+	////////////////////////////////////////////////////////////
+	
+	// Loading an image from a URL, tracing when loaded,
+	// then executing callback with the scaled svg string as argument
+	this.imageToSVG = function( url, callback, options ){
+		options = _this.checkoptions(options);
+		// loading image, tracing and callback
+		_this.loadImage(
+			url,
+			function(canvas){
+				callback(
+					_this.imagedataToSVG( _this.getImgdata(canvas), options )
+				);
+			},
+			options
+		);
+	},// End of imageToSVG()
+	
+	// Tracing imagedata, then returning the scaled svg string
+	this.imagedataToSVG = function( imgd, options ){
+		options = _this.checkoptions(options);
+		// tracing imagedata
+		var td = _this.imagedataToTracedata( imgd, options );
+		// returning SVG string
+		return _this.getsvgstring(td, options);
+	},// End of imagedataToSVG()
+	
+	// Loading an image from a URL, tracing when loaded,
+	// then executing callback with tracedata as argument
+	this.imageToTracedata = function( url, callback, options ){
+		options = _this.checkoptions(options);
+		// loading image, tracing and callback
+		_this.loadImage(
+				url,
+				function(canvas){
+					callback(
+						_this.imagedataToTracedata( _this.getImgdata(canvas), options )
+					);
+				},
+				options
+		);
+	},// End of imageToTracedata()
+	
+	// Tracing imagedata, then returning tracedata (layers with paths, palette, image size)
+	this.imagedataToTracedata = function( imgd, options ){
+		options = _this.checkoptions(options);
+		
+		// 1. Color quantization
+		var ii = _this.colorquantization( imgd, options );
+		
+		if(options.layering === 0){// Sequential layering
+			
+			// create tracedata object
+			var tracedata = {
+				layers : [],
+				palette : ii.palette,
+				width : ii.array[0].length-2,
+				height : ii.array.length-2
+			};
+			
+			// Loop to trace each color layer
+			for(var colornum=0; colornum<ii.palette.length; colornum++){
+				
+				// layeringstep -> pathscan -> internodes -> batchtracepaths
+				var tracedlayer =
+					_this.batchtracepaths(
+							
+						_this.internodes(
+								
+							_this.pathscan(
+								_this.layeringstep( ii, colornum ),
+								options.pathomit
+							),
+							
+							options
+							
+						),
+						
+						options.ltres,
+						options.qtres
+						
+					);
+				
+				// adding traced layer
+				tracedata.layers.push(tracedlayer);
+				
+			}// End of color loop
+			
+		}else{// Parallel layering
+			// 2. Layer separation and edge detection
+			var ls = _this.layering( ii );
+			
+			// Optional edge node visualization
+			if(options.layercontainerid){ _this.drawLayers( ls, _this.specpalette, options.scale, options.layercontainerid ); }
+			
+			// 3. Batch pathscan
+			var bps = _this.batchpathscan( ls, options.pathomit );
+			
+			// 4. Batch interpollation
+			var bis = _this.batchinternodes( bps, options );
+			
+			// 5. Batch tracing and creating tracedata object
+			var tracedata = {
+				layers : _this.batchtracelayers( bis, options.ltres, options.qtres ),
+				palette : ii.palette,
+				width : imgd.width,
+				height : imgd.height
+			};
+			
+		}// End of parallel layering
+		
+		// return tracedata
+		return tracedata;
+		
+	},// End of imagedataToTracedata()
+	
+	this.optionpresets = {
+		'default': {
+			
+			// Tracing
+			corsenabled : false,
+			ltres : 1,
+			qtres : 1,
+			pathomit : 8,
+			rightangleenhance : true,
+			
+			// Color quantization
+			colorsampling : 2,
+			numberofcolors : 16,
+			mincolorratio : 0,
+			colorquantcycles : 3,
+			
+			// Layering method
+			layering : 0,
+			
+			// SVG rendering
+			strokewidth : 1,
+			linefilter : false,
+			scale : 1,
+			roundcoords : 1,
+			viewbox : false,
+			desc : false,
+			lcpr : 0,
+			qcpr : 0,
+			
+			// Blur
+			blurradius : 0,
+			blurdelta : 20
+			
+		},
+		'posterized1': { colorsampling:0, numberofcolors:2 },
+		'posterized2': { numberofcolors:4, blurradius:5 },
+		'curvy': { ltres:0.01, linefilter:true, rightangleenhance:false },
+		'sharp': { qtres:0.01, linefilter:false },
+		'detailed': { pathomit:0, roundcoords:2, ltres:0.5, qtres:0.5, numberofcolors:64 },
+		'smoothed': { blurradius:5, blurdelta: 64 },
+		'grayscale': { colorsampling:0, colorquantcycles:1, numberofcolors:7 },
+		'fixedpalette': { colorsampling:0, colorquantcycles:1, numberofcolors:27 },
+		'randomsampling1': { colorsampling:1, numberofcolors:8 },
+		'randomsampling2': { colorsampling:1, numberofcolors:64 },
+		'artistic1': { colorsampling:0, colorquantcycles:1, pathomit:0, blurradius:5, blurdelta: 64, ltres:0.01, linefilter:true, numberofcolors:16, strokewidth:2 },
+		'artistic2': { qtres:0.01, colorsampling:0, colorquantcycles:1, numberofcolors:4, strokewidth:0 },
+		'artistic3': { qtres:10, ltres:10, numberofcolors:8 },
+		'artistic4': { qtres:10, ltres:10, numberofcolors:64, blurradius:5, blurdelta: 256, strokewidth:2 },
+		'posterized3': { ltres: 1, qtres: 1, pathomit: 20, rightangleenhance: true, colorsampling: 0, numberofcolors: 3,
+			mincolorratio: 0, colorquantcycles: 3, blurradius: 3, blurdelta: 20, strokewidth: 0, linefilter: false,
+			roundcoords: 1, pal: [ { r: 0, g: 0, b: 100, a: 255 }, { r: 255, g: 255, b: 255, a: 255 } ] }
+	},// End of optionpresets
+	
+	// creating options object, setting defaults for missing values
+	this.checkoptions = function(options){
+		options = options || {};
+		// Option preset
+		if(typeof options === 'string'){
+			options = options.toLowerCase();
+			if( _this.optionpresets[options] ){ options = _this.optionpresets[options]; }else{ options = {}; }
+		}
+		// Defaults
+		var ok = Object.keys(_this.optionpresets['default']);
+		for(var k=0; k<ok.length; k++){
+			if(!options.hasOwnProperty(ok[k])){ options[ok[k]] = _this.optionpresets['default'][ok[k]]; }
+		}
+		// options.pal is not defined here, the custom palette should be added externally: options.pal = [ { 'r':0, 'g':0, 'b':0, 'a':255 }, {...}, ... ];
+		// options.layercontainerid is not defined here, can be added externally: options.layercontainerid = 'mydiv'; ... <div id="mydiv"></div>
+		return options;
+	},// End of checkoptions()
+	
+	////////////////////////////////////////////////////////////
+	//
+	//  Vectorizing functions
+	//
+	////////////////////////////////////////////////////////////
+	
+	// 1. Color quantization
+	// Using a form of k-means clustering repeatead options.colorquantcycles times. http://en.wikipedia.org/wiki/Color_quantization
+	this.colorquantization = function( imgd, options ){
+		var arr = [], idx=0, cd,cdl,ci, paletteacc = [], pixelnum = imgd.width * imgd.height, i, j, k, cnt, palette;
+		
+		// imgd.data must be RGBA, not just RGB
+		if( imgd.data.length < pixelnum * 4 ){
+			var newimgddata = new Uint8ClampedArray(pixelnum * 4);
+			for(var pxcnt = 0; pxcnt < pixelnum ; pxcnt++){
+				newimgddata[pxcnt*4  ] = imgd.data[pxcnt*3  ];
+				newimgddata[pxcnt*4+1] = imgd.data[pxcnt*3+1];
+				newimgddata[pxcnt*4+2] = imgd.data[pxcnt*3+2];
+				newimgddata[pxcnt*4+3] = 255;
+			}
+			imgd.data = newimgddata;
+		}// End of RGBA imgd.data check
+		
+		// Filling arr (color index array) with -1
+		for( j=0; j<imgd.height+2; j++ ){ arr[j]=[]; for(i=0; i<imgd.width+2 ; i++){ arr[j][i] = -1; } }
+		
+		// Use custom palette if pal is defined or sample / generate custom length palette
+		if(options.pal){
+			palette = options.pal;
+		}else if(options.colorsampling === 0){
+			palette = _this.generatepalette(options.numberofcolors);
+		}else if(options.colorsampling === 1){
+			palette = _this.samplepalette( options.numberofcolors, imgd );
+		}else{
+			palette = _this.samplepalette2( options.numberofcolors, imgd );
+		}
+		
+		// Selective Gaussian blur preprocessing
+		if( options.blurradius > 0 ){ imgd = _this.blur( imgd, options.blurradius, options.blurdelta ); }
+		
+		// Repeat clustering step options.colorquantcycles times
+		for( cnt=0; cnt < options.colorquantcycles; cnt++ ){
+			
+			// Average colors from the second iteration
+			if(cnt>0){
+				// averaging paletteacc for palette
+				for( k=0; k < palette.length; k++ ){
+					
+					// averaging
+					if( paletteacc[k].n > 0 ){
+						palette[k] = {  r: Math.floor( paletteacc[k].r / paletteacc[k].n ),
+										g: Math.floor( paletteacc[k].g / paletteacc[k].n ),
+										b: Math.floor( paletteacc[k].b / paletteacc[k].n ),
+										a:  Math.floor( paletteacc[k].a / paletteacc[k].n ) };
+					}
+					
+					// Randomizing a color, if there are too few pixels and there will be a new cycle
+					if( ( paletteacc[k].n/pixelnum < options.mincolorratio ) && ( cnt < options.colorquantcycles-1 ) ){
+						palette[k] = {  r: Math.floor(Math.random()*255),
+										g: Math.floor(Math.random()*255),
+										b: Math.floor(Math.random()*255),
+										a: Math.floor(Math.random()*255) };
+					}
+					
+				}// End of palette loop
+			}// End of Average colors from the second iteration
+			
+			// Reseting palette accumulator for averaging
+			for( i=0; i < palette.length; i++ ){ paletteacc[i] = { r:0, g:0, b:0, a:0, n:0 }; }
+			
+			// loop through all pixels
+			for( j=0; j < imgd.height; j++ ){
+				for( i=0; i < imgd.width; i++ ){
+					
+					// pixel index
+					idx = (j*imgd.width+i)*4;
+					
+					// find closest color from palette by measuring (rectilinear) color distance between this pixel and all palette colors
+					ci=0; cdl = 1024; // 4 * 256 is the maximum RGBA distance
+					for( k=0; k<palette.length; k++ ){
+						
+						// In my experience, https://en.wikipedia.org/wiki/Rectilinear_distance works better than https://en.wikipedia.org/wiki/Euclidean_distance
+						cd = Math.abs(palette[k].r-imgd.data[idx]) + Math.abs(palette[k].g-imgd.data[idx+1]) + Math.abs(palette[k].b-imgd.data[idx+2]) + Math.abs(palette[k].a-imgd.data[idx+3]);
+						
+						// Remember this color if this is the closest yet
+						if(cd<cdl){ cdl = cd; ci = k; }
+						
+					}// End of palette loop
+					
+					// add to palettacc
+					paletteacc[ci].r += imgd.data[idx  ];
+					paletteacc[ci].g += imgd.data[idx+1];
+					paletteacc[ci].b += imgd.data[idx+2];
+					paletteacc[ci].a += imgd.data[idx+3];
+					paletteacc[ci].n++;
+					
+					// update the indexed color array
+					arr[j+1][i+1] = ci;
+					
+				}// End of i loop
+			}// End of j loop
+			
+		}// End of Repeat clustering step options.colorquantcycles times
+		
+		return { array:arr, palette:palette };
+		
+	},// End of colorquantization()
+	
+	// Sampling a palette from imagedata
+	this.samplepalette = function( numberofcolors, imgd ){
+		var idx, palette=[];
+		for(var i=0; i<numberofcolors; i++){
+			idx = Math.floor( Math.random() * imgd.data.length / 4 ) * 4;
+			palette.push({ r:imgd.data[idx  ], g:imgd.data[idx+1], b:imgd.data[idx+2], a:imgd.data[idx+3] });
+		}
+		return palette;
+	},// End of samplepalette()
+	
+	// Deterministic sampling a palette from imagedata: rectangular grid
+	this.samplepalette2 = function( numberofcolors, imgd ){
+		var idx, palette=[], ni = Math.ceil(Math.sqrt(numberofcolors)), nj = Math.ceil(numberofcolors/ni),
+			vx = imgd.width / (ni+1), vy = imgd.height / (nj+1);
+		for(var j=0; j<nj; j++){
+			for(var i=0; i<ni; i++){
+				if(palette.length === numberofcolors){
+					break;
+				}else{
+					idx = Math.floor( ((j+1)*vy) * imgd.width + ((i+1)*vx) ) * 4;
+					palette.push( { r:imgd.data[idx], g:imgd.data[idx+1], b:imgd.data[idx+2], a:imgd.data[idx+3] } );
+				}
+			}
+		}
+		return palette;
+	},// End of samplepalette2()
+	
+	// Generating a palette with numberofcolors
+	this.generatepalette = function(numberofcolors){
+		var palette = [], rcnt, gcnt, bcnt;
+		if(numberofcolors<8){
+			
+			// Grayscale
+			var graystep = Math.floor(255/(numberofcolors-1));
+			for(var i=0; i<numberofcolors; i++){ palette.push({ r:i*graystep, g:i*graystep, b:i*graystep, a:255 }); }
+			
+		}else{
+			
+			// RGB color cube
+			var colorqnum = Math.floor(Math.pow(numberofcolors, 1/3)), // Number of points on each edge on the RGB color cube
+				colorstep = Math.floor(255/(colorqnum-1)), // distance between points
+				rndnum = numberofcolors - colorqnum*colorqnum*colorqnum; // number of random colors
+			
+			for(rcnt=0; rcnt<colorqnum; rcnt++){
+				for(gcnt=0; gcnt<colorqnum; gcnt++){
+					for(bcnt=0; bcnt<colorqnum; bcnt++){
+						palette.push( { r:rcnt*colorstep, g:gcnt*colorstep, b:bcnt*colorstep, a:255 } );
+					}// End of blue loop
+				}// End of green loop
+			}// End of red loop
+			
+			// Rest is random
+			for(rcnt=0; rcnt<rndnum; rcnt++){ palette.push({ r:Math.floor(Math.random()*255), g:Math.floor(Math.random()*255), b:Math.floor(Math.random()*255), a:Math.floor(Math.random()*255) }); }
+
+		}// End of numberofcolors check
+		
+		return palette;
+	},// End of generatepalette()
+		
+	// 2. Layer separation and edge detection
+	// Edge node types ( ▓: this layer or 1; ░: not this layer or 0 )
+	// 12  ░░  ▓░  ░▓  ▓▓  ░░  ▓░  ░▓  ▓▓  ░░  ▓░  ░▓  ▓▓  ░░  ▓░  ░▓  ▓▓
+	// 48  ░░  ░░  ░░  ░░  ░▓  ░▓  ░▓  ░▓  ▓░  ▓░  ▓░  ▓░  ▓▓  ▓▓  ▓▓  ▓▓
+	//     0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
+	this.layering = function(ii){
+		// Creating layers for each indexed color in arr
+		var layers = [], val=0, ah = ii.array.length, aw = ii.array[0].length, n1,n2,n3,n4,n5,n6,n7,n8, i, j, k;
+		
+		// Create layers
+		for(k=0; k<ii.palette.length; k++){
+			layers[k] = [];
+			for(j=0; j<ah; j++){
+				layers[k][j] = [];
+				for(i=0; i<aw; i++){
+					layers[k][j][i]=0;
+				}
+			}
+		}
+		
+		// Looping through all pixels and calculating edge node type
+		for(j=1; j<ah-1; j++){
+			for(i=1; i<aw-1; i++){
+				
+				// This pixel's indexed color
+				val = ii.array[j][i];
+				
+				// Are neighbor pixel colors the same?
+				n1 = ii.array[j-1][i-1]===val ? 1 : 0;
+				n2 = ii.array[j-1][i  ]===val ? 1 : 0;
+				n3 = ii.array[j-1][i+1]===val ? 1 : 0;
+				n4 = ii.array[j  ][i-1]===val ? 1 : 0;
+				n5 = ii.array[j  ][i+1]===val ? 1 : 0;
+				n6 = ii.array[j+1][i-1]===val ? 1 : 0;
+				n7 = ii.array[j+1][i  ]===val ? 1 : 0;
+				n8 = ii.array[j+1][i+1]===val ? 1 : 0;
+				
+				// this pixel's type and looking back on previous pixels
+				layers[val][j+1][i+1] = 1 + n5 * 2 + n8 * 4 + n7 * 8 ;
+				if(!n4){ layers[val][j+1][i  ] = 0 + 2 + n7 * 4 + n6 * 8 ; }
+				if(!n2){ layers[val][j  ][i+1] = 0 + n3*2 + n5 * 4 + 8 ; }
+				if(!n1){ layers[val][j  ][i  ] = 0 + n2*2 + 4 + n4 * 8 ; }
+				
+			}// End of i loop
+		}// End of j loop
+		
+		return layers;
+	},// End of layering()
+	
+	// 2. Layer separation and edge detection
+	// Edge node types ( ▓: this layer or 1; ░: not this layer or 0 )
+	// 12  ░░  ▓░  ░▓  ▓▓  ░░  ▓░  ░▓  ▓▓  ░░  ▓░  ░▓  ▓▓  ░░  ▓░  ░▓  ▓▓
+	// 48  ░░  ░░  ░░  ░░  ░▓  ░▓  ░▓  ░▓  ▓░  ▓░  ▓░  ▓░  ▓▓  ▓▓  ▓▓  ▓▓
+	//     0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
+	this.layeringstep = function(ii,cnum){
+		// Creating layers for each indexed color in arr
+		var layer = [], val=0, ah = ii.array.length, aw = ii.array[0].length, n1,n2,n3,n4,n5,n6,n7,n8, i, j, k;
+		
+		// Create layer
+		for(j=0; j<ah; j++){
+			layer[j] = [];
+			for(i=0; i<aw; i++){
+				layer[j][i]=0;
+			}
+		}
+		
+		// Looping through all pixels and calculating edge node type
+		for(j=1; j<ah; j++){
+			for(i=1; i<aw; i++){
+				layer[j][i] =
+					( ii.array[j-1][i-1]===cnum ? 1 : 0 ) +
+					( ii.array[j-1][i]===cnum ? 2 : 0 ) +
+					( ii.array[j][i-1]===cnum ? 8 : 0 ) +
+					( ii.array[j][i]===cnum ? 4 : 0 )
+				;
+			}// End of i loop
+		}// End of j loop
+			
+		return layer;
+	},// End of layeringstep()
+	
+	// Point in polygon test
+	this.pointinpoly = function( p, pa ){
+		var isin=false;
+
+		for(var i=0,j=pa.length-1; i<pa.length; j=i++){
+			isin =
+				( ((pa[i].y > p.y) !== (pa[j].y > p.y)) && (p.x < (pa[j].x - pa[i].x) * (p.y - pa[i].y) / (pa[j].y - pa[i].y) + pa[i].x) )
+				? !isin : isin;
+		}
+
+		return isin;
+	},
+	
+	// Lookup tables for pathscan
+	// pathscan_combined_lookup[ arr[py][px] ][ dir ] = [nextarrpypx, nextdir, deltapx, deltapy];
+	this.pathscan_combined_lookup = [
+		[[-1,-1,-1,-1], [-1,-1,-1,-1], [-1,-1,-1,-1], [-1,-1,-1,-1]],// arr[py][px]===0 is invalid
+		[[ 0, 1, 0,-1], [-1,-1,-1,-1], [-1,-1,-1,-1], [ 0, 2,-1, 0]],
+		[[-1,-1,-1,-1], [-1,-1,-1,-1], [ 0, 1, 0,-1], [ 0, 0, 1, 0]],
+		[[ 0, 0, 1, 0], [-1,-1,-1,-1], [ 0, 2,-1, 0], [-1,-1,-1,-1]],
+		
+		[[-1,-1,-1,-1], [ 0, 0, 1, 0], [ 0, 3, 0, 1], [-1,-1,-1,-1]],
+		[[13, 3, 0, 1], [13, 2,-1, 0], [ 7, 1, 0,-1], [ 7, 0, 1, 0]],
+		[[-1,-1,-1,-1], [ 0, 1, 0,-1], [-1,-1,-1,-1], [ 0, 3, 0, 1]],
+		[[ 0, 3, 0, 1], [ 0, 2,-1, 0], [-1,-1,-1,-1], [-1,-1,-1,-1]],
+		
+		[[ 0, 3, 0, 1], [ 0, 2,-1, 0], [-1,-1,-1,-1], [-1,-1,-1,-1]],
+		[[-1,-1,-1,-1], [ 0, 1, 0,-1], [-1,-1,-1,-1], [ 0, 3, 0, 1]],
+		[[11, 1, 0,-1], [14, 0, 1, 0], [14, 3, 0, 1], [11, 2,-1, 0]],
+		[[-1,-1,-1,-1], [ 0, 0, 1, 0], [ 0, 3, 0, 1], [-1,-1,-1,-1]],
+		
+		[[ 0, 0, 1, 0], [-1,-1,-1,-1], [ 0, 2,-1, 0], [-1,-1,-1,-1]],
+		[[-1,-1,-1,-1], [-1,-1,-1,-1], [ 0, 1, 0,-1], [ 0, 0, 1, 0]],
+		[[ 0, 1, 0,-1], [-1,-1,-1,-1], [-1,-1,-1,-1], [ 0, 2,-1, 0]],
+		[[-1,-1,-1,-1], [-1,-1,-1,-1], [-1,-1,-1,-1], [-1,-1,-1,-1]]// arr[py][px]===15 is invalid
+	],
+
+	// 3. Walking through an edge node array, discarding edge node types 0 and 15 and creating paths from the rest.
+	// Walk directions (dir): 0 > ; 1 ^ ; 2 < ; 3 v 
+	this.pathscan = function( arr, pathomit ){
+		var paths=[], pacnt=0, pcnt=0, px=0, py=0, w = arr[0].length, h = arr.length,
+			dir=0, pathfinished=true, holepath=false, lookuprow;
+		
+		for(var j=0; j<h; j++){
+			for(var i=0; i<w; i++){
+				if( (arr[j][i] == 4) || ( arr[j][i] == 11) ){ // Other values are not valid
+					
+					// Init
+					px = i; py = j;
+					paths[pacnt] = {};
+					paths[pacnt].points = [];
+					paths[pacnt].boundingbox = [px,py,px,py];
+					paths[pacnt].holechildren = [];
+					pathfinished = false;
+					pcnt=0;
+					holepath = (arr[j][i]==11);
+					dir = 1;
+
+					// Path points loop
+					while(!pathfinished){
+						
+						// New path point
+						paths[pacnt].points[pcnt] = {};
+						paths[pacnt].points[pcnt].x = px-1;
+						paths[pacnt].points[pcnt].y = py-1;
+						paths[pacnt].points[pcnt].t = arr[py][px];
+						
+						// Bounding box
+						if( (px-1) < paths[pacnt].boundingbox[0] ){ paths[pacnt].boundingbox[0] = px-1; }
+						if( (px-1) > paths[pacnt].boundingbox[2] ){ paths[pacnt].boundingbox[2] = px-1; }
+						if( (py-1) < paths[pacnt].boundingbox[1] ){ paths[pacnt].boundingbox[1] = py-1; }
+						if( (py-1) > paths[pacnt].boundingbox[3] ){ paths[pacnt].boundingbox[3] = py-1; }
+						
+						// Next: look up the replacement, direction and coordinate changes = clear this cell, turn if required, walk forward
+						lookuprow = _this.pathscan_combined_lookup[ arr[py][px] ][ dir ];
+						arr[py][px] = lookuprow[0]; dir = lookuprow[1]; px += lookuprow[2]; py += lookuprow[3];
+
+						// Close path
+						if( (px-1 === paths[pacnt].points[0].x ) && ( py-1 === paths[pacnt].points[0].y ) ){
+							pathfinished = true;
+							
+							// Discarding paths shorter than pathomit
+							if( paths[pacnt].points.length < pathomit ){
+								paths.pop();
+							}else{
+							
+								paths[pacnt].isholepath = holepath ? true : false;
+								
+								// Finding the parent shape for this hole
+								if(holepath){
+									
+									var parentidx = 0, parentbbox = [-1,-1,w+1,h+1];
+									for(var parentcnt=0; parentcnt < pacnt; parentcnt++){
+										if( (!paths[parentcnt].isholepath) &&
+											_this.boundingboxincludes( paths[parentcnt].boundingbox , paths[pacnt].boundingbox ) &&
+											_this.boundingboxincludes( parentbbox , paths[parentcnt].boundingbox ) &&
+											_this.pointinpoly( paths[pacnt].points[0], paths[parentcnt].points )
+										){
+											parentidx = parentcnt;
+											parentbbox = paths[parentcnt].boundingbox;
+										}
+									}
+									
+									paths[parentidx].holechildren.push( pacnt );
+									
+								}// End of holepath parent finding
+								
+								pacnt++;
+							
+							}
+							
+						}// End of Close path
+						
+						pcnt++;
+						
+					}// End of Path points loop
+					
+				}// End of Follow path
+				
+			}// End of i loop
+		}// End of j loop
+		
+		return paths;
+	},// End of pathscan()
+	
+	this.boundingboxincludes = function( parentbbox, childbbox ){
+		return ( ( parentbbox[0] < childbbox[0] ) && ( parentbbox[1] < childbbox[1] ) && ( parentbbox[2] > childbbox[2] ) && ( parentbbox[3] > childbbox[3] ) );
+	},// End of boundingboxincludes()
+	
+	// 3. Batch pathscan
+	this.batchpathscan = function( layers, pathomit ){
+		var bpaths = [];
+		for(var k in layers){
+			if(!layers.hasOwnProperty(k)){ continue; }
+			bpaths[k] = _this.pathscan( layers[k], pathomit );
+		}
+		return bpaths;
+	},
+	
+	// 4. interpollating between path points for nodes with 8 directions ( East, SouthEast, S, SW, W, NW, N, NE )
+	this.internodes = function( paths, options ){
+		var ins = [], palen=0, nextidx=0, nextidx2=0, previdx=0, previdx2=0, pacnt, pcnt;
+		
+		// paths loop
+		for(pacnt=0; pacnt<paths.length; pacnt++){
+			
+			ins[pacnt] = {};
+			ins[pacnt].points = [];
+			ins[pacnt].boundingbox = paths[pacnt].boundingbox;
+			ins[pacnt].holechildren = paths[pacnt].holechildren;
+			ins[pacnt].isholepath = paths[pacnt].isholepath;
+			palen = paths[pacnt].points.length;
+			
+			// pathpoints loop
+			for(pcnt=0; pcnt<palen; pcnt++){
+			
+				// next and previous point indexes
+				nextidx = (pcnt+1)%palen; nextidx2 = (pcnt+2)%palen; previdx = (pcnt-1+palen)%palen; previdx2 = (pcnt-2+palen)%palen;
+				
+				// right angle enhance
+				if( options.rightangleenhance && _this.testrightangle( paths[pacnt], previdx2, previdx, pcnt, nextidx, nextidx2 ) ){
+					
+					// Fix previous direction
+					if(ins[pacnt].points.length > 0){
+						ins[pacnt].points[ ins[pacnt].points.length-1 ].linesegment = _this.getdirection(
+								ins[pacnt].points[ ins[pacnt].points.length-1 ].x,
+								ins[pacnt].points[ ins[pacnt].points.length-1 ].y,
+								paths[pacnt].points[pcnt].x,
+								paths[pacnt].points[pcnt].y
+							);
+					}
+					
+					// This corner point
+					ins[pacnt].points.push({
+						x : paths[pacnt].points[pcnt].x,
+						y : paths[pacnt].points[pcnt].y,
+						linesegment : _this.getdirection(
+								paths[pacnt].points[pcnt].x,
+								paths[pacnt].points[pcnt].y,
+								(( paths[pacnt].points[pcnt].x + paths[pacnt].points[nextidx].x ) /2),
+								(( paths[pacnt].points[pcnt].y + paths[pacnt].points[nextidx].y ) /2)
+							)
+					});
+					
+				}// End of right angle enhance
+				
+				// interpolate between two path points
+				ins[pacnt].points.push({
+					x : (( paths[pacnt].points[pcnt].x + paths[pacnt].points[nextidx].x ) /2),
+					y : (( paths[pacnt].points[pcnt].y + paths[pacnt].points[nextidx].y ) /2),
+					linesegment : _this.getdirection(
+							(( paths[pacnt].points[pcnt].x + paths[pacnt].points[nextidx].x ) /2),
+							(( paths[pacnt].points[pcnt].y + paths[pacnt].points[nextidx].y ) /2),
+							(( paths[pacnt].points[nextidx].x + paths[pacnt].points[nextidx2].x ) /2),
+							(( paths[pacnt].points[nextidx].y + paths[pacnt].points[nextidx2].y ) /2)
+						)
+				});
+				
+			}// End of pathpoints loop
+						
+		}// End of paths loop
+		
+		return ins;
+	},// End of internodes()
+	
+	this.testrightangle = function( path, idx1, idx2, idx3, idx4, idx5 ){
+		return ( (( path.points[idx3].x === path.points[idx1].x) &&
+				  ( path.points[idx3].x === path.points[idx2].x) &&
+				  ( path.points[idx3].y === path.points[idx4].y) &&
+				  ( path.points[idx3].y === path.points[idx5].y)
+				 ) ||
+				 (( path.points[idx3].y === path.points[idx1].y) &&
+				  ( path.points[idx3].y === path.points[idx2].y) &&
+				  ( path.points[idx3].x === path.points[idx4].x) &&
+				  ( path.points[idx3].x === path.points[idx5].x)
+				 )
+		);
+	},// End of testrightangle()
+	
+	this.getdirection = function( x1, y1, x2, y2 ){
+		var val = 8;
+		if(x1 < x2){
+			if     (y1 < y2){ val = 1; }// SouthEast
+			else if(y1 > y2){ val = 7; }// NE
+			else            { val = 0; }// E
+		}else if(x1 > x2){
+			if     (y1 < y2){ val = 3; }// SW
+			else if(y1 > y2){ val = 5; }// NW
+			else            { val = 4; }// W
+		}else{
+			if     (y1 < y2){ val = 2; }// S
+			else if(y1 > y2){ val = 6; }// N
+			else            { val = 8; }// center, this should not happen
+		}
+		return val;
+	},// End of getdirection()
+	
+	// 4. Batch interpollation
+	this.batchinternodes = function( bpaths, options ){
+		var binternodes = [];
+		for (var k in bpaths) {
+			if(!bpaths.hasOwnProperty(k)){ continue; }
+			binternodes[k] = _this.internodes(bpaths[k], options);
+		}
+		return binternodes;
+	},
+	
+	// 5. tracepath() : recursively trying to fit straight and quadratic spline segments on the 8 direction internode path
+	
+	// 5.1. Find sequences of points with only 2 segment types
+	// 5.2. Fit a straight line on the sequence
+	// 5.3. If the straight line fails (distance error > ltres), find the point with the biggest error
+	// 5.4. Fit a quadratic spline through errorpoint (project this to get controlpoint), then measure errors on every point in the sequence
+	// 5.5. If the spline fails (distance error > qtres), find the point with the biggest error, set splitpoint = fitting point
+	// 5.6. Split sequence and recursively apply 5.2. - 5.6. to startpoint-splitpoint and splitpoint-endpoint sequences
+	
+	this.tracepath = function( path, ltres, qtres ){
+		var pcnt=0, segtype1, segtype2, seqend, smp = {};
+		smp.segments = [];
+		smp.boundingbox = path.boundingbox;
+		smp.holechildren = path.holechildren;
+		smp.isholepath = path.isholepath;
+		
+		while(pcnt < path.points.length){
+			// 5.1. Find sequences of points with only 2 segment types
+			segtype1 = path.points[pcnt].linesegment; segtype2 = -1; seqend=pcnt+1;
+			while(
+				((path.points[seqend].linesegment === segtype1) || (path.points[seqend].linesegment === segtype2) || (segtype2 === -1))
+				&& (seqend < path.points.length-1) ){
+				
+				if((path.points[seqend].linesegment!==segtype1) && (segtype2===-1)){ segtype2 = path.points[seqend].linesegment; }
+				seqend++;
+				
+			}
+			if(seqend === path.points.length-1){ seqend = 0; }
+
+			// 5.2. - 5.6. Split sequence and recursively apply 5.2. - 5.6. to startpoint-splitpoint and splitpoint-endpoint sequences
+			smp.segments = smp.segments.concat( _this.fitseq(path, ltres, qtres, pcnt, seqend) );
+			
+			// forward pcnt;
+			if(seqend>0){ pcnt = seqend; }else{ pcnt = path.points.length; }
+			
+		}// End of pcnt loop
+		
+		return smp;
+	},// End of tracepath()
+		
+	// 5.2. - 5.6. recursively fitting a straight or quadratic line segment on this sequence of path nodes,
+	// called from tracepath()
+	this.fitseq = function( path, ltres, qtres, seqstart, seqend ){
+		// return if invalid seqend
+		if( (seqend>path.points.length) || (seqend<0) ){ return []; }
+		// variables
+		var errorpoint=seqstart, errorval=0, curvepass=true, px, py, dist2;
+		var tl = (seqend-seqstart); if(tl<0){ tl += path.points.length; }
+		var vx = (path.points[seqend].x-path.points[seqstart].x) / tl,
+			vy = (path.points[seqend].y-path.points[seqstart].y) / tl;
+		
+		// 5.2. Fit a straight line on the sequence
+		var pcnt = (seqstart+1) % path.points.length, pl;
+		while(pcnt != seqend){
+			pl = pcnt-seqstart; if(pl<0){ pl += path.points.length; }
+			px = path.points[seqstart].x + vx * pl; py = path.points[seqstart].y + vy * pl;
+			dist2 = (path.points[pcnt].x-px)*(path.points[pcnt].x-px) + (path.points[pcnt].y-py)*(path.points[pcnt].y-py);
+			if(dist2>ltres){curvepass=false;}
+			if(dist2>errorval){ errorpoint=pcnt; errorval=dist2; }
+			pcnt = (pcnt+1)%path.points.length;
+		}
+		// return straight line if fits
+		if(curvepass){ return [{ type:'L', x1:path.points[seqstart].x, y1:path.points[seqstart].y, x2:path.points[seqend].x, y2:path.points[seqend].y }]; }
+		
+		// 5.3. If the straight line fails (distance error>ltres), find the point with the biggest error
+		var fitpoint = errorpoint; curvepass = true; errorval = 0;
+		
+		// 5.4. Fit a quadratic spline through this point, measure errors on every point in the sequence
+		// helpers and projecting to get control point
+		var t=(fitpoint-seqstart)/tl, t1=(1-t)*(1-t), t2=2*(1-t)*t, t3=t*t;
+		var cpx = (t1*path.points[seqstart].x + t3*path.points[seqend].x - path.points[fitpoint].x)/-t2 ,
+			cpy = (t1*path.points[seqstart].y + t3*path.points[seqend].y - path.points[fitpoint].y)/-t2 ;
+		
+		// Check every point
+		pcnt = seqstart+1;
+		while(pcnt != seqend){
+			t=(pcnt-seqstart)/tl; t1=(1-t)*(1-t); t2=2*(1-t)*t; t3=t*t;
+			px = t1 * path.points[seqstart].x + t2 * cpx + t3 * path.points[seqend].x;
+			py = t1 * path.points[seqstart].y + t2 * cpy + t3 * path.points[seqend].y;
+			
+			dist2 = (path.points[pcnt].x-px)*(path.points[pcnt].x-px) + (path.points[pcnt].y-py)*(path.points[pcnt].y-py);
+			
+			if(dist2>qtres){curvepass=false;}
+			if(dist2>errorval){ errorpoint=pcnt; errorval=dist2; }
+			pcnt = (pcnt+1)%path.points.length;
+		}
+		// return spline if fits
+		if(curvepass){ return [{ type:'Q', x1:path.points[seqstart].x, y1:path.points[seqstart].y, x2:cpx, y2:cpy, x3:path.points[seqend].x, y3:path.points[seqend].y }]; }
+		// 5.5. If the spline fails (distance error>qtres), find the point with the biggest error
+		var splitpoint = fitpoint; // Earlier: Math.floor((fitpoint + errorpoint)/2);
+		
+		// 5.6. Split sequence and recursively apply 5.2. - 5.6. to startpoint-splitpoint and splitpoint-endpoint sequences
+		return _this.fitseq( path, ltres, qtres, seqstart, splitpoint ).concat(
+				_this.fitseq( path, ltres, qtres, splitpoint, seqend ) );
+		
+	},// End of fitseq()
+	
+	// 5. Batch tracing paths
+	this.batchtracepaths = function(internodepaths,ltres,qtres){
+		var btracedpaths = [];
+		for(var k in internodepaths){
+			if(!internodepaths.hasOwnProperty(k)){ continue; }
+			btracedpaths.push( _this.tracepath(internodepaths[k],ltres,qtres) );
+		}
+		return btracedpaths;
+	},
+	
+	// 5. Batch tracing layers
+	this.batchtracelayers = function(binternodes, ltres, qtres){
+		var btbis = [];
+		for(var k in binternodes){
+			if(!binternodes.hasOwnProperty(k)){ continue; }
+			btbis[k] = _this.batchtracepaths(binternodes[k], ltres, qtres);
+		}
+		return btbis;
+	},
+	
+	////////////////////////////////////////////////////////////
+	//
+	//  SVG Drawing functions
+	//
+	////////////////////////////////////////////////////////////
+	
+	// Rounding to given decimals https://stackoverflow.com/questions/11832914/round-to-at-most-2-decimal-places-in-javascript
+	this.roundtodec = function(val,places){ return +val.toFixed(places); },
+	
+	// Getting SVG path element string from a traced path
+	this.svgpathstring = function( tracedata, lnum, pathnum, options ){
+		
+		var layer = tracedata.layers[lnum], smp = layer[pathnum], str='', pcnt;
+		
+		// Line filter
+		if(options.linefilter && (smp.segments.length < 3)){ return str; }
+		
+		// Starting path element, desc contains layer and path number
+		str = '<path '+
+			( options.desc ? ('desc="l '+lnum+' p '+pathnum+'" ') : '' ) +
+			_this.tosvgcolorstr(tracedata.palette[lnum], options) +
+			'd="';
+		
+		// Creating non-hole path string
+		if( options.roundcoords === -1 ){
+			str += 'M '+ smp.segments[0].x1 * options.scale +' '+ smp.segments[0].y1 * options.scale +' ';
+			for(pcnt=0; pcnt<smp.segments.length; pcnt++){
+				str += smp.segments[pcnt].type +' '+ smp.segments[pcnt].x2 * options.scale +' '+ smp.segments[pcnt].y2 * options.scale +' ';
+				if(smp.segments[pcnt].hasOwnProperty('x3')){
+					str += smp.segments[pcnt].x3 * options.scale +' '+ smp.segments[pcnt].y3 * options.scale +' ';
+				}
+			}
+			str += 'Z ';
+		}else{
+			str += 'M '+ _this.roundtodec( smp.segments[0].x1 * options.scale, options.roundcoords ) +' '+ _this.roundtodec( smp.segments[0].y1 * options.scale, options.roundcoords ) +' ';
+			for(pcnt=0; pcnt<smp.segments.length; pcnt++){
+				str += smp.segments[pcnt].type +' '+ _this.roundtodec( smp.segments[pcnt].x2 * options.scale, options.roundcoords ) +' '+ _this.roundtodec( smp.segments[pcnt].y2 * options.scale, options.roundcoords ) +' ';
+				if(smp.segments[pcnt].hasOwnProperty('x3')){
+					str += _this.roundtodec( smp.segments[pcnt].x3 * options.scale, options.roundcoords ) +' '+ _this.roundtodec( smp.segments[pcnt].y3 * options.scale, options.roundcoords ) +' ';
+				}
+			}
+			str += 'Z ';
+		}// End of creating non-hole path string
+		
+		// Hole children
+		for( var hcnt=0; hcnt < smp.holechildren.length; hcnt++){
+			var hsmp = layer[ smp.holechildren[hcnt] ];
+			// Creating hole path string
+			if( options.roundcoords === -1 ){
+				
+				if(hsmp.segments[ hsmp.segments.length-1 ].hasOwnProperty('x3')){
+					str += 'M '+ hsmp.segments[ hsmp.segments.length-1 ].x3 * options.scale +' '+ hsmp.segments[ hsmp.segments.length-1 ].y3 * options.scale +' ';
+				}else{
+					str += 'M '+ hsmp.segments[ hsmp.segments.length-1 ].x2 * options.scale +' '+ hsmp.segments[ hsmp.segments.length-1 ].y2 * options.scale +' ';
+				}
+				
+				for(pcnt = hsmp.segments.length-1; pcnt >= 0; pcnt--){
+					str += hsmp.segments[pcnt].type +' ';
+					if(hsmp.segments[pcnt].hasOwnProperty('x3')){
+						str += hsmp.segments[pcnt].x2 * options.scale +' '+ hsmp.segments[pcnt].y2 * options.scale +' ';
+					}
+					
+					str += hsmp.segments[pcnt].x1 * options.scale +' '+ hsmp.segments[pcnt].y1 * options.scale +' ';
+				}
+				
+			}else{
+				
+				if(hsmp.segments[ hsmp.segments.length-1 ].hasOwnProperty('x3')){
+					str += 'M '+ _this.roundtodec( hsmp.segments[ hsmp.segments.length-1 ].x3 * options.scale ) +' '+ _this.roundtodec( hsmp.segments[ hsmp.segments.length-1 ].y3 * options.scale ) +' ';
+				}else{
+					str += 'M '+ _this.roundtodec( hsmp.segments[ hsmp.segments.length-1 ].x2 * options.scale ) +' '+ _this.roundtodec( hsmp.segments[ hsmp.segments.length-1 ].y2 * options.scale ) +' ';
+				}
+				
+				for(pcnt = hsmp.segments.length-1; pcnt >= 0; pcnt--){
+					str += hsmp.segments[pcnt].type +' ';
+					if(hsmp.segments[pcnt].hasOwnProperty('x3')){
+						str += _this.roundtodec( hsmp.segments[pcnt].x2 * options.scale ) +' '+ _this.roundtodec( hsmp.segments[pcnt].y2 * options.scale ) +' ';
+					}
+					str += _this.roundtodec( hsmp.segments[pcnt].x1 * options.scale ) +' '+ _this.roundtodec( hsmp.segments[pcnt].y1 * options.scale ) +' ';
+				}
+				
+				
+			}// End of creating hole path string
+			
+			str += 'Z '; // Close path
+			
+		}// End of holepath check
+		
+		// Closing path element
+		str += '" />';
+		
+		// Rendering control points
+		if(options.lcpr || options.qcpr){
+			for(pcnt=0; pcnt<smp.segments.length; pcnt++){
+				if( smp.segments[pcnt].hasOwnProperty('x3') && options.qcpr ){
+					str += '<circle cx="'+ smp.segments[pcnt].x2 * options.scale +'" cy="'+ smp.segments[pcnt].y2 * options.scale +'" r="'+ options.qcpr +'" fill="cyan" stroke-width="'+ options.qcpr * 0.2 +'" stroke="black" />';
+					str += '<circle cx="'+ smp.segments[pcnt].x3 * options.scale +'" cy="'+ smp.segments[pcnt].y3 * options.scale +'" r="'+ options.qcpr +'" fill="white" stroke-width="'+ options.qcpr * 0.2 +'" stroke="black" />';
+					str += '<line x1="'+ smp.segments[pcnt].x1 * options.scale +'" y1="'+ smp.segments[pcnt].y1 * options.scale +'" x2="'+ smp.segments[pcnt].x2 * options.scale +'" y2="'+ smp.segments[pcnt].y2 * options.scale +'" stroke-width="'+ options.qcpr * 0.2 +'" stroke="cyan" />';
+					str += '<line x1="'+ smp.segments[pcnt].x2 * options.scale +'" y1="'+ smp.segments[pcnt].y2 * options.scale +'" x2="'+ smp.segments[pcnt].x3 * options.scale +'" y2="'+ smp.segments[pcnt].y3 * options.scale +'" stroke-width="'+ options.qcpr * 0.2 +'" stroke="cyan" />';
+				}
+				if( (!smp.segments[pcnt].hasOwnProperty('x3')) && options.lcpr){
+					str += '<circle cx="'+ smp.segments[pcnt].x2 * options.scale +'" cy="'+ smp.segments[pcnt].y2 * options.scale +'" r="'+ options.lcpr +'" fill="white" stroke-width="'+ options.lcpr * 0.2 +'" stroke="black" />';
+				}
+			}
+			
+			// Hole children control points
+			for( var hcnt=0; hcnt < smp.holechildren.length; hcnt++){
+				var hsmp = layer[ smp.holechildren[hcnt] ];
+				for(pcnt=0; pcnt<hsmp.segments.length; pcnt++){
+					if( hsmp.segments[pcnt].hasOwnProperty('x3') && options.qcpr ){
+						str += '<circle cx="'+ hsmp.segments[pcnt].x2 * options.scale +'" cy="'+ hsmp.segments[pcnt].y2 * options.scale +'" r="'+ options.qcpr +'" fill="cyan" stroke-width="'+ options.qcpr * 0.2 +'" stroke="black" />';
+						str += '<circle cx="'+ hsmp.segments[pcnt].x3 * options.scale +'" cy="'+ hsmp.segments[pcnt].y3 * options.scale +'" r="'+ options.qcpr +'" fill="white" stroke-width="'+ options.qcpr * 0.2 +'" stroke="black" />';
+						str += '<line x1="'+ hsmp.segments[pcnt].x1 * options.scale +'" y1="'+ hsmp.segments[pcnt].y1 * options.scale +'" x2="'+ hsmp.segments[pcnt].x2 * options.scale +'" y2="'+ hsmp.segments[pcnt].y2 * options.scale +'" stroke-width="'+ options.qcpr * 0.2 +'" stroke="cyan" />';
+						str += '<line x1="'+ hsmp.segments[pcnt].x2 * options.scale +'" y1="'+ hsmp.segments[pcnt].y2 * options.scale +'" x2="'+ hsmp.segments[pcnt].x3 * options.scale +'" y2="'+ hsmp.segments[pcnt].y3 * options.scale +'" stroke-width="'+ options.qcpr * 0.2 +'" stroke="cyan" />';
+					}
+					if( (!hsmp.segments[pcnt].hasOwnProperty('x3')) && options.lcpr){
+						str += '<circle cx="'+ hsmp.segments[pcnt].x2 * options.scale +'" cy="'+ hsmp.segments[pcnt].y2 * options.scale +'" r="'+ options.lcpr +'" fill="white" stroke-width="'+ options.lcpr * 0.2 +'" stroke="black" />';
+					}
+				}
+			}
+		}// End of Rendering control points
+			
+		return str;
+		
+	},// End of svgpathstring()
+	
+	// Converting tracedata to an SVG string
+	this.getsvgstring = function( tracedata, options ){
+		
+		options = _this.checkoptions(options);
+		
+		var w = tracedata.width * options.scale, h = tracedata.height * options.scale;
+		
+		// SVG start
+		var svgstr = '<svg ' + (options.viewbox ? ('viewBox="0 0 '+w+' '+h+'" ') : ('width="'+w+'" height="'+h+'" ')) +
+			'version="1.1" xmlns="http://www.w3.org/2000/svg" desc="Created with imagetracer.js version '+_this.versionnumber+'" >';
+
+		// Drawing: Layers and Paths loops
+		for(var lcnt=0; lcnt < tracedata.layers.length; lcnt++){
+			for(var pcnt=0; pcnt < tracedata.layers[lcnt].length; pcnt++){
+				
+				// Adding SVG <path> string
+				if( !tracedata.layers[lcnt][pcnt].isholepath ){
+					svgstr += _this.svgpathstring( tracedata, lcnt, pcnt, options );
+				}
+					
+			}// End of paths loop
+		}// End of layers loop
+		
+		// SVG End
+		svgstr+='</svg>';
+		
+		return svgstr;
+		
+	},// End of getsvgstring()
+	
+	// Comparator for numeric Array.sort
+	this.compareNumbers = function(a,b){ return a - b; },
+	
+	// Convert color object to rgba string
+	this.torgbastr = function(c){ return 'rgba('+c.r+','+c.g+','+c.b+','+c.a+')'; },
+	
+	// Convert color object to SVG color string
+	this.tosvgcolorstr = function(c, options){
+		return 'fill="rgb('+c.r+','+c.g+','+c.b+')" stroke="rgb('+c.r+','+c.g+','+c.b+')" stroke-width="'+options.strokewidth+'" opacity="'+c.a/255.0+'" ';
+	},
+	
+	// Helper function: Appending an <svg> element to a container from an svgstring
+	this.appendSVGString = function(svgstr,parentid){
+		var div;
+		if(parentid){
+			div = document.getElementById(parentid);
+			if(!div){
+				div = document.createElement('div');
+				div.id = parentid;
+				document.body.appendChild(div);
+			}
+		}else{
+			div = document.createElement('div');
+			document.body.appendChild(div);
+		}
+		div.innerHTML += svgstr;
+	},
+	
+	////////////////////////////////////////////////////////////
+	//
+	//  Canvas functions
+	//
+	////////////////////////////////////////////////////////////
+	
+	// Gaussian kernels for blur
+	this.gks = [ [0.27901,0.44198,0.27901], [0.135336,0.228569,0.272192,0.228569,0.135336], [0.086776,0.136394,0.178908,0.195843,0.178908,0.136394,0.086776],
+	             [0.063327,0.093095,0.122589,0.144599,0.152781,0.144599,0.122589,0.093095,0.063327], [0.049692,0.069304,0.089767,0.107988,0.120651,0.125194,0.120651,0.107988,0.089767,0.069304,0.049692] ],
+	
+	// Selective Gaussian blur for preprocessing
+	this.blur = function(imgd,radius,delta){
+		var i,j,k,d,idx,racc,gacc,bacc,aacc,wacc;
+		
+		// new ImageData
+		var imgd2 = { width:imgd.width, height:imgd.height, data:[] };
+		
+		// radius and delta limits, this kernel
+		radius = Math.floor(radius); if(radius<1){ return imgd; } if(radius>5){ radius = 5; } delta = Math.abs( delta ); if(delta>1024){ delta = 1024; }
+		var thisgk = _this.gks[radius-1];
+		
+		// loop through all pixels, horizontal blur
+		for( j=0; j < imgd.height; j++ ){
+			for( i=0; i < imgd.width; i++ ){
+
+				racc = 0; gacc = 0; bacc = 0; aacc = 0; wacc = 0;
+				// gauss kernel loop
+				for( k = -radius; k < radius+1; k++){
+					// add weighted color values
+					if( (i+k > 0) && (i+k < imgd.width) ){
+						idx = (j*imgd.width+i+k)*4;
+						racc += imgd.data[idx  ] * thisgk[k+radius];
+						gacc += imgd.data[idx+1] * thisgk[k+radius];
+						bacc += imgd.data[idx+2] * thisgk[k+radius];
+						aacc += imgd.data[idx+3] * thisgk[k+radius];
+						wacc += thisgk[k+radius];
+					}
+				}
+				// The new pixel
+				idx = (j*imgd.width+i)*4;
+				imgd2.data[idx  ] = Math.floor(racc / wacc);
+				imgd2.data[idx+1] = Math.floor(gacc / wacc);
+				imgd2.data[idx+2] = Math.floor(bacc / wacc);
+				imgd2.data[idx+3] = Math.floor(aacc / wacc);
+				
+			}// End of width loop
+		}// End of horizontal blur
+		
+		// copying the half blurred imgd2
+		var himgd = new Uint8ClampedArray(imgd2.data);
+		
+		// loop through all pixels, vertical blur
+		for( j=0; j < imgd.height; j++ ){
+			for( i=0; i < imgd.width; i++ ){
+
+				racc = 0; gacc = 0; bacc = 0; aacc = 0; wacc = 0;
+				// gauss kernel loop
+				for( k = -radius; k < radius+1; k++){
+					// add weighted color values
+					if( (j+k > 0) && (j+k < imgd.height) ){
+						idx = ((j+k)*imgd.width+i)*4;
+						racc += himgd[idx  ] * thisgk[k+radius];
+						gacc += himgd[idx+1] * thisgk[k+radius];
+						bacc += himgd[idx+2] * thisgk[k+radius];
+						aacc += himgd[idx+3] * thisgk[k+radius];
+						wacc += thisgk[k+radius];
+					}
+				}
+				// The new pixel
+				idx = (j*imgd.width+i)*4;
+				imgd2.data[idx  ] = Math.floor(racc / wacc);
+				imgd2.data[idx+1] = Math.floor(gacc / wacc);
+				imgd2.data[idx+2] = Math.floor(bacc / wacc);
+				imgd2.data[idx+3] = Math.floor(aacc / wacc);
+				
+			}// End of width loop
+		}// End of vertical blur
+		
+		// Selective blur: loop through all pixels
+		for( j=0; j < imgd.height; j++ ){
+			for( i=0; i < imgd.width; i++ ){
+				
+				idx = (j*imgd.width+i)*4;
+				// d is the difference between the blurred and the original pixel
+				d = Math.abs(imgd2.data[idx  ] - imgd.data[idx  ]) + Math.abs(imgd2.data[idx+1] - imgd.data[idx+1]) +
+					Math.abs(imgd2.data[idx+2] - imgd.data[idx+2]) + Math.abs(imgd2.data[idx+3] - imgd.data[idx+3]);
+				// selective blur: if d>delta, put the original pixel back
+				if(d>delta){
+					imgd2.data[idx  ] = imgd.data[idx  ];
+					imgd2.data[idx+1] = imgd.data[idx+1];
+					imgd2.data[idx+2] = imgd.data[idx+2];
+					imgd2.data[idx+3] = imgd.data[idx+3];
+				}
+			}
+		}// End of Selective blur
+		
+		return imgd2;
+		
+	},// End of blur()
+	
+	// Helper function: loading an image from a URL, then executing callback with canvas as argument
+	this.loadImage = function(url,callback,options){
+		var img = new Image();
+		if(options && options.corsenabled){ img.crossOrigin = 'Anonymous'; }
+		img.onload = function(){
+			var canvas = document.createElement('canvas');
+			canvas.width = img.width;
+			canvas.height = img.height;
+			var context = canvas.getContext('2d');
+			context.drawImage(img,0,0);
+			callback(canvas);
+		};
+		img.src = url;
+	},
+	
+	// Helper function: getting ImageData from a canvas
+	this.getImgdata = function(canvas){
+		var context = canvas.getContext('2d');
+		return context.getImageData(0,0,canvas.width,canvas.height);
+	},
+	
+	// Special palette to use with drawlayers()
+	this.specpalette = [
+		{r:0,g:0,b:0,a:255}, {r:128,g:128,b:128,a:255}, {r:0,g:0,b:128,a:255}, {r:64,g:64,b:128,a:255},
+		{r:192,g:192,b:192,a:255}, {r:255,g:255,b:255,a:255}, {r:128,g:128,b:192,a:255}, {r:0,g:0,b:192,a:255},
+		{r:128,g:0,b:0,a:255}, {r:128,g:64,b:64,a:255}, {r:128,g:0,b:128,a:255}, {r:168,g:168,b:168,a:255},
+		{r:192,g:128,b:128,a:255}, {r:192,g:0,b:0,a:255}, {r:255,g:255,b:255,a:255}, {r:0,g:128,b:0,a:255}
+	],
+	
+	// Helper function: Drawing all edge node layers into a container
+	this.drawLayers = function(layers,palette,scale,parentid){
+		scale = scale||1;
+		var w,h,i,j,k;
+		
+		// Preparing container
+		var div;
+		if(parentid){
+			div = document.getElementById(parentid);
+			if(!div){
+				div = document.createElement('div');
+				div.id = parentid;
+				document.body.appendChild(div);
+			}
+		}else{
+			div = document.createElement('div');
+			document.body.appendChild(div);
+		}
+		
+		// Layers loop
+		for (k in layers) {
+			if(!layers.hasOwnProperty(k)){ continue; }
+			
+			// width, height
+			w=layers[k][0].length; h=layers[k].length;
+			
+			// Creating new canvas for every layer
+			var canvas = document.createElement('canvas'); canvas.width=w*scale; canvas.height=h*scale;
+			var context = canvas.getContext('2d');
+			
+			// Drawing
+			for(j=0; j<h; j++){
+				for(i=0; i<w; i++){
+					context.fillStyle = _this.torgbastr(palette[ layers[k][j][i]%palette.length ]);
+					context.fillRect(i*scale,j*scale,scale,scale);
+				}
+			}
+			
+			// Appending canvas to container
+			div.appendChild(canvas);
+		}// End of Layers loop
+	}// End of drawlayers
+	
+	;// End of function list
+	
+}// End of ImageTracer object
+
+// export as AMD module / Node module / browser or worker variable
+if(typeof define === 'function' && define.amd){
+	define(function() { return new ImageTracer(); });
+}else if(typeof module !== 'undefined'){
+	module.exports = new ImageTracer();
+}else if(typeof self !== 'undefined'){
+	self.ImageTracer = new ImageTracer();
+}else window.ImageTracer = new ImageTracer();
+
+})();
+/* END imagetracerjs 1.2.6 */
+</script>
+<script>
+/* v6.5: raster to vector (PNG/JPG -> SVG), panel 09. Tracing runs in vendor/vector-worker.js (imagetracerjs 1.2.6, Unlicense) inside a Web Worker; no upload, no network. */
+(()=>{
+'use strict';
+const q=id=>document.getElementById(id);
+const panel=q('vecPanel');if(!panel)return;
+const MAX_BYTES=5*1024*1024, MAX_SIDE=1024, MAX_PIXELS=32*1000*1000, WORKER_URL='vendor/vector-worker.js';
+const HUGE_BYTES=1024*1024, PREVIEW_MAX_BYTES=8*1024*1024, TIMEOUT_MS=90000, KEY='en_compare_vec_v1';
+const V={file:null,name:'',img:null,srcURL:'',svg:'',svgURL:'',svgBytes:0,seq:0,worker:null,workerBroken:false,timer:0,busy:false,origW:0,origH:0,traceW:0,traceH:0,lastMode:''};
+
+/* ---------- settings (own localStorage key; existing keys untouched) ---------- */
+const DEF={colors:8,detail:5,smooth:1,transparent:false};
+const clampI=(v,a,b,d)=>{v=Math.round(Number(v));return Number.isFinite(v)?Math.max(a,Math.min(b,v)):d;};
+function clean(o){o=o&&typeof o==='object'?o:{};return {colors:clampI(o.colors,2,32,DEF.colors),detail:clampI(o.detail,1,10,DEF.detail),smooth:clampI(o.smooth,0,5,DEF.smooth),transparent:o.transparent===true};}
+function readSettings(){try{const raw=localStorage.getItem(KEY);if(!raw||raw.length>2000)return {...DEF};const o=JSON.parse(raw);return o&&o.type==='en-compare-vector'?clean(o):{...DEF};}catch(_){return {...DEF};}}
+function settings(){return {colors:+q('vecColors').value,detail:+q('vecDetail').value,smooth:+q('vecSmooth').value,transparent:q('vecTransparent').checked};}
+function saveSettings(){try{localStorage.setItem(KEY,JSON.stringify({type:'en-compare-vector',version:1,...settings()}));}catch(_){}}
+function applySettings(s){q('vecColors').value=s.colors;q('vecDetail').value=s.detail;q('vecSmooth').value=s.smooth;q('vecTransparent').checked=s.transparent;showOuts();}
+function showOuts(){q('vecColorsOut').textContent=q('vecColors').value;q('vecDetailOut').textContent=q('vecDetail').value;q('vecSmoothOut').textContent=q('vecSmooth').value;}
+
+/* ---------- messages ---------- */
+function msg(text,kind){const m=q('vecMsg');m.textContent=text||'';m.className='vec-msg'+(kind?' '+kind:'');}
+function fmtBytes(n){return n<1024?n+' B':n<1024*1024?(n/1024).toFixed(1)+' KB':(n/1024/1024).toFixed(2)+' MB';}
+
+/* ---------- input checks ---------- */
+async function kindOf(file){
+  const b=new Uint8Array(await file.slice(0,8).arrayBuffer());
+  if(b[0]===0x89&&b[1]===0x50&&b[2]===0x4e&&b[3]===0x47&&b[4]===0x0d&&b[5]===0x0a&&b[6]===0x1a&&b[7]===0x0a)return 'png';
+  if(b[0]===0xff&&b[1]===0xd8&&b[2]===0xff)return 'jpeg';
+  return '';
+}
+function loadImg(url){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(Error('decode'));im.src=url;});}
+
+async function acceptFiles(list){
+  const files=[...(list||[])].filter(Boolean);
+  if(!files.length){msg('沒有收到圖片檔。請選擇 PNG 或 JPG 圖片。','bad');return;}
+  const f=files[0];
+  if(f.size>MAX_BYTES){msg('這個檔案是 '+fmtBytes(f.size)+'，超過 5 MB 上限，請先把圖片縮小或壓縮後再試。','bad');return;}
+  if(!f.size){msg('這個檔案是空的，請換一張 PNG 或 JPG 圖片。','bad');return;}
+  let kind='';try{kind=await kindOf(f);}catch(_){}
+  if(!kind){msg('只支援 PNG 或 JPG 圖片'+(files.length>1?'（請一次放一張）':'')+'，這個檔案不是，請換一張。','bad');return;}
+  const url=URL.createObjectURL(f);let im;
+  try{im=await loadImg(url);}catch(_){URL.revokeObjectURL(url);msg('這張圖片無法讀取，可能已損壞，請換一張 PNG 或 JPG。','bad');return;}
+  const w=im.naturalWidth,h=im.naturalHeight;
+  if(!w||!h){URL.revokeObjectURL(url);msg('這張圖片沒有尺寸，請換一張。','bad');return;}
+  if(w*h>MAX_PIXELS){URL.revokeObjectURL(url);msg('這張圖片有 '+w+' × '+h+' 像素，太大了，請先縮小後再試。','bad');return;}
+  if(V.srcURL)URL.revokeObjectURL(V.srcURL);
+  V.file=f;V.img=im;V.srcURL=url;V.origW=w;V.origH=h;V.name=(f.name||'圖片').replace(/\.[^.]*$/,'')||'圖片';
+  const box=q('vecOrigBox');box.replaceChildren();const pv=document.createElement('img');pv.src=url;pv.alt='原圖預覽';box.append(pv);
+  q('vecClear').disabled=false;
+  if(files.length>1)msg('一次只轉一張，已使用第 1 張。');else msg('');
+  traceNow();
+}
+
+/* ---------- prepare pixels (downscale large images) ---------- */
+function pixels(){
+  const w=V.origW,h=V.origH,s=Math.min(1,MAX_SIDE/Math.max(w,h));
+  const tw=Math.max(1,Math.round(w*s)),th=Math.max(1,Math.round(h*s));
+  const cv=document.createElement('canvas');cv.width=tw;cv.height=th;const ctx=cv.getContext('2d',{willReadFrequently:true});
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(V.img,0,0,tw,th);
+  const d=ctx.getImageData(0,0,tw,th);cv.width=1;cv.height=1;
+  V.traceW=tw;V.traceH=th;return d;
+}
+
+/* ---------- background -> transparent (edge-connected flood fill) ---------- */
+function makeBackgroundTransparent(imgd){
+  const w=imgd.width,h=imgd.height,p=imgd.data,n=w*h;
+  // Reference background colour: median of the opaque border pixels. If the border is mostly transparent already, only existing transparency is kept.
+  const border=[];let borderTransparent=0,borderTotal=0;
+  const push=(x,y)=>{const i=(y*w+x)*4;borderTotal++;if(p[i+3]<128){borderTransparent++;return;}border.push([p[i],p[i+1],p[i+2]]);};
+  for(let x=0;x<w;x++){push(x,0);if(h>1)push(x,h-1);}for(let y=1;y<h-1;y++){push(0,y);if(w>1)push(w-1,y);}
+  const seen=new Uint8Array(n),stack=new Int32Array(n);let sp=0,changed=0;
+  const mark=k=>{if(!seen[k]){seen[k]=1;stack[sp++]=k;}};
+  for(let k=0;k<n;k++)if(p[k*4+3]<128)mark(k);
+  if(border.length&&borderTransparent<borderTotal*0.5){
+    const med=c=>{const a=border.map(v=>v[c]).sort((x,y)=>x-y);return a[a.length>>1];};
+    const bg=[med(0),med(1),med(2)],TOL=60;
+    const near=k=>{const i=k*4;if(p[i+3]<128)return true;return Math.abs(p[i]-bg[0])+Math.abs(p[i+1]-bg[1])+Math.abs(p[i+2]-bg[2])<=TOL;};
+    for(let x=0;x<w;x++){if(near(x))mark(x);if(near((h-1)*w+x))mark((h-1)*w+x);}
+    for(let y=0;y<h;y++){if(near(y*w))mark(y*w);if(near(y*w+w-1))mark(y*w+w-1);}
+    while(sp){const k=stack[--sp],x=k%w,y=(k-x)/w;
+      if(x>0&&!seen[k-1]&&near(k-1))mark(k-1);if(x<w-1&&!seen[k+1]&&near(k+1))mark(k+1);
+      if(y>0&&!seen[k-w]&&near(k-w))mark(k-w);if(y<h-1&&!seen[k+w]&&near(k+w))mark(k+w);}
+  }
+  for(let k=0;k<n;k++)if(seen[k]){const i=k*4;p[i]=0;p[i+1]=0;p[i+2]=0;p[i+3]=0;changed++;}
+  return changed;
+}
+
+/* ---------- tracing options from the three sliders ---------- */
+function traceOptions(s){
+  const o={numberofcolors:s.colors,pathomit:Math.round((10-s.detail)*4),colorsampling:2,colorquantcycles:3,strokewidth:1,viewbox:true,roundcoords:1};
+  if(s.smooth<=0){o.ltres=1;o.qtres=1;o.blurradius=0;}
+  else{o.blurradius=Math.max(0,s.smooth-1);o.blurdelta=20+s.smooth*8;const t=1+s.smooth*0.8;o.ltres=t;o.qtres=t;if(s.smooth>=4)o.rightangleenhance=false;}
+  return o;
+}
+
+/* ---------- worker (falls back to this thread if workers are unavailable, e.g. some file:// cases) ---------- */
+function stopWorker(){if(V.worker){try{V.worker.terminate();}catch(_){}}V.worker=null;}
+function runTrace(job){
+  return new Promise(resolve=>{
+    let done=false;const finish=r=>{if(done)return;done=true;clearTimeout(to);resolve(r);};
+    const to=setTimeout(()=>{if(wkRef&&V.worker===wkRef)stopWorker();finish({ok:false,error:'timeout'});},TIMEOUT_MS);let wkRef=null;
+    const local=()=>{V.lastMode='main';setTimeout(()=>{try{finish({ok:true,...traceHere(job)});}catch(e){finish({ok:false,error:String(e&&e.message||e)});}},30);};
+    if(V.workerBroken||typeof Worker==='undefined'){local();return;}
+    let wk;
+    try{wk=new Worker(WORKER_URL);}catch(_){V.workerBroken=true;local();return;}
+    V.worker=wk;wkRef=wk;let answered=false;
+    wk.onmessage=e=>{if(done)return;answered=true;const d=e.data||{};stopWorker();V.lastMode='worker';finish(d.ok?{ok:true,svg:d.svg,removed:d.removed}:{ok:false,error:d.error||'worker'});};
+    wk.onerror=e=>{if(done)return;try{e.preventDefault();}catch(_){}stopWorker();if(!answered){V.workerBroken=true;local();}else finish({ok:false,error:'worker'});};
+    try{wk.postMessage(job,[job.buffer]);}catch(_){stopWorker();V.workerBroken=true;local();}
+  });
+}
+function traceHere(job){
+  const T=globalThis.ImageTracer;if(!T)throw Error('描圖元件未載入');
+  const imgd={width:job.width,height:job.height,data:new Uint8ClampedArray(job.buffer)};
+  let svg=T.imagedataToSVG(imgd,job.options||{}),removed=0;
+  if(job.transparent)svg=svg.replace(/<path\b[^>]*\/>/g,tag=>{const m=/\sopacity="([0-9.]+)"/.exec(tag);if(m&&parseFloat(m[1])<0.5){removed++;return '';}return tag;});
+  return {svg,removed};
+}
+
+/* ---------- main flow ---------- */
+function clearResult(){if(V.svgURL)URL.revokeObjectURL(V.svgURL);V.svg='';V.svgURL='';V.svgBytes=0;q('vecSvgBox').replaceChildren(Object.assign(document.createElement('span'),{textContent:'尚未轉換'}));q('vecInfo').textContent='';q('vecDownload').disabled=true;}
+
+async function traceNow(){
+  if(!V.img)return;
+  const seq=++V.seq,s=settings();stopWorker();
+  V.busy=true;q('vecDownload').disabled=true;q('vecSvgBox').replaceChildren(Object.assign(document.createElement('span'),{textContent:'轉換中…'}));
+  let imgd;try{imgd=pixels();}catch(_){V.busy=false;msg('讀取圖片像素失敗，請換一張圖片。','bad');return;}
+  let bgChanged=0;if(s.transparent)bgChanged=makeBackgroundTransparent(imgd);
+  const job={id:seq,width:imgd.width,height:imgd.height,buffer:imgd.data.buffer,options:traceOptions(s),transparent:s.transparent};
+  const t0=performance.now();const r=await runTrace(job);
+  if(seq!==V.seq)return;
+  V.busy=false;
+  if(!r.ok||typeof r.svg!=='string'||!/^<svg[\s>]/.test(r.svg)){
+    clearResult();
+    msg(r.error==='timeout'?'轉換時間太久，已停止。請把「細節」調低、顏色數調少，或換小一點的圖片。':'轉換失敗：'+(r.error||'未知原因')+'。','bad');return;
+  }
+  let svg=r.svg;
+  // Keep the original aspect and let the SVG scale: viewBox is set by the worker options; width/height are added for predictable display.
+  svg=svg.replace(/^<svg /, '<svg width="'+V.traceW+'" height="'+V.traceH+'" ');
+  if(V.svgURL)URL.revokeObjectURL(V.svgURL);
+  V.svg=svg;V.svgBytes=new Blob([svg]).size;V.svgURL=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  const box=q('vecSvgBox');box.replaceChildren();if(V.svgBytes>PREVIEW_MAX_BYTES){box.append(Object.assign(document.createElement('span'),{textContent:'SVG 太大，省略預覽；仍可下載。'}));}else{const pv=document.createElement('img');pv.src=V.svgURL;pv.alt='轉好的 SVG 預覽';box.append(pv);}
+  q('vecDownload').disabled=false;
+  const paths=(svg.match(/<path/g)||[]).length;
+  const scaled=V.traceW!==V.origW||V.traceH!==V.origH;
+  q('vecInfo').textContent='SVG 檔案大小：'+fmtBytes(V.svgBytes)+'（原圖 '+fmtBytes(V.file.size)+'）・路徑 '+paths+' 條・轉換尺寸 '+V.traceW+' × '+V.traceH+(scaled?'（原圖 '+V.origW+' × '+V.origH+'，已縮小後轉換，SVG 仍可任意放大）':'')+'・'+((performance.now()-t0)/1000).toFixed(1)+' 秒';
+  if(V.svgBytes>HUGE_BYTES)msg('SVG 檔案很大（'+fmtBytes(V.svgBytes)+'）。可以減少顏色數、降低細節或提高平滑；一般照片不適合轉成向量圖。','warn');
+  else if(s.transparent&&!bgChanged)msg('沒有找到可以去掉的背景：邊緣顏色不一致，或背景不是和邊緣相連。','warn');
+  else msg('轉換完成，可以下載 SVG。');
+}
+function schedule(){showOuts();saveSettings();clearTimeout(V.timer);V.timer=setTimeout(traceNow,250);}
+
+function clearAll(){
+  V.seq++;stopWorker();clearTimeout(V.timer);if(V.srcURL)URL.revokeObjectURL(V.srcURL);
+  V.file=null;V.img=null;V.srcURL='';V.name='';clearResult();
+  q('vecOrigBox').replaceChildren(Object.assign(document.createElement('span'),{textContent:'尚未選擇圖片'}));
+  q('vecClear').disabled=true;q('vecInput').value='';msg('');
+}
+
+function downloadSvg(){
+  if(!V.svg)return;
+  const safe=V.name.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(0,80)||'圖片';
+  const blob=new Blob([V.svg],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=safe+'_向量.svg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  msg('已下載 '+safe+'_向量.svg（'+fmtBytes(V.svgBytes)+'）。');
+}
+
+/* ---------- wiring ---------- */
+function init(){
+  applySettings(readSettings());
+  const input=q('vecInput'),drop=q('vecDrop');
+  q('vecPick').onclick=()=>input.click();
+  drop.onclick=()=>input.click();
+  drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}};
+  input.onchange=()=>{const fs=input.files;acceptFiles(fs);input.value='';};
+  q('vecClear').onclick=clearAll;
+  q('vecDownload').onclick=downloadSvg;
+  for(const id of ['vecColors','vecDetail','vecSmooth'])q(id).oninput=schedule;
+  q('vecTransparent').onchange=schedule;
+  // Drag and drop: capture phase + stopPropagation so the page-wide drop handler does not also add the file to the compare photos.
+  const stop=e=>{e.preventDefault();e.stopPropagation();};
+  panel.addEventListener('dragenter',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){stop(e);drop.classList.add('over');}},true);
+  panel.addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){stop(e);e.dataTransfer.dropEffect='copy';drop.classList.add('over');}},true);
+  panel.addEventListener('dragleave',e=>{drop.classList.remove('over');},true);
+  panel.addEventListener('drop',e=>{if(!e.dataTransfer||![...e.dataTransfer.types].includes('Files'))return;stop(e);drop.classList.remove('over');acceptFiles(e.dataTransfer.files);},true);
+  // Paste: only when focus is inside this panel (the drop zone or its controls); otherwise the existing paste-to-compare behaviour stays.
+  document.addEventListener('paste',e=>{
+    const a=document.activeElement,t=e.target;
+    if(!(panel.contains(a)||(t instanceof Node&&panel.contains(t))))return;
+    if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.type!=='range'&&t.type!=='checkbox'&&t.type!=='button')return;
+    const items=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file');
+    const files=items.map(i=>i.getAsFile()).filter(Boolean);
+    if(!files.length)return;
+    e.preventDefault();e.stopImmediatePropagation();acceptFiles(files);
+  },true);
+  globalThis.enVector={state:()=>({hasImage:!!V.img,svg:V.svg,bytes:V.svgBytes,mode:V.lastMode,traceW:V.traceW,traceH:V.traceH,busy:V.busy}),accept:acceptFiles,settings};
+}
+init();
 })();
 </script>
 </body>

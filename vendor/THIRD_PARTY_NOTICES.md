@@ -31,3 +31,20 @@ The only code of this project inside `heic-decoder.html` is the small glue scrip
 
 - `node tools/build_heic_decoder.mjs --check` verifies that the committed page holds exactly the file with the hash above and the glue script from `tools/`.
 - To use another libheif build, your own included: put the name, version and SHA-256 of its `libheif-bundle.js` into `LIB` in `tools/build_heic_decoder.mjs`, then run `node tools/build_heic_decoder.mjs <path to libheif-bundle.js>`. Nothing else has to change, because the tool talks to this page only through the message format described at the top of `tools/heic_decoder_glue.js`.
+
+## imagetracerjs 1.2.6（v6.5 新增）
+
+**中文摘要**：v6.5 的「09 點陣圖轉向量圖」使用第三方元件 imagetracerjs 1.2.6，把 PNG / JPG 轉成 SVG。它採用 The Unlicense（公眾領域），原樣收錄、沒有修改。同一份程式碼放在兩個地方：vendor/vector-worker.js 內（背景執行緒用），以及 index.html 內（只有在瀏覽器無法啟動背景執行緒時才用到）。授權全文在 vendor/LICENSE-imagetracerjs.txt。
+
+| | |
+|---|---|
+| Component | imagetracerjs 1.2.6, file imagetracer_v1.2.6.js (47,118 bytes) |
+| What it is | A raster image tracer / vectorizer written in JavaScript |
+| Obtained from | The npm registry, package imagetracerjs, version 1.2.6 |
+| SHA-256 of that file | 1f7e21062196c53f2565120fc0708eac197c8403ec1bea28b381056ea0c3fdb9 |
+| Licence | The Unlicense (public domain). Full text, as shipped with the package: LICENSE-imagetracerjs.txt in this folder |
+| Changes | None. The file is embedded byte for byte between the BEGIN imagetracerjs 1.2.6 and END imagetracerjs 1.2.6 markers |
+
+Source: https://github.com/jankovicsandras/imagetracerjs
+
+How it is used: the page sends the pixels of the chosen image to vendor/vector-worker.js with postMessage, and gets the SVG string back. The worker is loaded from the same site (worker-src 'self'); the page policy keeps connect-src 'none', so neither the page nor the worker can send data anywhere. tests/check_vector.py checks the conversion in Chromium and WebKit.
