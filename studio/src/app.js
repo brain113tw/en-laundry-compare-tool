@@ -3,7 +3,7 @@
 import { LANGUAGES, WORDS, fill, pickLanguage } from './i18n.js';
 import { align, grey } from './align.js';
 import { apply, describe, multiply, scaling, similarity, translation } from './matrix.js';
-import { SHAPES, centred, compose, differences, frameFor, place, sideBySide } from './compose.js';
+import { SHAPES, centred, compose, differences, frameFor, place, sideBySide, subjectOf } from './compose.js';
 import { EFFECTS, LiveScrub, Reveal, tidyPath } from './reveal.js';
 import { GifWriter, makePalette } from './gif.js';
 import { makeVideo, videoSupport } from './video.js';
@@ -15,14 +15,16 @@ const $ = id => document.getElementById(id), stage = $('stage'), still = matchMe
 const SAMPLES = JSON.parse($('samples').textContent), SLIDER_HASH = 'SLIDER_HASH_HERE';   // both filled in by tools/build_studio.mjs
 const KINDS = ['video', 'gif', 'page', 'picture'], SPEEDS = { slow: 1.45, normal: 1, fast: .68 }, STORE = 'before-after-studio';
 
-const S = { lang: 'en', sample: null, before: null, after: null, found: null, auto: true, hand: null, view: { zoom: 1, x: 0, y: 0 }, effect: 'foam', speed: 'normal', shape: 'post', kind: 'video', words: { before: '', after: '', by: '' }, path: null, mode: 'play', playing: true, t: 0, job: null, file: null };
+const PLAIN = { zoom: 1, x: null, y: null };              // no wish about the crop: it goes where something changed
+const S = { lang: 'en', sample: null, before: null, after: null, found: null, auto: true, hand: null, view: { ...PLAIN }, effect: 'foam', speed: 'normal', shape: 'post', kind: 'video', words: { before: '', after: '', by: '' }, path: null, mode: 'play', playing: true, t: 0, job: null, file: null };
+const speaks = l => Object.keys(WORDS).includes(l);
 const t = (key, values) => fill(WORDS[S.lang][key] ?? WORDS.en[key] ?? key, values);
 
 // ------------------------------------------------------------------ remembered choices (never photos)
 const remember = () => { try { const { lang, effect, speed, shape, kind, words } = S; localStorage.setItem(STORE, JSON.stringify({ lang, effect, speed, shape, kind, by: words.by })); } catch (_) { /* private window */ } };
 function recall() {
-  let m = {}; try { m = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (_) { /* nothing stored */ } S.chose = m.lang in WORDS;
-  const one = (v, list, other) => list.includes(v) ? v : other; S.lang = one(m.lang, Object.keys(WORDS), pickLanguage(navigator.languages || [navigator.language]));
+  let m = {}; try { m = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (_) { /* nothing stored */ } const wish = location.hash.slice(1).split('&'); S.chose = speaks(m.lang) || wish.some(speaks); S.first = wish.find(w => Object.keys(SAMPLES).includes(w)) || 'bear';   // studio.html#ja&patio
+  const one = (v, list, other) => list.includes(v) ? v : other; S.lang = wish.find(speaks) || one(m.lang, Object.keys(WORDS), pickLanguage(navigator.languages || [navigator.language]));
   S.effect = one(m.effect, EFFECTS, 'foam'); S.speed = one(m.speed, Object.keys(SPEEDS), 'normal'); S.shape = one(m.shape, Object.keys(SHAPES), 'post'); S.kind = one(m.kind, KINDS, 'video'); if (typeof m.by === 'string') S.words.by = m.by.slice(0, 48);
 }
 
@@ -35,7 +37,7 @@ function speak(lang) {
   for (const e of document.querySelectorAll('[data-pick]')) e.querySelector('[data-name]').textContent = t(e.dataset.pick), e.querySelector('small') && (e.querySelector('small').textContent = t(e.dataset.pick + 'For'));
   headline(); slots(); matchNote(); saveWord(); playButton(); hint();
 }
-function headline() { const own = !S.sample && (S.before || S.after); $('hello').hidden = !!own; if (!own) $('headline').textContent = t(S.sample === 'patio' ? 'hello2' : 'hello'); $('sampleNote').hidden = !S.sample; for (const b of document.querySelectorAll('[data-sample]')) b.setAttribute('aria-pressed', b.dataset.sample === S.sample); }
+function headline() { const own = !S.sample && (S.before || S.after); $('hello').hidden = !!own; if (!own) $('headline').textContent = t(S.sample === 'patio' ? 'hello2' : 'hello'); $('sampleNote').hidden = !S.sample; for (const b of document.querySelectorAll('[data-sample]')) b.setAttribute('aria-pressed', b.dataset.sample === S.sample); const lack = S.sample || (S.before && S.after) ? '' : S.before ? 'after' : 'before'; $('mine').hidden = !S.sample && !lack; $('mine').textContent = S.sample || !lack ? t('mine') : t('other', { which: t(lack) }); }
 
 // ------------------------------------------------------------------ photos
 class Trouble extends Error { constructor(key, values) { super(key); this.key = key; this.values = values; } }
@@ -79,12 +81,12 @@ async function take(files, side) {
 }
 
 async function useSample(name) {
-  const ticket = ++taking, s = SAMPLES[name]; if (!s) return; trouble(''); const [a, b] = await Promise.all([loadImage(s.before), loadImage(s.after)]); if (ticket !== taking) return;
+  const ticket = ++taking, s = SAMPLES[name]; trouble(''); const [a, b] = await Promise.all([loadImage(s.before), loadImage(s.after)]); if (ticket !== taking) return;
   S.sample = name; S.before = asPhoto(a, a.naturalWidth, a.naturalHeight, name); S.after = asPhoto(b, b.naturalWidth, b.naturalHeight, name); changed(s.found);
 }
 
 // `known` is the answer for our own samples, worked out beforehand by the same code (tests/studio checks that it still is).
-function changed(known) { S.found = null; S.hand = null; S.path = null; S.view = { zoom: 1, x: 0, y: 0 }; S.file = null; $('result').hidden = true; headline(); slots(); wave(); if (known) { S.found = { ok: true, by: known.by, perspective: known.perspective, full: known.matrix, points: { length: known.points } }; matchNote(); setMode('scrub', true); rebuild(); } else if (S.before && S.after) lineUp(); else { matchNote(); setMode('play'); rebuild(); } }
+function changed(known) { S.found = null; S.hand = null; S.path = null; S.view = { ...PLAIN }; S.file = null; $('result').hidden = true; headline(); slots(); wave(); if (known) { S.found = { ok: true, by: known.by, perspective: known.perspective, full: known.matrix, points: { length: known.points } }; matchNote(); setMode('scrub', true); rebuild(); } else if (S.before && S.after) lineUp(); else { matchNote(); setMode('play'); rebuild(); } }
 
 function slots() {
   for (const [id, photo, key] of [['slotBefore', S.before, 'before'], ['slotAfter', S.after, 'after']]) {
@@ -111,13 +113,17 @@ async function lineUp() {
   S.found = found; matchNote(); rebuild();
 }
 
+let seen = {};
+function subject(m) { const key = m.join(); if (seen.key !== key || seen.before !== S.before || seen.after !== S.after) seen = { key, before: S.before, after: S.after, box: subjectOf({ before: S.before, after: S.after, matrix: m }) }; return seen.box; }
+
 const base = () => S.auto && S.found?.ok ? S.found.full : centred(S.before, S.after);
 function matrix() { const h = S.hand, a = S.after; return h ? multiply(translation(a.w / 2 + h.x * a.w, a.h / 2 + h.y * a.h), multiply(similarity(h.zoom, h.turn * Math.PI / 180, 0, 0), multiply(translation(-a.w / 2, -a.h / 2), base()))) : base(); }
 
+const moved = h => !!h && (h.x !== 0 || h.y !== 0 || h.turn !== 0 || h.zoom !== 1);
 function matchNote() {
   const e = $('matchNote'), f = S.found; let words = '', tone = ''; $('byHand').disabled = !(S.before && S.after); $('auto').checked = S.auto;
   if (S.before && S.after) {
-    if (S.hand) { words = t('manual'); tone = 'good'; } else if (!S.auto) words = t('off'); else if (f?.working) words = t('working'); else if (f?.ok) {
+    if (moved(S.hand)) { words = t('manual'); tone = 'good'; } else if (!S.auto) words = t('off'); else if (f?.working) words = t('working'); else if (f?.ok) {
       const d = describe(f.full, S.before.w, S.before.h), usual = centred(S.before, S.after)[0], turn = Math.abs(d.angle * 180 / Math.PI), zoom = (d.scale / usual - 1) * 100, what = f.perspective ? [t('tilted')] : []; if (!f.perspective && turn >= .15) what.push(t('turned', { a: turn.toFixed(1) })); if (!f.perspective && Math.abs(zoom) >= .7) what.push(t(zoom > 0 ? 'larger' : 'smaller', { z: Math.abs(zoom).toFixed(zoom > -10 && zoom < 10 ? 1 : 0) })); if (!what.length && Math.hypot(d.x, d.y) > S.after.w * .008) what.push(t('moved'));
       words = (what.length ? t('matched', { what: what.join(S.lang === 'en' ? ' and ' : '、') }) : t('fits')) + (f.points.length >= 40 ? (S.lang === 'en' ? ' ' : '') + t('matchedBy', { n: f.points.length }) : ''); tone = 'good';
     } else if (f) { words = t(f.why === 'plain' ? 'plain' : 'different'); tone = 'poor'; }
@@ -142,7 +148,7 @@ function rebuild() { if (!pending) { pending = true; requestAnimationFrame(() =>
 function build() {
   layout(); repaint = true; const w = stage.width, h = stage.height;
   if (!S.before || !S.after) { layers = picture = reel = live = ghost = null; const p = S.before || S.after, g = stage.getContext('2d'); g.fillStyle = '#cfd6ea'; g.fillRect(0, 0, w, h); if (p) { const one = { before: p, after: p, matrix: [1, 0, 0, 0, 1, 0, 0, 0, 1], aspect: aspect() }, c = frameFor(one), l = compose({ ...one, crop: c, w, h, words: S.words }); g.drawImage(l.A, 0, 0); g.drawImage(S.before ? l.tagA : l.tagB, 0, 0); } hint(); controls(); return; }
-  const m = matrix(), all = { before: S.before, after: S.after, matrix: m, aspect: aspect(), view: S.view }; crop = frameFor(all); if (!crop) { crop = frameFor({ ...all, matrix: centred(S.before, S.after) }); trouble(t('noRoom')); }
+  const m = matrix(), all = { before: S.before, after: S.after, matrix: m, aspect: aspect(), view: S.view, subject: subject(m) }; crop = frameFor(all); if (!crop) { crop = frameFor({ ...all, matrix: centred(S.before, S.after) }); trouble(t('noRoom')); }
   layers = compose({ ...all, crop, w, h, words: S.words }); map = differences(layers.A, layers.B); spots = brightSpots(map); picture = S.kind === 'picture' ? sideBySide({ ...all, w, h, words: S.words }) : null; reel = makeReel(layers, w, h); S.t = Math.min(S.t, reel.seconds - .01); if (S.mode === 'scrub') startScrub(); draftThumbs(); hint(); controls();
 }
 const makeReel = (l, w, h, more = {}) => new Reveal({ w, h, before: l.A, after: l.B, tags: [l.tagA, l.tagB], sign: l.sign, effect: S.effect, path: S.path, focus: spots.focus, sparkles: spots.glints, pace: SPEEDS[S.speed], ...more });
@@ -170,7 +176,7 @@ function demonstrate(g, now) {
   if (!ghost.run || now - ghost.from > 4) { ghost.run = ghost.make(); ghost.from = now; ghost.fed = .5; } const s = now - ghost.from, [cx, cy] = spots.focus, r = ghost.run, glide = (a, b, u) => a + (b - a) * (1 - (1 - Math.min(1, Math.max(0, u))) ** 3);
   const scrubbing = v => [cx + .17 * Math.sin((v - .5) * 9.5) * (stage.height > stage.width ? 1 : .6), cy - .12 + .15 * (v - .5)]; for (; ghost.fed < Math.min(s, 2.2); ghost.fed += 1 / 60) { const p = scrubbing(ghost.fed); if (!r.holding) r.press(p[0], p[1], ghost.fed); else r.drag(p[0], p[1], ghost.fed); }
   const hand = s < .5 ? [glide(1.1, cx, s / .5), glide(cy + .3, cy - .12, s / .5)] : s < 2.2 ? scrubbing(s) : [glide(scrubbing(2.2)[0], 1.25, (s - 2.2) / .8), scrubbing(2.2)[1] + .1 * (s - 2.2)]; r.now(g, s, hand);
-  if (s > 3.3) { g.globalAlpha = Math.min(1, (s - 3.3) / .5); r.first(g); r.label(g, 0); if (r.sign) r.g; g.globalAlpha = 1; if (r.sign) g.drawImage(r.sign, 0, 0, stage.width, stage.height); }
+  if (s > 3.3) { g.globalAlpha = Math.min(1, (s - 3.3) / .5); r.first(g); r.label(g, 0); g.globalAlpha = 1; if (r.sign) g.drawImage(r.sign, 0, 0, stage.width, stage.height); }
 }
 
 function thirds(g, w, h) { g.save(); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = Math.max(1, w / 700); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 3; g.beginPath(); for (const k of [1 / 3, 2 / 3]) { g.moveTo(w * k, 0); g.lineTo(w * k, h); g.moveTo(0, h * k); g.lineTo(w, h * k); } g.stroke(); g.restore(); }
@@ -192,7 +198,7 @@ const handCrop = () => frameFor({ before: S.after, after: S.after, matrix: [1, 0
 // ------------------------------------------------------------------ what the stage is for right now
 function setMode(mode, quiet) { S.mode = mode; if (mode !== 'scrub') live = ghost = null; pointer = null; $('print').classList.toggle('scrub', mode === 'scrub'); $('print').classList.toggle('grab', mode === 'frame' || mode === 'hand'); if (mode === 'play') { S.t = 0; S.playing = !still.matches || !!quiet && S.playing; if (still.matches && reel) S.t = reel.pause + reel.length + .1; } if (mode === 'scrub' && layers && !quiet) startScrub(); repaint = true; controls(); hint(); }
 function controls() {
-  const ready = !!(S.before && S.after), edit = S.mode === 'frame' || S.mode === 'hand'; $('playTools').hidden = edit; $('editTools').hidden = !edit; $('handTools').hidden = S.mode !== 'hand'; for (const id of ['play', 'seek', 'scrubIt', 'frameIt', 'save']) $(id).disabled = !ready || (id === 'save' && !!S.job); $('scrubIt').setAttribute('aria-pressed', S.mode === 'scrub'); $('seek').hidden = S.mode === 'scrub' || S.kind === 'picture'; $('play').hidden = S.kind === 'picture' && S.mode === 'play'; playButton();
+  const ready = !!(S.before && S.after), edit = S.mode === 'frame' || S.mode === 'hand'; $('playTools').hidden = edit; $('editTools').hidden = !edit; $('handTools').hidden = S.mode !== 'hand'; for (const id of ['play', 'seek', 'scrubIt', 'frameIt', 'save']) $(id).disabled = !ready || (id === 'save' && !!S.job); $('scrubIt').hidden = !ready || S.mode === 'scrub'; $('frameIt').hidden = !ready || !!S.sample; $('seek').hidden = !ready || S.mode === 'scrub' || S.kind === 'picture'; $('play').hidden = !ready || (S.kind === 'picture' && S.mode === 'play'); playButton();
 }
 function playButton() { const on = S.mode === 'play' && S.playing; $('play').classList.toggle('playing', on); $('play').setAttribute('aria-label', t(on ? 'pause' : 'play')); }
 function hint(words) { $('hint').textContent = words ?? (S.mode === 'scrub' ? t('scrubHint') : S.mode === 'frame' ? t('frameHint') : S.mode === 'hand' ? t('handHint') : S.said ? t(S.said) : ''); }
@@ -252,7 +258,7 @@ const makers = {
     const a = aspect(), h = Math.min(crop.h, a >= 1 ? 1600 / a : 1600), w = h * a, l = compose({ before: S.before, after: S.after, matrix: matrix(), crop, w: Math.round(w), h: Math.round(h) }); job.progress(.4); const [b, c] = await Promise.all([l.A, l.B].map(async x => dataURL(await encode(x, 'image/jpeg', .86)))); job.progress(.9);
     return [new Blob([sliderPage({ before: b, after: c, w, h, words: S.words, title: [S.words.before, S.words.after].filter(Boolean).join(' / ') || t('title'), lang: S.lang, codeHash: SLIDER_HASH })], { type: 'text/html' }), fileName('html'), 'text/html'];
   },
-  async picture(job) { const [w, h] = outputSize(), c = sideBySide({ before: S.before, after: S.after, matrix: matrix(), w, h, words: S.words, view: S.view }); if (!c) throw new Trouble('noRoom'); job.progress(.6); return [await encode(c, 'image/jpeg', .93), fileName('jpg'), 'image/jpeg']; },
+  async picture(job) { const [w, h] = outputSize(), c = sideBySide({ before: S.before, after: S.after, matrix: matrix(), w, h, words: S.words, view: S.view, subject: subject(matrix()) }); if (!c) throw new Trouble('noRoom'); job.progress(.6); return [await encode(c, 'image/jpeg', .93), fileName('jpg'), 'image/jpeg']; },
 };
 
 async function save() {
@@ -274,7 +280,7 @@ function furnish() {
   recall(); for (const [k, v] of Object.entries(LANGUAGES)) { const o = document.createElement('option'); o.value = k; o.textContent = v; $('language').append(o); }
   choices($('effects'), 'effect', EFFECTS, () => { const c = canvas(104, 130); return [c, word()]; }, S.effect, key => { S.effect = key; S.said = null; if (key !== 'scrub') S.path = null; if (S.mode !== 'play') setMode('play'); if (layers) { reel = makeReel(layers, stage.width, stage.height); S.t = Math.max(0, reel.pause - .35); S.playing = !still.matches; playButton(); hint(); } remember(); });
   choices($('speed'), 'speed', Object.keys(SPEEDS), () => [word()], S.speed, key => { S.speed = key; if (layers) { reel = makeReel(layers, stage.width, stage.height); S.t = 0; } remember(); });
-  choices($('shapes'), 'shape', Object.keys(SHAPES), key => { const s = SHAPES[key] || [3, 4], k = 34 / Math.max(...s), i = document.createElement('i'); i.style.width = s[0] * k + 'px'; i.style.height = s[1] * k + 'px'; return [i, word()]; }, S.shape, key => { S.shape = key; S.view = { zoom: 1, x: 0, y: 0 }; wave(); rebuild(); remember(); });
+  choices($('shapes'), 'shape', Object.keys(SHAPES), key => { const s = SHAPES[key] || [3, 4], k = 34 / Math.max(...s), i = document.createElement('i'); i.style.width = s[0] * k + 'px'; i.style.height = s[1] * k + 'px'; return [i, word()]; }, S.shape, key => { S.shape = key; S.view = { ...PLAIN }; wave(); rebuild(); remember(); });
   choices($('kinds'), 'kind', KINDS, () => [word('b'), document.createElement('small')], S.kind, key => { const flip = (S.kind === 'picture') !== (key === 'picture'); S.kind = key; saveWord(); trouble(''); $('result').hidden = true; if (flip) { if (key === 'picture' && S.mode === 'scrub') setMode('play'); rebuild(); } remember(); });
   videoSupport(1080, 1350).then(ok => { if (ok) return; const i = $('kinds').querySelector('[value=video]'); i.disabled = true; if (S.kind === 'video') { S.kind = 'gif'; $('kinds').querySelector('[value=gif]').checked = true; saveWord(); } });
   $('effects').querySelectorAll('.pick').forEach((l, i) => { l.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !still.matches) hovered = i; }); l.addEventListener('pointerleave', () => { hovered = -1; const q = thumbs[i]; if (q) { q.t = 0; q.r.draw(q.c.getContext('2d'), q.r.pause + q.r.length * .55); } }); });
@@ -283,10 +289,10 @@ function furnish() {
   for (const [slot, pick, side] of [['slotBefore', 'pickBefore', 'before'], ['slotAfter', 'pickAfter', 'after']]) { $(slot).addEventListener('click', () => $(pick).click()); $(pick).addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; take(f, side); }); }
   $('auto').addEventListener('change', e => { S.auto = e.target.checked; S.hand = null; matchNote(); rebuild(); }); $('byHand').addEventListener('click', () => { S.hand = S.hand || { x: 0, y: 0, turn: 0, zoom: 1 }; matchNote(); setMode('hand'); stage.focus({ preventScroll: true }); });
   for (const b of document.querySelectorAll('[data-hand]')) b.addEventListener('click', () => { const [what, by] = b.dataset.hand.split(','); if (what === 'turn') S.hand.turn += +by; else S.hand.zoom *= +by; repaint = true; });
-  $('editReset').addEventListener('click', () => { if (S.mode === 'hand') { S.hand = { x: 0, y: 0, turn: 0, zoom: 1 }; repaint = true; } else { S.view = { zoom: 1, x: 0, y: 0 }; rebuild(); } });
-  $('editDone').addEventListener('click', () => { const h = S.hand; if (h && !h.x && !h.y && !h.turn && h.zoom === 1) S.hand = null; trouble(''); matchNote(); setMode('play'); rebuild(); });
+  $('editReset').addEventListener('click', () => { if (S.mode === 'hand') { S.hand = { x: 0, y: 0, turn: 0, zoom: 1 }; repaint = true; } else { S.view = { ...PLAIN }; rebuild(); } });
+  $('editDone').addEventListener('click', () => { if (!moved(S.hand)) S.hand = null; trouble(''); matchNote(); setMode('play'); rebuild(); });
   $('play').addEventListener('click', () => { if (S.mode !== 'play') setMode('play'); else { S.playing = !S.playing; playButton(); } }); $('seek').step = 'any'; $('seek').addEventListener('input', e => { S.playing = false; S.t = Math.min(e.target.value / 1000 * reel.seconds, reel.seconds - .001); repaint = true; playButton(); });
-  $('scrubIt').addEventListener('click', () => { S.said = null; live = null; setMode(S.mode === 'scrub' ? 'play' : 'scrub'); }); $('frameIt').addEventListener('click', () => { setMode('frame'); stage.focus({ preventScroll: true }); });
+  $('scrubIt').addEventListener('click', () => { S.said = null; live = null; setMode('scrub'); }); $('mine').addEventListener('click', () => $(S.sample || !S.before ? 'pickBefore' : 'pickAfter').click()); $('frameIt').addEventListener('click', () => { setMode('frame'); stage.focus({ preventScroll: true }); });
   let typing = 0; for (const [id, key] of [['word1', 'before'], ['word2', 'after'], ['wordBy', 'by']]) $(id).addEventListener('input', e => { S.words[key] = e.target.value; clearTimeout(typing); typing = setTimeout(() => { rebuild(); remember(); }, 160); });
   $('save').addEventListener('click', save); $('stop').addEventListener('click', () => { if (S.job) S.job.stop = true; }); $('share').addEventListener('click', () => navigator.share({ files: [S.file] }).catch(() => {}));
   $('copyCode').addEventListener('click', async () => { const a = aspect(), code = `<iframe src="${encodeURI(S.file.name)}" title="${[S.words.before, S.words.after].filter(Boolean).join(' / ').replace(/["&<>]/g, '')}" loading="lazy" style="width:100%;aspect-ratio:${a.toFixed(4)};border:0"></iframe>`; try { await navigator.clipboard.writeText(code); } catch (_) { const x = document.createElement('textarea'); x.value = code; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); } $('copyCode').textContent = t('copied'); });
@@ -296,11 +302,11 @@ function furnish() {
   let resizing = 0; addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(rebuild, 120); }); document.fonts?.load?.('700 40px "Studio Label"').then(rebuild, () => {});
   // The full editor opens this page in a frame and hands over the two photos it is showing.
   addEventListener('message', async e => {
-    if (e.source !== parent || e.source === window || !e.data || e.data.type !== 'studio:open') return; const { before, after, words, names, lang } = e.data; $('editorLink').hidden = true; if (!S.chose && lang in WORDS) speak(lang); if (!(before instanceof Blob) || !(after instanceof Blob)) return; const ticket = ++taking;
+    if (e.source !== parent || e.source === window || !e.data || e.data.type !== 'studio:open') return; const { before, after, words, names, lang } = e.data; $('editorLink').hidden = true; if (!S.chose && speaks(lang)) speak(lang); if (!(before instanceof Blob) || !(after instanceof Blob)) return; const ticket = ++taking;
     try { const a = await openPhoto(before, String(names?.[0] || 'before')), b = await openPhoto(after, String(names?.[1] || 'after')); if (ticket !== taking) return; S.sample = null; S.before = a; S.after = b; for (const k of ['before', 'after', 'by']) if (typeof words?.[k] === 'string') S.words[k] = words[k].slice(0, 48); speak(S.lang); changed(); } catch (x) { trouble(x instanceof Trouble ? t(x.key, x.values) : t('failed', { why: x.message })); }
   });
   if (parent !== window) { parent.postMessage({ type: 'studio:ready' }, '*'); addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) parent.postMessage({ type: 'studio:close' }, '*'); }); }
   if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
-furnish(); speak(S.lang); layout(); useSample('bear').catch(() => {}); requestAnimationFrame(tick);
+furnish(); speak(S.lang); layout(); useSample(S.first).catch(() => {}); requestAnimationFrame(tick);

@@ -21,7 +21,7 @@ export const WORDS = {
     star: 'Did this save you some work? A star helps other people find it.', starIt: 'Star it on GitHub', starShort: 'Star',
     safeTitle: 'Your photos stay on this device.', safe: 'This page is not allowed to send anything anywhere. Its first lines contain the rule connect-src ‘none’, and your browser enforces it. Open the network tab and see for yourself.',
     honest: 'Photos are moved and cropped, never brightened or retouched.', editor: 'Batches, privacy masks and project files are in the full editor (in Chinese).',
-    play: 'Play', pause: 'Pause', scrubIt: 'Scrub it yourself', scrubHint: 'Scrub with your mouse or finger', clean: 'Spotless! Save your scrub as a video.', cleanOwn: 'Spotless! That scrub is now your video.', again: 'Again', stage: 'Preview of the before and after picture',
+    play: 'Play', pause: 'Pause', scrubIt: 'Scrub it yourself', scrubHint: 'Scrub with your mouse or finger', clean: 'Spotless! Save your scrub as a video.', cleanOwn: 'Spotless! That scrub is now your video.', mine: 'Use my photos', other: 'Add the {which} photo', stage: 'Preview of the before and after picture',
     noPhoto: '{name} is not a photo this browser can open.', tooBig: '{name} has more than 60 million pixels.', noDecoder: '{name} is an iPhone photo (HEIC). To open it here, the vendor folder has to be next to this page.', noVideo: 'This browser cannot make videos. The GIF works everywhere.', failed: 'That did not work: {why}', noRoom: 'The two photos barely overlap. Adjust them by hand.', three: 'Two photos are enough. The first two were used.', opening: 'Opening {name}…', language: 'Language', source: 'Source code',
   },
   'zh-Hant': {
@@ -41,7 +41,7 @@ export const WORDS = {
     star: '有幫你省到時間嗎？按顆星，讓更多人找得到這個工具。', starIt: '到 GitHub 按星星', starShort: '星星',
     safeTitle: '照片只留在這台裝置。', safe: '這個頁面被禁止把任何東西送出去。頁面開頭就寫著 connect-src ‘none’ 這條規則，由瀏覽器強制執行。你可以打開開發者工具的「網路」分頁自己看。',
     honest: '照片只會移動和裁切，絕不調亮、絕不修圖。', editor: '批次處理、隱私遮蔽與專案檔在完整版編輯器。',
-    play: '播放', pause: '暫停', scrubIt: '自己刷刷看', scrubHint: '用滑鼠或手指刷刷看', clean: '亮晶晶！把你刷的過程存成影片吧。', cleanOwn: '亮晶晶！你剛才刷的過程就是影片了。', again: '再刷一次', stage: '洗前洗後預覽',
+    play: '播放', pause: '暫停', scrubIt: '自己刷刷看', scrubHint: '用滑鼠或手指刷刷看', clean: '亮晶晶！把你刷的過程存成影片吧。', cleanOwn: '亮晶晶！你剛才刷的過程就是影片了。', mine: '換我的照片', other: '再放{which}照片', stage: '洗前洗後預覽',
     noPhoto: '{name} 不是這個瀏覽器能開的照片。', tooBig: '{name} 超過 6000 萬像素。', noDecoder: '{name} 是 iPhone 照片（HEIC）。要在這裡開啟，vendor 資料夾必須和這個頁面放在一起。', noVideo: '這個瀏覽器無法製作影片，GIF 都可以用。', failed: '沒有成功：{why}', noRoom: '兩張照片幾乎沒有重疊，請手動調整。', three: '兩張就夠了，已使用前兩張。', opening: '正在開啟 {name}…', language: '語言', source: '原始碼',
   },
   ja: {
@@ -61,7 +61,7 @@ export const WORDS = {
     star: 'お役に立ちましたか？スターをもらえると、ほかの人も見つけやすくなります。', starIt: 'GitHubでスターを付ける', starShort: 'スター',
     safeTitle: '写真はこの端末から出ません。', safe: 'このページは外部への送信が禁止されています。冒頭に connect-src ‘none’ という規則があり、ブラウザーが守らせます。開発者ツールの「ネットワーク」で確かめられます。',
     honest: '写真は移動と切り抜きだけ。明るくしたり、加工したりはしません。', editor: '一括処理、目隠し、プロジェクト保存はフル版エディター（中国語）にあります。',
-    play: '再生', pause: '一時停止', scrubIt: '自分でこする', scrubHint: 'マウスか指でこすってみて', clean: 'ぴかぴか！今のごしごしを動画に保存できます。', cleanOwn: 'ぴかぴか！今のごしごしが動画になりました。', again: 'もう一度', stage: 'ビフォーアフターのプレビュー',
+    play: '再生', pause: '一時停止', scrubIt: '自分でこする', scrubHint: 'マウスか指でこすってみて', clean: 'ぴかぴか！今のごしごしを動画に保存できます。', cleanOwn: 'ぴかぴか！今のごしごしが動画になりました。', mine: '自分の写真を使う', other: '{which}の写真を追加', stage: 'ビフォーアフターのプレビュー',
     noPhoto: '{name} はこのブラウザーで開ける写真ではありません。', tooBig: '{name} は6000万画素を超えています。', noDecoder: '{name} はiPhoneの写真（HEIC）です。ここで開くには、vendorフォルダーをこのページと同じ場所に置いてください。', noVideo: 'このブラウザーでは動画を作れません。GIFなら使えます。', failed: 'うまくいきませんでした：{why}', noRoom: '2枚がほとんど重なっていません。手動で合わせてください。', three: '2枚で十分です。最初の2枚を使いました。', opening: '{name} を開いています…', language: '言語', source: 'ソースコード',
   },
 };

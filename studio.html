@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E3aJ2ljGFww5JI77gLM2XNAnPcl5qHz7oEwU9QqHCrQ='; style-src 'sha256-4IsJRkc4GOt2OgHvqo2EhhrN2Oz4I3qdRo/Kzw+BfV8='; img-src data: blob:; font-src data:; worker-src 'self' blob:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tdYbMwrA+FfW7vBw1LuQBBYCmBOfSMXw0z/gREDhpo0='; style-src 'sha256-2EKcGVxd75/FQCY6dBW9x1ql1/TKNoK6As2NV1Nto10='; img-src data: blob:; font-src data:; worker-src 'self' blob:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Before/After Studio</title>
 <meta name="description" content="Turn two photos into a before and after video, GIF or website slider. The photos are lined up automatically. Everything happens in your browser; nothing is uploaded.">
@@ -85,7 +85,7 @@ footer{font-size:13px;color:var(--soft);display:grid;gap:9px;padding-top:18px;bo
   body{display:block}.field{position:relative;height:auto;min-height:0}.yard{flex:none}.hello h1{font-size:clamp(34px,9.500vw,58px)}
   .panel{padding:24px max(18px,4vw) 0;max-width:640px;margin:auto}.go{margin:0 calc(-1*max(18px,4vw));padding-inline:max(18px,4vw)}
 }
-@media(max-width:480px){.bar{gap:8px;padding-top:12px}.name b{font-size:18px}.tongue select{padding:8px 28px 8px 12px}.star{padding:0 12px 0 10px}#seek{flex-basis:110px}.pill{padding:9px 14px}.shapes .face{font-size:12px}}
+@media(max-width:480px){.bar{gap:8px;padding-top:12px}.name b{font-size:18px}.tongue select{padding:8px 28px 8px 12px}.star{padding:0 12px 0 10px}#seek{order:-1;flex-basis:100%}.pill{padding:9px 14px}.shapes .face{font-size:12px}}
 @media(max-width:359px){.tiles,.shapes{grid-template-columns:repeat(3,1fr)}}
 
 @media(prefers-color-scheme:dark){
@@ -116,7 +116,7 @@ footer{font-size:13px;color:var(--soft);display:grid;gap:9px;padding-top:18px;bo
   </div>
   <p class="hint" id="hint" role="status"></p>
   <div class="deck">
-    <div class="tools" id="playTools"><button type="button" id="play" class="round"></button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Time"><button type="button" id="scrubIt" class="pill" data-t="scrubIt">Scrub it yourself</button><button type="button" id="frameIt" class="pill" data-t="frame">Move the crop</button></div>
+    <div class="tools" id="playTools"><button type="button" id="play" class="round"></button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Time"><button type="button" id="scrubIt" class="pill" data-t="scrubIt">Scrub it yourself</button><button type="button" id="frameIt" class="pill" data-t="frame" hidden>Move the crop</button><button type="button" id="mine" class="pill strong">Use my photos</button></div>
     <div class="tools" id="editTools" hidden><span id="handTools"><button type="button" class="pill" data-hand="turn,-0.5" data-t="turnLeft"></button><button type="button" class="pill" data-hand="turn,0.5" data-t="turnRight"></button><button type="button" class="pill" data-hand="zoom,0.99" data-t="tinier"></button><button type="button" class="pill" data-hand="zoom,1.01" data-t="bigger"></button></span><button type="button" id="editReset" class="pill" data-t="reset"></button><button type="button" id="editDone" class="pill strong" data-t="done"></button></div>
   </div>
 </main>
@@ -934,12 +934,32 @@ const SHAPES = { story: [9, 16], post: [4, 5], square: [1, 1], wide: [16, 9], ph
 // Without a match the best guess is: both photos show the thing in the middle, equally large.
 function centred(before, after) { const k = Math.max(after.w / before.w, after.h / before.h); return [k, 0, (after.w - before.w * k) / 2, 0, k, (after.h - before.h * k) / 2, 0, 0, 1]; }
 
-// Which part of the After photo to show so that both photos fill the frame. `view` = { zoom, x, y } is what the person asked for on top.
-function frameFor({ before, after, matrix, aspect, view }) {
+// Which part of the After photo to show so that both photos fill the frame. `subject` is where something changed; `view` = { zoom, x, y } is what
+// the person asked for, and wins.
+function frameFor({ before, after, matrix, aspect, view, subject }) {
   const quad = [[0, 0], [before.w, 0], [before.w, before.h], [0, before.h]].map(p => apply(matrix, p)), poly = overlap(after.w, after.h, quad), middle = [after.w / 2, after.h / 2], rect = largestRect(poly, aspect, middle);
   if (!rect || rect.h < after.h * .12) return null;
-  const zoom = Math.max(1, Math.min(8, view?.zoom || 1)), h = rect.h / zoom, want = [middle[0] + (view?.x || 0) * after.w, middle[1] + (view?.y || 0) * after.h], start = [rect.x + rect.w / 2, rect.y + rect.h / 2], [x, y] = slide(rect.rows, start, want, h);
-  return { x: x - h * aspect / 2, y: y - h / 2, w: h * aspect, h };
+  const zoom = Math.max(1, Math.min(8, view?.zoom || 1)), start = [rect.x + rect.w / 2, rect.y + rect.h / 2], goal = h => view && view.x != null ? [middle[0] + view.x * after.w, middle[1] + view.y * after.h] : subject ? aim(subject, h) : middle; let best = null;
+  // When a photo had to be turned, the largest crop fits in one single place. So give up a little size where that brings the crop much closer to
+  // where it should be. At the straight edge of a photo it never does, and the crop simply stops there.
+  for (let k = 1; k > .8; k -= .0025) { const h = rect.h / zoom * k, want = goal(h), [x, y] = slide(rect.rows, start, want, h), cost = Math.hypot(x - want[0], y - want[1]) / h + (1 - k) * 1.5; if (!best || cost < best.cost - 1e-9) best = { x, y, h, cost }; }
+  const { x, y, h } = best; return { x: x - h * aspect / 2, y: y - h / 2, w: h * aspect, h };
+}
+
+// If all of what changed fits, it goes in the middle. If not, its upper end stays in view: that is where faces, collars and lamp shades are.
+function aim({ left, right, top, bottom }, h) { return [(left + right) / 2, bottom - top <= h ? (top + bottom) / 2 : top + h * .47]; }
+
+// The box around nearly everything that changed, in fractions of the picture. What changed a little everywhere (the light) does not count.
+function extent({ cols, rows, d }) {
+  const calm = Float32Array.from(d).sort()[d.length >> 2], across = new Float64Array(cols), down = new Float64Array(rows); let sum = 0; for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const v = Math.max(0, d[j * cols + i] - calm) ** 2; across[i] += v; down[j] += v; sum += v; }
+  if (!sum) return { left: 0, right: 1, top: 0, bottom: 1 }; const at = (list, part) => { let s = 0; for (let i = 0; i < list.length; i++) { const v = list[i] / sum; if (s + v >= part) return (i + (part - s) / v) / list.length; s += v; } return 1; };
+  return { left: at(across, .03), right: at(across, .97), top: at(down, .03), bottom: at(down, .97) };
+}
+
+// The same box in pixels of the After photo.
+function subjectOf({ before, after, matrix }) {
+  const a = after.w / after.h, crop = frameFor({ before, after, matrix, aspect: a }); if (!crop) return null; const { A, B } = compose({ before, after, matrix, crop, w: Math.round(168 * Math.min(1, a)), h: Math.round(168 / Math.max(1, a)) }), e = extent(differences(A, B));
+  return { left: crop.x + e.left * crop.w, right: crop.x + e.right * crop.w, top: crop.y + e.top * crop.h, bottom: crop.y + e.bottom * crop.h };
 }
 
 // ---- drawing a photo through a matrix. Turning, zooming and shifting is what a 2D canvas does anyway; perspective needs WebGL.
@@ -1003,12 +1023,12 @@ function differences(A, B, cols = 24, rows = 24) {
 }
 
 // Before and After next to each other or on top of each other, whichever cuts away less: the plain picture.
-function sideBySide({ before, after, matrix, w, h, words = {}, view }) {
-  const gap = Math.max(2, Math.round(Math.min(w, h) * .008)), ways = [[Math.round((w - gap) / 2), h], [w, Math.round((h - gap) / 2)]].map(([pw, ph]) => ({ pw, ph, crop: frameFor({ before, after, matrix, aspect: pw / ph, view }) })).filter(o => o.crop).sort((p, q) => q.crop.w * q.crop.h - p.crop.w * p.crop.h);
+function sideBySide({ before, after, matrix, w, h, words = {}, view, subject }) {
+  const gap = Math.max(2, Math.round(Math.min(w, h) * .008)), ways = [[Math.round((w - gap) / 2), h], [w, Math.round((h - gap) / 2)]].map(([pw, ph]) => ({ pw, ph, crop: frameFor({ before, after, matrix, aspect: pw / ph, view, subject }) })).filter(o => o.crop).sort((p, q) => q.crop.w * q.crop.h - p.crop.w * p.crop.h);
   if (!ways.length) return null; const { pw, ph, crop } = ways[0], x = w - pw, y = h - ph, c = canvas(w, h), g = c.getContext('2d'), { A, B, tagA, tagB } = compose({ before, after, matrix, crop, w: pw, h: ph, words: { before: words.before, after: words.after }, look: { unit: Math.min(Math.min(w, h), Math.min(pw, ph) * 1.7), tall: h / w > 1.6 } });
   g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); for (const [layer, u, v] of [[A, 0, 0], [tagA, 0, 0], [B, x, y], [tagB, x, y]]) g.drawImage(layer, u, v); signature(g, words.by, w, h); return c;
 }
-return { SHAPES, centred, frameFor, place, safeArea, compose, differences, sideBySide };
+return { SHAPES, centred, frameFor, aim, extent, subjectOf, place, safeArea, compose, differences, sideBySide };
 })();
 
 // ==== gif.js
@@ -1354,7 +1374,7 @@ const WORDS = {
     star: 'Did this save you some work? A star helps other people find it.', starIt: 'Star it on GitHub', starShort: 'Star',
     safeTitle: 'Your photos stay on this device.', safe: 'This page is not allowed to send anything anywhere. Its first lines contain the rule connect-src ‘none’, and your browser enforces it. Open the network tab and see for yourself.',
     honest: 'Photos are moved and cropped, never brightened or retouched.', editor: 'Batches, privacy masks and project files are in the full editor (in Chinese).',
-    play: 'Play', pause: 'Pause', scrubIt: 'Scrub it yourself', scrubHint: 'Scrub with your mouse or finger', clean: 'Spotless! Save your scrub as a video.', cleanOwn: 'Spotless! That scrub is now your video.', again: 'Again', stage: 'Preview of the before and after picture',
+    play: 'Play', pause: 'Pause', scrubIt: 'Scrub it yourself', scrubHint: 'Scrub with your mouse or finger', clean: 'Spotless! Save your scrub as a video.', cleanOwn: 'Spotless! That scrub is now your video.', mine: 'Use my photos', other: 'Add the {which} photo', stage: 'Preview of the before and after picture',
     noPhoto: '{name} is not a photo this browser can open.', tooBig: '{name} has more than 60 million pixels.', noDecoder: '{name} is an iPhone photo (HEIC). To open it here, the vendor folder has to be next to this page.', noVideo: 'This browser cannot make videos. The GIF works everywhere.', failed: 'That did not work: {why}', noRoom: 'The two photos barely overlap. Adjust them by hand.', three: 'Two photos are enough. The first two were used.', opening: 'Opening {name}…', language: 'Language', source: 'Source code',
   },
   'zh-Hant': {
@@ -1374,7 +1394,7 @@ const WORDS = {
     star: '有幫你省到時間嗎？按顆星，讓更多人找得到這個工具。', starIt: '到 GitHub 按星星', starShort: '星星',
     safeTitle: '照片只留在這台裝置。', safe: '這個頁面被禁止把任何東西送出去。頁面開頭就寫著 connect-src ‘none’ 這條規則，由瀏覽器強制執行。你可以打開開發者工具的「網路」分頁自己看。',
     honest: '照片只會移動和裁切，絕不調亮、絕不修圖。', editor: '批次處理、隱私遮蔽與專案檔在完整版編輯器。',
-    play: '播放', pause: '暫停', scrubIt: '自己刷刷看', scrubHint: '用滑鼠或手指刷刷看', clean: '亮晶晶！把你刷的過程存成影片吧。', cleanOwn: '亮晶晶！你剛才刷的過程就是影片了。', again: '再刷一次', stage: '洗前洗後預覽',
+    play: '播放', pause: '暫停', scrubIt: '自己刷刷看', scrubHint: '用滑鼠或手指刷刷看', clean: '亮晶晶！把你刷的過程存成影片吧。', cleanOwn: '亮晶晶！你剛才刷的過程就是影片了。', mine: '換我的照片', other: '再放{which}照片', stage: '洗前洗後預覽',
     noPhoto: '{name} 不是這個瀏覽器能開的照片。', tooBig: '{name} 超過 6000 萬像素。', noDecoder: '{name} 是 iPhone 照片（HEIC）。要在這裡開啟，vendor 資料夾必須和這個頁面放在一起。', noVideo: '這個瀏覽器無法製作影片，GIF 都可以用。', failed: '沒有成功：{why}', noRoom: '兩張照片幾乎沒有重疊，請手動調整。', three: '兩張就夠了，已使用前兩張。', opening: '正在開啟 {name}…', language: '語言', source: '原始碼',
   },
   ja: {
@@ -1394,7 +1414,7 @@ const WORDS = {
     star: 'お役に立ちましたか？スターをもらえると、ほかの人も見つけやすくなります。', starIt: 'GitHubでスターを付ける', starShort: 'スター',
     safeTitle: '写真はこの端末から出ません。', safe: 'このページは外部への送信が禁止されています。冒頭に connect-src ‘none’ という規則があり、ブラウザーが守らせます。開発者ツールの「ネットワーク」で確かめられます。',
     honest: '写真は移動と切り抜きだけ。明るくしたり、加工したりはしません。', editor: '一括処理、目隠し、プロジェクト保存はフル版エディター（中国語）にあります。',
-    play: '再生', pause: '一時停止', scrubIt: '自分でこする', scrubHint: 'マウスか指でこすってみて', clean: 'ぴかぴか！今のごしごしを動画に保存できます。', cleanOwn: 'ぴかぴか！今のごしごしが動画になりました。', again: 'もう一度', stage: 'ビフォーアフターのプレビュー',
+    play: '再生', pause: '一時停止', scrubIt: '自分でこする', scrubHint: 'マウスか指でこすってみて', clean: 'ぴかぴか！今のごしごしを動画に保存できます。', cleanOwn: 'ぴかぴか！今のごしごしが動画になりました。', mine: '自分の写真を使う', other: '{which}の写真を追加', stage: 'ビフォーアフターのプレビュー',
     noPhoto: '{name} はこのブラウザーで開ける写真ではありません。', tooBig: '{name} は6000万画素を超えています。', noDecoder: '{name} はiPhoneの写真（HEIC）です。ここで開くには、vendorフォルダーをこのページと同じ場所に置いてください。', noVideo: 'このブラウザーでは動画を作れません。GIFなら使えます。', failed: 'うまくいきませんでした：{why}', noRoom: '2枚がほとんど重なっていません。手動で合わせてください。', three: '2枚で十分です。最初の2枚を使いました。', opening: '{name} を開いています…', language: '言語', source: 'ソースコード',
   },
 };
@@ -1416,7 +1436,7 @@ const app_js = (() => {
 const { LANGUAGES, WORDS, fill, pickLanguage } = i18n_js;
 const { align, grey } = align_js;
 const { apply, describe, multiply, scaling, similarity, translation } = matrix_js;
-const { SHAPES, centred, compose, differences, frameFor, place, sideBySide } = compose_js;
+const { SHAPES, centred, compose, differences, frameFor, place, sideBySide, subjectOf } = compose_js;
 const { EFFECTS, LiveScrub, Reveal, tidyPath } = reveal_js;
 const { GifWriter, makePalette } = gif_js;
 const { makeVideo, videoSupport } = video_js;
@@ -1428,14 +1448,16 @@ const $ = id => document.getElementById(id), stage = $('stage'), still = matchMe
 const SAMPLES = JSON.parse($('samples').textContent), SLIDER_HASH = 'sha256-jRvzo1ylfIck9dnp3WH5fZ06+jusPLf8v9bm0bBmDO8=';   // both filled in by tools/build_studio.mjs
 const KINDS = ['video', 'gif', 'page', 'picture'], SPEEDS = { slow: 1.45, normal: 1, fast: .68 }, STORE = 'before-after-studio';
 
-const S = { lang: 'en', sample: null, before: null, after: null, found: null, auto: true, hand: null, view: { zoom: 1, x: 0, y: 0 }, effect: 'foam', speed: 'normal', shape: 'post', kind: 'video', words: { before: '', after: '', by: '' }, path: null, mode: 'play', playing: true, t: 0, job: null, file: null };
+const PLAIN = { zoom: 1, x: null, y: null };              // no wish about the crop: it goes where something changed
+const S = { lang: 'en', sample: null, before: null, after: null, found: null, auto: true, hand: null, view: { ...PLAIN }, effect: 'foam', speed: 'normal', shape: 'post', kind: 'video', words: { before: '', after: '', by: '' }, path: null, mode: 'play', playing: true, t: 0, job: null, file: null };
+const speaks = l => Object.keys(WORDS).includes(l);
 const t = (key, values) => fill(WORDS[S.lang][key] ?? WORDS.en[key] ?? key, values);
 
 // ------------------------------------------------------------------ remembered choices (never photos)
 const remember = () => { try { const { lang, effect, speed, shape, kind, words } = S; localStorage.setItem(STORE, JSON.stringify({ lang, effect, speed, shape, kind, by: words.by })); } catch (_) { /* private window */ } };
 function recall() {
-  let m = {}; try { m = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (_) { /* nothing stored */ } S.chose = m.lang in WORDS;
-  const one = (v, list, other) => list.includes(v) ? v : other; S.lang = one(m.lang, Object.keys(WORDS), pickLanguage(navigator.languages || [navigator.language]));
+  let m = {}; try { m = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (_) { /* nothing stored */ } const wish = location.hash.slice(1).split('&'); S.chose = speaks(m.lang) || wish.some(speaks); S.first = wish.find(w => Object.keys(SAMPLES).includes(w)) || 'bear';   // studio.html#ja&patio
+  const one = (v, list, other) => list.includes(v) ? v : other; S.lang = wish.find(speaks) || one(m.lang, Object.keys(WORDS), pickLanguage(navigator.languages || [navigator.language]));
   S.effect = one(m.effect, EFFECTS, 'foam'); S.speed = one(m.speed, Object.keys(SPEEDS), 'normal'); S.shape = one(m.shape, Object.keys(SHAPES), 'post'); S.kind = one(m.kind, KINDS, 'video'); if (typeof m.by === 'string') S.words.by = m.by.slice(0, 48);
 }
 
@@ -1448,7 +1470,7 @@ function speak(lang) {
   for (const e of document.querySelectorAll('[data-pick]')) e.querySelector('[data-name]').textContent = t(e.dataset.pick), e.querySelector('small') && (e.querySelector('small').textContent = t(e.dataset.pick + 'For'));
   headline(); slots(); matchNote(); saveWord(); playButton(); hint();
 }
-function headline() { const own = !S.sample && (S.before || S.after); $('hello').hidden = !!own; if (!own) $('headline').textContent = t(S.sample === 'patio' ? 'hello2' : 'hello'); $('sampleNote').hidden = !S.sample; for (const b of document.querySelectorAll('[data-sample]')) b.setAttribute('aria-pressed', b.dataset.sample === S.sample); }
+function headline() { const own = !S.sample && (S.before || S.after); $('hello').hidden = !!own; if (!own) $('headline').textContent = t(S.sample === 'patio' ? 'hello2' : 'hello'); $('sampleNote').hidden = !S.sample; for (const b of document.querySelectorAll('[data-sample]')) b.setAttribute('aria-pressed', b.dataset.sample === S.sample); const lack = S.sample || (S.before && S.after) ? '' : S.before ? 'after' : 'before'; $('mine').hidden = !S.sample && !lack; $('mine').textContent = S.sample || !lack ? t('mine') : t('other', { which: t(lack) }); }
 
 // ------------------------------------------------------------------ photos
 class Trouble extends Error { constructor(key, values) { super(key); this.key = key; this.values = values; } }
@@ -1492,12 +1514,12 @@ async function take(files, side) {
 }
 
 async function useSample(name) {
-  const ticket = ++taking, s = SAMPLES[name]; if (!s) return; trouble(''); const [a, b] = await Promise.all([loadImage(s.before), loadImage(s.after)]); if (ticket !== taking) return;
+  const ticket = ++taking, s = SAMPLES[name]; trouble(''); const [a, b] = await Promise.all([loadImage(s.before), loadImage(s.after)]); if (ticket !== taking) return;
   S.sample = name; S.before = asPhoto(a, a.naturalWidth, a.naturalHeight, name); S.after = asPhoto(b, b.naturalWidth, b.naturalHeight, name); changed(s.found);
 }
 
 // `known` is the answer for our own samples, worked out beforehand by the same code (tests/studio checks that it still is).
-function changed(known) { S.found = null; S.hand = null; S.path = null; S.view = { zoom: 1, x: 0, y: 0 }; S.file = null; $('result').hidden = true; headline(); slots(); wave(); if (known) { S.found = { ok: true, by: known.by, perspective: known.perspective, full: known.matrix, points: { length: known.points } }; matchNote(); setMode('scrub', true); rebuild(); } else if (S.before && S.after) lineUp(); else { matchNote(); setMode('play'); rebuild(); } }
+function changed(known) { S.found = null; S.hand = null; S.path = null; S.view = { ...PLAIN }; S.file = null; $('result').hidden = true; headline(); slots(); wave(); if (known) { S.found = { ok: true, by: known.by, perspective: known.perspective, full: known.matrix, points: { length: known.points } }; matchNote(); setMode('scrub', true); rebuild(); } else if (S.before && S.after) lineUp(); else { matchNote(); setMode('play'); rebuild(); } }
 
 function slots() {
   for (const [id, photo, key] of [['slotBefore', S.before, 'before'], ['slotAfter', S.after, 'after']]) {
@@ -1524,13 +1546,17 @@ async function lineUp() {
   S.found = found; matchNote(); rebuild();
 }
 
+let seen = {};
+function subject(m) { const key = m.join(); if (seen.key !== key || seen.before !== S.before || seen.after !== S.after) seen = { key, before: S.before, after: S.after, box: subjectOf({ before: S.before, after: S.after, matrix: m }) }; return seen.box; }
+
 const base = () => S.auto && S.found?.ok ? S.found.full : centred(S.before, S.after);
 function matrix() { const h = S.hand, a = S.after; return h ? multiply(translation(a.w / 2 + h.x * a.w, a.h / 2 + h.y * a.h), multiply(similarity(h.zoom, h.turn * Math.PI / 180, 0, 0), multiply(translation(-a.w / 2, -a.h / 2), base()))) : base(); }
 
+const moved = h => !!h && (h.x !== 0 || h.y !== 0 || h.turn !== 0 || h.zoom !== 1);
 function matchNote() {
   const e = $('matchNote'), f = S.found; let words = '', tone = ''; $('byHand').disabled = !(S.before && S.after); $('auto').checked = S.auto;
   if (S.before && S.after) {
-    if (S.hand) { words = t('manual'); tone = 'good'; } else if (!S.auto) words = t('off'); else if (f?.working) words = t('working'); else if (f?.ok) {
+    if (moved(S.hand)) { words = t('manual'); tone = 'good'; } else if (!S.auto) words = t('off'); else if (f?.working) words = t('working'); else if (f?.ok) {
       const d = describe(f.full, S.before.w, S.before.h), usual = centred(S.before, S.after)[0], turn = Math.abs(d.angle * 180 / Math.PI), zoom = (d.scale / usual - 1) * 100, what = f.perspective ? [t('tilted')] : []; if (!f.perspective && turn >= .15) what.push(t('turned', { a: turn.toFixed(1) })); if (!f.perspective && Math.abs(zoom) >= .7) what.push(t(zoom > 0 ? 'larger' : 'smaller', { z: Math.abs(zoom).toFixed(zoom > -10 && zoom < 10 ? 1 : 0) })); if (!what.length && Math.hypot(d.x, d.y) > S.after.w * .008) what.push(t('moved'));
       words = (what.length ? t('matched', { what: what.join(S.lang === 'en' ? ' and ' : '、') }) : t('fits')) + (f.points.length >= 40 ? (S.lang === 'en' ? ' ' : '') + t('matchedBy', { n: f.points.length }) : ''); tone = 'good';
     } else if (f) { words = t(f.why === 'plain' ? 'plain' : 'different'); tone = 'poor'; }
@@ -1555,7 +1581,7 @@ function rebuild() { if (!pending) { pending = true; requestAnimationFrame(() =>
 function build() {
   layout(); repaint = true; const w = stage.width, h = stage.height;
   if (!S.before || !S.after) { layers = picture = reel = live = ghost = null; const p = S.before || S.after, g = stage.getContext('2d'); g.fillStyle = '#cfd6ea'; g.fillRect(0, 0, w, h); if (p) { const one = { before: p, after: p, matrix: [1, 0, 0, 0, 1, 0, 0, 0, 1], aspect: aspect() }, c = frameFor(one), l = compose({ ...one, crop: c, w, h, words: S.words }); g.drawImage(l.A, 0, 0); g.drawImage(S.before ? l.tagA : l.tagB, 0, 0); } hint(); controls(); return; }
-  const m = matrix(), all = { before: S.before, after: S.after, matrix: m, aspect: aspect(), view: S.view }; crop = frameFor(all); if (!crop) { crop = frameFor({ ...all, matrix: centred(S.before, S.after) }); trouble(t('noRoom')); }
+  const m = matrix(), all = { before: S.before, after: S.after, matrix: m, aspect: aspect(), view: S.view, subject: subject(m) }; crop = frameFor(all); if (!crop) { crop = frameFor({ ...all, matrix: centred(S.before, S.after) }); trouble(t('noRoom')); }
   layers = compose({ ...all, crop, w, h, words: S.words }); map = differences(layers.A, layers.B); spots = brightSpots(map); picture = S.kind === 'picture' ? sideBySide({ ...all, w, h, words: S.words }) : null; reel = makeReel(layers, w, h); S.t = Math.min(S.t, reel.seconds - .01); if (S.mode === 'scrub') startScrub(); draftThumbs(); hint(); controls();
 }
 const makeReel = (l, w, h, more = {}) => new Reveal({ w, h, before: l.A, after: l.B, tags: [l.tagA, l.tagB], sign: l.sign, effect: S.effect, path: S.path, focus: spots.focus, sparkles: spots.glints, pace: SPEEDS[S.speed], ...more });
@@ -1583,7 +1609,7 @@ function demonstrate(g, now) {
   if (!ghost.run || now - ghost.from > 4) { ghost.run = ghost.make(); ghost.from = now; ghost.fed = .5; } const s = now - ghost.from, [cx, cy] = spots.focus, r = ghost.run, glide = (a, b, u) => a + (b - a) * (1 - (1 - Math.min(1, Math.max(0, u))) ** 3);
   const scrubbing = v => [cx + .17 * Math.sin((v - .5) * 9.5) * (stage.height > stage.width ? 1 : .6), cy - .12 + .15 * (v - .5)]; for (; ghost.fed < Math.min(s, 2.2); ghost.fed += 1 / 60) { const p = scrubbing(ghost.fed); if (!r.holding) r.press(p[0], p[1], ghost.fed); else r.drag(p[0], p[1], ghost.fed); }
   const hand = s < .5 ? [glide(1.1, cx, s / .5), glide(cy + .3, cy - .12, s / .5)] : s < 2.2 ? scrubbing(s) : [glide(scrubbing(2.2)[0], 1.25, (s - 2.2) / .8), scrubbing(2.2)[1] + .1 * (s - 2.2)]; r.now(g, s, hand);
-  if (s > 3.3) { g.globalAlpha = Math.min(1, (s - 3.3) / .5); r.first(g); r.label(g, 0); if (r.sign) r.g; g.globalAlpha = 1; if (r.sign) g.drawImage(r.sign, 0, 0, stage.width, stage.height); }
+  if (s > 3.3) { g.globalAlpha = Math.min(1, (s - 3.3) / .5); r.first(g); r.label(g, 0); g.globalAlpha = 1; if (r.sign) g.drawImage(r.sign, 0, 0, stage.width, stage.height); }
 }
 
 function thirds(g, w, h) { g.save(); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = Math.max(1, w / 700); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 3; g.beginPath(); for (const k of [1 / 3, 2 / 3]) { g.moveTo(w * k, 0); g.lineTo(w * k, h); g.moveTo(0, h * k); g.lineTo(w, h * k); } g.stroke(); g.restore(); }
@@ -1605,7 +1631,7 @@ const handCrop = () => frameFor({ before: S.after, after: S.after, matrix: [1, 0
 // ------------------------------------------------------------------ what the stage is for right now
 function setMode(mode, quiet) { S.mode = mode; if (mode !== 'scrub') live = ghost = null; pointer = null; $('print').classList.toggle('scrub', mode === 'scrub'); $('print').classList.toggle('grab', mode === 'frame' || mode === 'hand'); if (mode === 'play') { S.t = 0; S.playing = !still.matches || !!quiet && S.playing; if (still.matches && reel) S.t = reel.pause + reel.length + .1; } if (mode === 'scrub' && layers && !quiet) startScrub(); repaint = true; controls(); hint(); }
 function controls() {
-  const ready = !!(S.before && S.after), edit = S.mode === 'frame' || S.mode === 'hand'; $('playTools').hidden = edit; $('editTools').hidden = !edit; $('handTools').hidden = S.mode !== 'hand'; for (const id of ['play', 'seek', 'scrubIt', 'frameIt', 'save']) $(id).disabled = !ready || (id === 'save' && !!S.job); $('scrubIt').setAttribute('aria-pressed', S.mode === 'scrub'); $('seek').hidden = S.mode === 'scrub' || S.kind === 'picture'; $('play').hidden = S.kind === 'picture' && S.mode === 'play'; playButton();
+  const ready = !!(S.before && S.after), edit = S.mode === 'frame' || S.mode === 'hand'; $('playTools').hidden = edit; $('editTools').hidden = !edit; $('handTools').hidden = S.mode !== 'hand'; for (const id of ['play', 'seek', 'scrubIt', 'frameIt', 'save']) $(id).disabled = !ready || (id === 'save' && !!S.job); $('scrubIt').hidden = !ready || S.mode === 'scrub'; $('frameIt').hidden = !ready || !!S.sample; $('seek').hidden = !ready || S.mode === 'scrub' || S.kind === 'picture'; $('play').hidden = !ready || (S.kind === 'picture' && S.mode === 'play'); playButton();
 }
 function playButton() { const on = S.mode === 'play' && S.playing; $('play').classList.toggle('playing', on); $('play').setAttribute('aria-label', t(on ? 'pause' : 'play')); }
 function hint(words) { $('hint').textContent = words ?? (S.mode === 'scrub' ? t('scrubHint') : S.mode === 'frame' ? t('frameHint') : S.mode === 'hand' ? t('handHint') : S.said ? t(S.said) : ''); }
@@ -1665,7 +1691,7 @@ const makers = {
     const a = aspect(), h = Math.min(crop.h, a >= 1 ? 1600 / a : 1600), w = h * a, l = compose({ before: S.before, after: S.after, matrix: matrix(), crop, w: Math.round(w), h: Math.round(h) }); job.progress(.4); const [b, c] = await Promise.all([l.A, l.B].map(async x => dataURL(await encode(x, 'image/jpeg', .86)))); job.progress(.9);
     return [new Blob([sliderPage({ before: b, after: c, w, h, words: S.words, title: [S.words.before, S.words.after].filter(Boolean).join(' / ') || t('title'), lang: S.lang, codeHash: SLIDER_HASH })], { type: 'text/html' }), fileName('html'), 'text/html'];
   },
-  async picture(job) { const [w, h] = outputSize(), c = sideBySide({ before: S.before, after: S.after, matrix: matrix(), w, h, words: S.words, view: S.view }); if (!c) throw new Trouble('noRoom'); job.progress(.6); return [await encode(c, 'image/jpeg', .93), fileName('jpg'), 'image/jpeg']; },
+  async picture(job) { const [w, h] = outputSize(), c = sideBySide({ before: S.before, after: S.after, matrix: matrix(), w, h, words: S.words, view: S.view, subject: subject(matrix()) }); if (!c) throw new Trouble('noRoom'); job.progress(.6); return [await encode(c, 'image/jpeg', .93), fileName('jpg'), 'image/jpeg']; },
 };
 
 async function save() {
@@ -1687,7 +1713,7 @@ function furnish() {
   recall(); for (const [k, v] of Object.entries(LANGUAGES)) { const o = document.createElement('option'); o.value = k; o.textContent = v; $('language').append(o); }
   choices($('effects'), 'effect', EFFECTS, () => { const c = canvas(104, 130); return [c, word()]; }, S.effect, key => { S.effect = key; S.said = null; if (key !== 'scrub') S.path = null; if (S.mode !== 'play') setMode('play'); if (layers) { reel = makeReel(layers, stage.width, stage.height); S.t = Math.max(0, reel.pause - .35); S.playing = !still.matches; playButton(); hint(); } remember(); });
   choices($('speed'), 'speed', Object.keys(SPEEDS), () => [word()], S.speed, key => { S.speed = key; if (layers) { reel = makeReel(layers, stage.width, stage.height); S.t = 0; } remember(); });
-  choices($('shapes'), 'shape', Object.keys(SHAPES), key => { const s = SHAPES[key] || [3, 4], k = 34 / Math.max(...s), i = document.createElement('i'); i.style.width = s[0] * k + 'px'; i.style.height = s[1] * k + 'px'; return [i, word()]; }, S.shape, key => { S.shape = key; S.view = { zoom: 1, x: 0, y: 0 }; wave(); rebuild(); remember(); });
+  choices($('shapes'), 'shape', Object.keys(SHAPES), key => { const s = SHAPES[key] || [3, 4], k = 34 / Math.max(...s), i = document.createElement('i'); i.style.width = s[0] * k + 'px'; i.style.height = s[1] * k + 'px'; return [i, word()]; }, S.shape, key => { S.shape = key; S.view = { ...PLAIN }; wave(); rebuild(); remember(); });
   choices($('kinds'), 'kind', KINDS, () => [word('b'), document.createElement('small')], S.kind, key => { const flip = (S.kind === 'picture') !== (key === 'picture'); S.kind = key; saveWord(); trouble(''); $('result').hidden = true; if (flip) { if (key === 'picture' && S.mode === 'scrub') setMode('play'); rebuild(); } remember(); });
   videoSupport(1080, 1350).then(ok => { if (ok) return; const i = $('kinds').querySelector('[value=video]'); i.disabled = true; if (S.kind === 'video') { S.kind = 'gif'; $('kinds').querySelector('[value=gif]').checked = true; saveWord(); } });
   $('effects').querySelectorAll('.pick').forEach((l, i) => { l.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !still.matches) hovered = i; }); l.addEventListener('pointerleave', () => { hovered = -1; const q = thumbs[i]; if (q) { q.t = 0; q.r.draw(q.c.getContext('2d'), q.r.pause + q.r.length * .55); } }); });
@@ -1696,10 +1722,10 @@ function furnish() {
   for (const [slot, pick, side] of [['slotBefore', 'pickBefore', 'before'], ['slotAfter', 'pickAfter', 'after']]) { $(slot).addEventListener('click', () => $(pick).click()); $(pick).addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; take(f, side); }); }
   $('auto').addEventListener('change', e => { S.auto = e.target.checked; S.hand = null; matchNote(); rebuild(); }); $('byHand').addEventListener('click', () => { S.hand = S.hand || { x: 0, y: 0, turn: 0, zoom: 1 }; matchNote(); setMode('hand'); stage.focus({ preventScroll: true }); });
   for (const b of document.querySelectorAll('[data-hand]')) b.addEventListener('click', () => { const [what, by] = b.dataset.hand.split(','); if (what === 'turn') S.hand.turn += +by; else S.hand.zoom *= +by; repaint = true; });
-  $('editReset').addEventListener('click', () => { if (S.mode === 'hand') { S.hand = { x: 0, y: 0, turn: 0, zoom: 1 }; repaint = true; } else { S.view = { zoom: 1, x: 0, y: 0 }; rebuild(); } });
-  $('editDone').addEventListener('click', () => { const h = S.hand; if (h && !h.x && !h.y && !h.turn && h.zoom === 1) S.hand = null; trouble(''); matchNote(); setMode('play'); rebuild(); });
+  $('editReset').addEventListener('click', () => { if (S.mode === 'hand') { S.hand = { x: 0, y: 0, turn: 0, zoom: 1 }; repaint = true; } else { S.view = { ...PLAIN }; rebuild(); } });
+  $('editDone').addEventListener('click', () => { if (!moved(S.hand)) S.hand = null; trouble(''); matchNote(); setMode('play'); rebuild(); });
   $('play').addEventListener('click', () => { if (S.mode !== 'play') setMode('play'); else { S.playing = !S.playing; playButton(); } }); $('seek').step = 'any'; $('seek').addEventListener('input', e => { S.playing = false; S.t = Math.min(e.target.value / 1000 * reel.seconds, reel.seconds - .001); repaint = true; playButton(); });
-  $('scrubIt').addEventListener('click', () => { S.said = null; live = null; setMode(S.mode === 'scrub' ? 'play' : 'scrub'); }); $('frameIt').addEventListener('click', () => { setMode('frame'); stage.focus({ preventScroll: true }); });
+  $('scrubIt').addEventListener('click', () => { S.said = null; live = null; setMode('scrub'); }); $('mine').addEventListener('click', () => $(S.sample || !S.before ? 'pickBefore' : 'pickAfter').click()); $('frameIt').addEventListener('click', () => { setMode('frame'); stage.focus({ preventScroll: true }); });
   let typing = 0; for (const [id, key] of [['word1', 'before'], ['word2', 'after'], ['wordBy', 'by']]) $(id).addEventListener('input', e => { S.words[key] = e.target.value; clearTimeout(typing); typing = setTimeout(() => { rebuild(); remember(); }, 160); });
   $('save').addEventListener('click', save); $('stop').addEventListener('click', () => { if (S.job) S.job.stop = true; }); $('share').addEventListener('click', () => navigator.share({ files: [S.file] }).catch(() => {}));
   $('copyCode').addEventListener('click', async () => { const a = aspect(), code = `<iframe src="${encodeURI(S.file.name)}" title="${[S.words.before, S.words.after].filter(Boolean).join(' / ').replace(/["&<>]/g, '')}" loading="lazy" style="width:100%;aspect-ratio:${a.toFixed(4)};border:0"></iframe>`; try { await navigator.clipboard.writeText(code); } catch (_) { const x = document.createElement('textarea'); x.value = code; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); } $('copyCode').textContent = t('copied'); });
@@ -1709,14 +1735,14 @@ function furnish() {
   let resizing = 0; addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(rebuild, 120); }); document.fonts?.load?.('700 40px "Studio Label"').then(rebuild, () => {});
   // The full editor opens this page in a frame and hands over the two photos it is showing.
   addEventListener('message', async e => {
-    if (e.source !== parent || e.source === window || !e.data || e.data.type !== 'studio:open') return; const { before, after, words, names, lang } = e.data; $('editorLink').hidden = true; if (!S.chose && lang in WORDS) speak(lang); if (!(before instanceof Blob) || !(after instanceof Blob)) return; const ticket = ++taking;
+    if (e.source !== parent || e.source === window || !e.data || e.data.type !== 'studio:open') return; const { before, after, words, names, lang } = e.data; $('editorLink').hidden = true; if (!S.chose && speaks(lang)) speak(lang); if (!(before instanceof Blob) || !(after instanceof Blob)) return; const ticket = ++taking;
     try { const a = await openPhoto(before, String(names?.[0] || 'before')), b = await openPhoto(after, String(names?.[1] || 'after')); if (ticket !== taking) return; S.sample = null; S.before = a; S.after = b; for (const k of ['before', 'after', 'by']) if (typeof words?.[k] === 'string') S.words[k] = words[k].slice(0, 48); speak(S.lang); changed(); } catch (x) { trouble(x instanceof Trouble ? t(x.key, x.values) : t('failed', { why: x.message })); }
   });
   if (parent !== window) { parent.postMessage({ type: 'studio:ready' }, '*'); addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) parent.postMessage({ type: 'studio:close' }, '*'); }); }
   if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
-furnish(); speak(S.lang); layout(); useSample('bear').catch(() => {}); requestAnimationFrame(tick);
+furnish(); speak(S.lang); layout(); useSample(S.first).catch(() => {}); requestAnimationFrame(tick);
 return {  };
 })();
 })();

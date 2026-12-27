@@ -125,6 +125,7 @@ def first(browser):
         record('Traditional Chinese: headline, labels and buttons change', v.text('#headline') == '來，把熊熊刷乾淨。' and p.locator('#word1').input_value() == '洗前' and v.text('#save') == '存成影片' and p.locator('html').get_attribute('lang') == 'zh-Hant', v.text('#headline'))
         p.locator('#word1').fill('Vorher'); p.locator('#wordBy').fill('@shop'); p.wait_for_timeout(300); p.locator('#language').select_option('ja'); p.wait_for_timeout(200)
         record('Japanese: a label somebody typed stays, the other one is translated', p.locator('#word1').input_value() == 'Vorher' and p.locator('#word2').input_value() == 'アフター' and v.text('#headline') == 'さあ、くまを洗ってみて。')
+        q = v.context.new_page(); q.goto(home() + '#zh-Hant&patio'); q.wait_for_selector('#matchNote:not(:empty)'); a = q.locator('#headline').inner_text(); q.goto('about:blank'); q.goto(home() + '#toString&constructor'); q.wait_for_selector('#matchNote:not(:empty)'); record('A link can choose language and sample, and nonsense in it does no harm', a == '來，把磁磚刷乾淨。' and q.locator('html').get_attribute('lang') == 'ja', a); q.close()
         p.reload(); p.wait_for_selector('#matchNote:not(:empty)'); record('Language and shop name are remembered, photos and labels are not', p.locator('html').get_attribute('lang') == 'ja' and p.locator('#wordBy').input_value() == '@shop' and p.locator('#word1').input_value() == 'ビフォー')
     wide = []
     with Visit(browser, home()) as v:
@@ -178,7 +179,12 @@ def saves(browser):
 
 def photos(browser):
     with Visit(browser, home()) as v:
-        p = v.page; note = v.after(lambda: p.locator('#pickBefore').set_input_files([after_png, before_png])); v.pick('kind', 'picture'); f, name = v.save('picture', 'own'); im = Image.open(f).convert('RGB'); w, h = im.size
+        p = v.page
+        with p.expect_file_chooser() as c: p.locator('#mine').click()
+        c.value.set_files(before_png); until(p, "document.getElementById('slotAfter').classList.contains('empty')"); lonely = (p.locator('#mine').inner_text(), p.locator('#play').is_visible(), p.locator('#save').is_enabled())
+        with p.expect_file_chooser() as c: p.locator('#mine').click()
+        note = v.after(lambda: c.value.set_files(after_png)); record('One photo at a time: the button under the picture asks for the one that is missing', lonely == ('Add the After photo', False, False) and 'Lined up' in note and p.locator('#mine').is_hidden() and p.locator('#save').is_enabled(), (lonely, note))
+        note = v.after(lambda: p.locator('#pickBefore').set_input_files([after_png, before_png])); v.pick('kind', 'picture'); f, name = v.save('picture', 'own'); im = Image.open(f).convert('RGB'); w, h = im.size
         record('Two photos at once: their names decide which is the Before', tone(im, (0, 0, w, h // 2)) == 'red' and tone(im, (0, h // 2, w, h)) == 'blue' and name == 'sofa_after-before-after.jpg', name)
         record('Own photos are lined up: the 3 degree turn is found', re.search(r'turned (2\.9|3\.0|3\.1)°', note) and p.locator('#hello').is_hidden(), note)
         v.after(lambda: p.locator('#swap').click()); f, _ = v.save('picture', 'swapped'); im = Image.open(f).convert('RGB'); record('Swap swaps them', tone(im, (0, 0, w, h // 2)) == 'blue')
