@@ -8,6 +8,13 @@
   "background_color": "#edf1f3",
   "theme_color": "#126750",
   "lang": "zh-TW",
+  "shortcuts": [
+    {
+      "name": "做成影片、GIF、網頁滑桿",
+      "short_name": "工作室",
+      "url": "./studio.html"
+    }
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",

@@ -23,7 +23,7 @@
    "detail": ""
   },
   {
-   "test": "[chromium] Version label shows v6.5",
+   "test": "[chromium] Version label shows v7.0",
    "passed": true,
    "detail": ""
   },
@@ -70,7 +70,7 @@
   {
    "test": "[chromium] SVG file size is shown",
    "passed": true,
-   "detail": "SVG 檔案大小：2.5 KB（原圖 5.1 KB）・路徑 5 條・轉換尺寸 600 × 600・0.1 秒"
+   "detail": "SVG 檔案大小：2.5 KB（原圖 5.1 KB）・路徑 5 條・轉換尺寸 600 × 600・0.3 秒"
   },
   {
    "test": "[chromium] Download enabled after conversion",

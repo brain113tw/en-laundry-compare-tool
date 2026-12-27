@@ -13,7 +13,7 @@
    "detail": ""
   },
   {
-   "test": "Version shows v6.5",
+   "test": "Version shows v7.0",
    "passed": true,
    "detail": ""
   },
@@ -130,7 +130,7 @@
   {
    "test": "Exported WEBP matches the rendered document (mean diff 0.66)",
    "passed": true,
-   "detail": "0.659"
+   "detail": "0.658"
   },
   {
    "test": "Exported SVG embeds the same picture with the callouts",
@@ -155,7 +155,7 @@
   {
    "test": "Batch ZIP output contains the callout inset",
    "passed": true,
-   "detail": "(['c.webp'], 0.8139919704861112)"
+   "detail": "(['c.webp'], 0.8140190972222222)"
   },
   {
    "test": "Project file stores the callouts",
