@@ -116,7 +116,7 @@ with sync_playwright() as p:
     record(f'[{tag}] Help text says what suits and what does not', '適合' in txt and 'Logo' in txt and '不適合' in txt and '照片' in txt)
     record(f'[{tag}] Settings controls exist: colours, detail, smoothing, transparent background', all(page.locator(s).count() == 1 for s in ['#vecColors', '#vecDetail', '#vecSmooth', '#vecTransparent']))
     record(f'[{tag}] Download disabled before any conversion', page.locator('#vecDownload').is_disabled())
-    record(f'[{tag}] Version label shows v7.0', 'v7.0' in page.locator('.brand').inner_text())
+    record(f'[{tag}] Version label shows v7.1', 'v7.1' in page.locator('.brand').inner_text())
 
     # size limit
     load_before = photo_count(page)
