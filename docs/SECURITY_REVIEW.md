@@ -6,7 +6,7 @@
 
 v5.8 基線 SHA-256：`1d845ba697bf384bb6f246be6de6fe518fc834fb18154774909f03023e7d2f1a`。
 
-目前版本 `index.html` SHA-256：`1d67c0faddc6fa6e5d7bcab6ff79057517e8e446b1b69b3f074ff6ed6a34ecfa`。
+目前版本 `index.html` SHA-256：`db15a1b78bd331b5d4c2e06397bd33ca9ac192ce2c7b13e1137aa5b2bf4d86e6`。
 
 ## 原始程式中可核對的內容
 
