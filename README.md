@@ -11,7 +11,7 @@
 
 You take a photo before and another one after. They never match: the second one is a little closer, a little crooked, taken from a slightly different spot. This page lines the two up by itself and turns them into a video for Reels or TikTok, a GIF, a slider for your website, or a picture.
 
-It is one HTML file. Nothing to install, no account, no upload. The page could not send your photos anywhere even if it wanted to: its first lines forbid every connection, and your browser enforces that.
+It is one HTML file. Nothing to install, no account, no upload. Your photos stay on your device: the first lines of the page forbid it to contact any server, and your browser enforces that.
 
 ## What you get
 
