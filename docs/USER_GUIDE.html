@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>沂恩圖片工具 v7.0 使用說明</title><style>body{max-width:980px;margin:32px auto;padding:0 24px;font:15px/1.85 "Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;color:#243c33;background:#f5f8f6}main{padding:32px 42px;background:white;border:1px solid #dbe7df;border-radius:14px}h1{font-size:28px;border-bottom:3px solid #17634c;padding-bottom:16px;color:#164d3c}h2{font-size:20px;margin-top:32px;color:#17634c}h3{font-size:17px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #dbe4de;padding:9px;text-align:left}th{background:#ecf5ef}figure{margin:18px 0}img{max-width:100%;border:1px solid #dce4df;border-radius:9px}code{background:#eff4f1;padding:2px 5px;font-size:13px}a{color:#17664c}hr{border:0;border-top:1px solid #dbe7df;margin:28px 0}.no-print{font-size:13px;margin:12px 0}.cap{font-size:12px;color:#718779}@media(max-width:600px){body{padding:0 10px}main{padding:20px 18px}table{display:block;overflow-x:auto}}@media print{@page{size:A4;margin:17mm}body{background:white;margin:0;padding:0;font-size:11pt;line-height:1.7}main{padding:0;border:0}h1{font-size:23pt}h2{font-size:16pt;break-after:avoid}table,img,figure{break-inside:avoid}a{color:inherit}.no-print{display:none}}</style></head><body><p class="no-print"><a href="../index.html">← 回工具</a>　使用瀏覽器列印（Ctrl+P）可列印本說明。</p><main><h1>沂恩圖片工具 v7.0 使用說明</h1>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>沂恩圖片工具 v7.1 使用說明</title><style>body{max-width:980px;margin:32px auto;padding:0 24px;font:15px/1.85 "Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;color:#243c33;background:#f5f8f6}main{padding:32px 42px;background:white;border:1px solid #dbe7df;border-radius:14px}h1{font-size:28px;border-bottom:3px solid #17634c;padding-bottom:16px;color:#164d3c}h2{font-size:20px;margin-top:32px;color:#17634c}h3{font-size:17px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #dbe4de;padding:9px;text-align:left}th{background:#ecf5ef}figure{margin:18px 0}img{max-width:100%;box-sizing:border-box;border:1px solid #dce4df;border-radius:9px}code{background:#eff4f1;padding:2px 5px;font-size:13px}a{color:#17664c}hr{border:0;border-top:1px solid #dbe7df;margin:28px 0}.no-print{font-size:13px;margin:12px 0}.cap{font-size:12px;color:#718779}@media(max-width:600px){body{padding:0 10px}main{padding:20px 18px}table{display:block;overflow-x:auto}}@media print{@page{size:A4;margin:17mm}body{background:white;margin:0;padding:0;font-size:11pt;line-height:1.7}main{padding:0;border:0}h1{font-size:23pt}h2{font-size:16pt;break-after:avoid}table,img,figure{break-inside:avoid}a{color:inherit}.no-print{display:none}}</style></head><body><p class="no-print"><a href="../index.html">← 回工具</a>　使用瀏覽器列印（Ctrl+P）可列印本說明。</p><main><h1>沂恩圖片工具 v7.1 使用說明</h1>
 <h2>開啟</h2>
 <p>將 ZIP 解壓縮，使用 Chrome 或 Edge 開 <code>index.html</code>。上方按「圖片工具箱・單張 / 批次」。不需 Python、BAT、後端、帳密或安裝模型。原有對比製作仍在原本工作區。請保留同一層的 <code>vendor</code> 資料夾，Chrome 與 Edge 要靠它才能開 iPhone 的 HEIC 照片。</p>
 <p>新版工具箱採左側工具列，左邊照片清單、中間預覽、右邊目前工具設定。點「回對比工作區」可返回；兩邊共用照片清單，但各自保留自己的編輯資料。</p>
@@ -23,8 +23,16 @@
 <p>旋轉提供左右 90°、任意角度及水平／垂直鏡像。一般加強提供亮度、對比、飽和度及銳利化；「恢復原貌數值」會把這四項回到預設值。</p>
 <p>清洗成果建議保持前後影像條件可比較，不把調色或修圖說成清洗效果。本版沒有 AI 放大、失焦修復或 AI 自動去背。</p>
 <h2>文字與 Logo</h2>
-<p>文字與 Logo 分別有位置、大小及不透明度設定。勾選顯示後，在「成品預覽」拖動物件本體移動，拖右下角縮放。</p>
-<p>文字可用一鍵靠左下、置中、靠右下。位置百分比代表物件可移動的範圍，不是把文字中心硬放到畫布邊緣。Logo 等比縮放。</p>
+<p>文字浮水印有四種樣式，按一下圖示就會打開，並直接在照片上看到結果：</p>
+<figure><img src="media/watermarks.webp" alt="四種文字浮水印：一般文字、底部橫條、斜向平鋪、圓形印章"><figcaption class="cap">工具箱實際畫出來的結果；照片是程式畫的 3D 算圖，不是客戶照片。</figcaption></figure>
+<ul><li><strong>一般文字</strong>：一行店名放在角落，和舊版相同。</li><li><strong>底部橫條</strong>：一條滿版的色帶，店名在上面。橫條和文字的顏色、橫條的透明程度都能改，也可以移到最上面。</li><li><strong>斜向平鋪</strong>：文字斜斜鋪滿整張照片，別人很難裁掉。角度、間距、透明程度可以調。</li><li><strong>圓形印章</strong>：店名繞一圈，中間再放一句話，預設是「本店實拍」。只填其中一個時，那句話會放在正中間。</li></ul>
+<p>前三種可以加「第二行」，例如電話；空白就不顯示。四種樣式共用同一個店名和字體，但各自記得自己的大小、顏色和位置，換來換去不會弄亂。</p>
+<p>後三種的大小是「照片短邊的百分之幾」，所以大小不同的照片一起處理時，看起來會一致。「一般文字」和舊版一樣用像素，照片大小差很多時，字看起來會有大有小。</p>
+<p><strong>移動和縮放</strong>：在「成品預覽」上拖著文字、印章或 Logo 移動，拉小方塊改大小。小方塊在靠近照片中央的那個角。橫條左右拖是移動文字，上下拖是移動橫條，靠近邊緣或正中間會自動對齊。平鋪沒有東西可以拖，請用右邊的設定調整。一般文字和印章另有一鍵放到角落或置中的按鈕。</p>
+<p><strong>字體</strong>有粗黑體、圓體、明體、楷體。明體和楷體用的是這台電腦或手機本身的字體；裝置沒有時不能選，畫面會說明。圓體是把黑體描上圓角做成的，每台裝置都有。同一個設定換一台裝置，字形可能略有不同，輸出後的圖片則不會再變。</p>
+<p>淺色的字會自動加一圈深色柔邊，深色的字加淺色柔邊，在深淺不一的照片上都看得到。照片幾乎全白時，請改用深色的字，會更清楚。</p>
+<p>位置百分比代表物件可移動的範圍，不是把文字中心硬放到畫布邊緣。Logo 等比縮放；用底部橫條時，Logo 會疊在橫條上面。</p>
+<p>要讓其他照片用同一個浮水印：到「批次輸出」勾選照片，按「將目前通用設定套到勾選照片」。以後常用的，到「慣用版型」存起來。浮水印可以提醒看的人照片是誰的，但不能完全防止別人拿去修改或盜用。</p>
 <p>Logo 支援 PNG、JPG、WEBP，單張上限 10 MiB、1600 萬像素。Logo 圖檔本身只存在本次分頁，不會放進慣用版型 JSON。</p>
 <p>每張照片各自決定是否「顯示 Logo」。載入 Logo 時只會在目前這張打開；其他照片請各自勾選，或到批次頁按「將目前通用設定套到勾選照片」。</p>
 <h2>隱私遮蔽</h2>
@@ -83,7 +91,7 @@
 <h2>iPhone 的 HEIC 照片</h2>
 <p>HEIC 是 iPhone 預設的照片格式。把 <code>.heic</code> 或 <code>.heif</code> 檔和其他照片一樣加入即可，拖放、資料夾、工具箱的「加入照片」與專案檔都適用。</p>
 <p>Safari 17 以上由瀏覽器自己解碼。Chrome、Edge 不會自己顯示 HEIC，工具會改用隨附的解碼元件：<code>vendor</code> 資料夾裡的 <code>heic-decoder.html</code>。每張約需 1 秒到數秒，畫面下方會顯示「正在解碼 HEIC」的進度。</p>
-<p><code>vendor</code> 資料夾必須和 <code>index.html</code> 放在同一層。只複製單一個 HTML 到別處時，HEIC 會被略過，訊息會請你把資料夾放回去；JPEG、PNG 等其他照片不受影響。把資料夾放回去之後，再加入一次照片即可，不需要重新整理頁面。Firefox 理論上走同一條路，但沒有實測過。</p>
+<p><code>vendor</code> 資料夾必須和 <code>index.html</code> 放在同一層。只複製單一個 HTML 到別處時，HEIC 會被略過，訊息會請你把資料夾放回去；JPEG、PNG 等其他照片不受影響。把資料夾放回去之後，再加入一次照片即可，不需要重新整理頁面。Firefox 也是同一條路：在 Linux 的 Firefox 162 實測，從資料夾直接開啟、從網站開啟都可以讀 HEIC。</p>
 <p>直拍的照片會依檔案裡的旋轉資訊轉正。iPhone 的 Display P3 色域會換算成一般螢幕與輸出使用的 sRGB，操作紀錄會註明；其他少見的色彩描述檔不換算，也會註明顏色可能略有差異。帶透明的 HEIC 保留透明。HDR 增益圖、深度圖、原況照片的影片與同一檔案內的其他張不會使用。</p>
 <p>解碼只是讓瀏覽器能顯示這張照片。照片本身仍是原始的 HEIC：清單顯示的是原檔大小，專案檔存的也是原檔。</p>
 <p>解碼元件是第三方軟體 libheif（LGPL-3.0），授權說明在 <code>vendor/THIRD_PARTY_NOTICES.md</code>。它在沙箱框架裡執行，每張照片各用一個全新的解碼器，只拿得到正在解碼的那一張照片，沒有網路，也碰不到工具、瀏覽器儲存空間或其他檔案。</p>

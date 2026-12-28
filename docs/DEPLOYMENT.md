@@ -1,4 +1,4 @@
-# v7.0 更新到 GitHub Pages
+# v7.1 更新到 GitHub Pages
 
 這一包是本機交付檔，不會自己修改你的 GitHub 或 laundry.com.tw。
 
@@ -6,7 +6,7 @@
 
 1. 解壓縮到新的資料夾，保留舊版備份。
 2. 用 Chrome / Edge 開 `index.html`。
-3. 左上應看到 v7.0；按「圖片工具箱・單張 / 批次」測一張，再按「做成影片 / GIF」確認工作室能打開。
+3. 左上應看到 v7.1；按「圖片工具箱・單張 / 批次」測一張，再按「做成影片 / GIF」確認工作室能打開。
 4. 有 iPhone 的 HEIC 照片時，加入一張確認能顯示。這一步需要 `index.html` 旁邊的 `vendor` 資料夾。
 5. 舊版先匯出慣用版型 JSON 留在自己的電腦。照片與工作內容不是版型，請先完成輸出。
 
@@ -21,10 +21,10 @@ v7.0 起還要一起上傳 `studio.html`（洗前洗後工作室，單一檔案�
 Commit message：
 
 ```text
-Update to v7.0: Before/After Studio
+Update to v7.1: watermark styles
 ```
 
-Pages 保持原本 `main / (root)` 設定，本包有 `.nojekyll`。等待對應本次新提交的部署完成，再開工具網址核對 v7.0，並開一次 `studio.html`。不要把重跑舊提交的成功紀錄當成新版已發布。
+Pages 保持原本 `main / (root)` 設定，本包有 `.nojekyll`。等待對應本次新提交的部署完成，再開工具網址核對 v7.1，並開一次 `studio.html`。不要把重跑舊提交的成功紀錄當成新版已發布。
 
 GitHub Pages 官方發布來源說明：https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 

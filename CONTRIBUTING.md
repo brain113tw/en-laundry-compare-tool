@@ -6,7 +6,7 @@ Thank you for looking in. Small changes are welcome, and so are bug reports. 用
 
 Open an [issue](https://github.com/brain113tw/en-laundry-compare-tool/issues) and tell us your browser, your device and what you did. **Please do not attach photos of customers or other people.** The two samples in the page are usually enough to show a problem. For security problems, see [SECURITY.md](SECURITY.md).
 
-We are especially curious about Safari, Firefox and real phones, because nobody has tested those yet.
+We are especially curious about Safari, Windows and real phones, because nobody has tested those yet.
 
 ## Add a language
 
@@ -33,6 +33,8 @@ python tests/check_studio.py
 ```
 
 If you change `studio/src/align.js` or `studio/src/outline.js`, please also run the [benchmark](tests/studio/bench/make_pairs.py) and put the result into your pull request. `node tools/match_samples.mjs` then refreshes the stored answers for the two samples.
+
+`tests/check_browsers.py` tries the main features of both pages in real Firefox or in WebKitGTK, which shares its engine with Safari. The first lines of the file say what it needs.
 
 ## Change the full editor
 

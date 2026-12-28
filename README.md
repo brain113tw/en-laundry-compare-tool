@@ -70,11 +70,11 @@ The easiest way to help is a new language: one block of words in [`i18n.js`](stu
 
 ## What has been tested, and what has not
 
-The automated tests use the page in Chromium on Linux and read the saved videos, GIFs and sliders back to check them. **Safari, Firefox, Windows and real phones have not been tested yet.** Where a browser cannot write H.264 video, the page tries VP9, and if there is no video encoder at all it offers the GIF. If something does not work for you, please [open an issue](https://github.com/brain113tw/en-laundry-compare-tool/issues) and name your browser.
+The automated tests use the page in Chromium on Linux and read the saved videos, GIFs and sliders back to check them. A [shorter run](tests/check_browsers.py) of the same pages passes in Firefox 162 and in WebKitGTK 2.52, which shares its engine with Safari but is not Safari. **Safari itself, Windows and real phones have not been tested yet.** Where a browser cannot write H.264 video, the page tries VP9, and if there is no video encoder at all it offers the GIF. If something does not work for you, please [open an issue](https://github.com/brain113tw/en-laundry-compare-tool/issues) and name your browser.
 
 ## Where this comes from
 
-This started as the in-house tool of a laundry shop in Taiwan, [沂恩精緻洗衣坊](https://www.laundry.com.tw/), for its own before and after pictures. That [full editor](https://brain113tw.github.io/en-laundry-compare-tool/) is still here, in Chinese, with batches, privacy masks, watermarks and project files; [this is what it can do](README.zh-TW.md).
+This started as the in-house tool of a laundry shop in Taiwan, [沂恩精緻洗衣坊](https://www.laundry.com.tw/), for its own before and after pictures. That [full editor](https://brain113tw.github.io/en-laundry-compare-tool/) is still here, in Chinese, with batches, privacy masks, watermarks (a bar, tiles or a round stamp) and project files; [this is what it can do](README.zh-TW.md).
 
 The bear and the patio are 3D renderings, made by the scripts in [`studio/samples`](studio/samples). They are not real cleaning results.
 
