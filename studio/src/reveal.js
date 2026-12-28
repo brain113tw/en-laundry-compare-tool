@@ -72,7 +72,7 @@ export class Reveal {
     g.save(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     if (t < this.pause) { this.first(g); this.label(g, 0); }
     else if (t < end) this[this.effect](g, this.progress(t), t - this.pause);
-    else if (t < out || !this.back) { this.second(g); this.label(g, 1); if (this.soap && (this.effect === 'foam' || this.effect === 'scrub')) { this.leftovers(g, t - end); this.shine(g, (t - end) / this.pace); } }
+    else if (t < out || !this.back) { const soapy = this.soap && (this.effect === 'foam' || this.effect === 'scrub'); this.second(g); if (soapy) this.shine(g, (t - end) / this.pace); this.label(g, 1); if (soapy) this.leftovers(g, t - end); }  // no sparkle in front of the words
     else if (this.effect === 'wipe') this.wipe(g, 1 - clamp((t - out) / this.back));
     else this.fade(g, 1 - clamp((t - out) / this.back));
     if (this.sign) g.drawImage(this.sign, 0, 0, w, h);
