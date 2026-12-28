@@ -1,0 +1,26 @@
+# Quick checks for every pull request: the unit tests, and whether the generated files still match their sources.
+# It only reads, and it publishes nothing. The tests that use a real browser (tests/check_*.py) are run by hand before a release.
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Pinned to a commit, so that nobody can swap what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node --test "tests/studio/*.test.mjs"
+      - run: node tools/build_studio.mjs --check
+      - run: node tools/update_csp.mjs --check
+      - run: node tools/build_guide.mjs --check
+      - run: node tools/build_heic_decoder.mjs --check
