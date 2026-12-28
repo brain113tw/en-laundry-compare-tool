@@ -1,4 +1,4 @@
-// A before/after slider as one HTML file that needs nothing else: no library, no server, no link back to us.
+// A before/after slider as one HTML file that needs nothing else: no library, no server. It says who made it only where visitors do not see it.
 // Both photos are inside it. Works with a mouse, a finger and the arrow keys.
 
 export const SLIDER_CODE = `const box=document.querySelector('.ba'),range=box.querySelector('input'),set=v=>{v=Math.max(0,Math.min(100,v));range.value=v;box.style.setProperty('--p',v+'%')};
@@ -36,6 +36,7 @@ body{display:grid;place-items:center}
 .ba .first{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .ba b{position:absolute;top:4%;padding:.45em .95em;border-radius:99px;font:700 clamp(12px,2.6vw,17px)/1 system-ui,sans-serif;pointer-events:none}
 .ba .one{left:4%;background:#161c3d;color:#fff}.ba .two{right:4%;background:#fff;color:#161c3d}
+.ba p{position:absolute;left:4%;right:4%;bottom:4%;margin:0;color:#fff;font:600 clamp(11px,2.2vw,15px)/1.1 system-ui,sans-serif;text-shadow:0 0 .6em #000a,0 0 .15em #000a;pointer-events:none}
 .ba i{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 10px #0006;pointer-events:none}
 .ba i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23161c3d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 15l-7 7 7 7M27 15l7 7-7 7'/%3E%3C/svg%3E") center/100%;box-shadow:0 2px 10px #0005}
 .ba input{position:absolute;inset:auto 0 0 0;width:100%;height:1px;margin:0;opacity:0;pointer-events:none}
@@ -46,7 +47,7 @@ body{display:grid;place-items:center}
 <div class="ba">
 <img src="${after}" alt="${safe(words.after || 'After')}">
 <img class="first" src="${before}" alt="${safe(words.before || 'Before')}">
-${words.before ? `<b class="one">${safe(words.before)}</b>` : ''}${words.after ? `<b class="two">${safe(words.after)}</b>` : ''}<i></i>
+${words.before ? `<b class="one">${safe(words.before)}</b>` : ''}${words.after ? `<b class="two">${safe(words.after)}</b>` : ''}${words.by ? `<p>${safe(words.by)}</p>` : ''}<i></i>
 <input type="range" min="0" max="100" step="0.5" value="50" aria-label="${safe(name)}">
 </div>
 <script>${SLIDER_CODE}</script>

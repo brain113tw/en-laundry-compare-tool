@@ -3,7 +3,7 @@
 import { LANGUAGES, WORDS, fill, pickLanguage } from './i18n.js';
 import { align, grey } from './align.js';
 import { apply, describe, multiply, scaling, similarity, translation } from './matrix.js';
-import { SHAPES, centred, compose, differences, frameFor, place, sideBySide, subjectOf } from './compose.js';
+import { SHAPES, centred, compose, differences, frameFor, halves, place, sideBySide, subjectOf } from './compose.js';
 import { EFFECTS, LiveScrub, Reveal, tidyPath } from './reveal.js';
 import { GifWriter, makePalette } from './gif.js';
 import { makeVideo, videoSupport } from './video.js';
@@ -35,7 +35,7 @@ function speak(lang) {
   document.documentElement.lang = lang; document.title = t('title'); for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); $('language').value = lang; stage.setAttribute('aria-label', t('stage'));
   $('word1').value = S.words.before; $('word2').value = S.words.after; $('wordBy').value = S.words.by; $('wordBy').placeholder = t('byHint');
   for (const e of document.querySelectorAll('[data-pick]')) e.querySelector('[data-name]').textContent = t(e.dataset.pick), e.querySelector('small') && (e.querySelector('small').textContent = t(e.dataset.pick + 'For'));
-  headline(); slots(); matchNote(); saveWord(); playButton(); hint();
+  headline(); slots(); matchNote(); saveWord(); playButton(); hint(); hop();
 }
 function headline() { const own = !S.sample && (S.before || S.after); $('hello').hidden = !!own; if (!own) $('headline').textContent = t(S.sample === 'patio' ? 'hello2' : 'hello'); $('sampleNote').hidden = !S.sample; for (const b of document.querySelectorAll('[data-sample]')) b.setAttribute('aria-pressed', b.dataset.sample === S.sample); const lack = S.sample || (S.before && S.after) ? '' : S.before ? 'after' : 'before'; $('mine').hidden = !S.sample && !lack; $('mine').textContent = S.sample || !lack ? t('mine') : t('other', { which: t(lack) }); }
 
@@ -64,29 +64,31 @@ async function openPhoto(file, name) {
 
 // Two files at once: names like "sofa_before" decide, otherwise the older photo is the Before.
 function inOrder(files) {
-  const first = /before|洗前|前|ビフォー|\bb\b/i, second = /after|洗後|後|アフター|\ba\b/i, rate = f => (first.test(f.name) ? -1 : 0) + (second.test(f.name) ? 1 : 0), [a, b] = files, d = rate(a) - rate(b);
+  const first = /before|洗前|前|ビフォー|\bb\b/i, second = /after|洗後|後|アフター|\ba\b/i, rate = f => /^[ab]\.\w+$/i.test(f.name) ? 0 : (first.test(f.name) ? -1 : 0) + (second.test(f.name) ? 1 : 0), [a, b] = files, d = rate(a) - rate(b);
   return d < 0 ? [a, b] : d > 0 ? [b, a] : a.lastModified && b.lastModified && a.lastModified !== b.lastModified ? (a.lastModified < b.lastModified ? [a, b] : [b, a]) : [a, b];
 }
 
-let taking = 0;
-async function take(files, side) {
-  files = [...files].filter(f => f.size); if (!files.length) return; const ticket = ++taking, extra = files.length > 2; trouble(''); if (S.job) S.job.stop = true;
-  if (files.length >= 2) files = inOrder(files.slice(0, 2)); else side = side || (S.sample || !S.before ? 'before' : !S.after ? 'after' : 'before');
+// Photos are opened one after the other: while a large iPhone photo is still opening, somebody may already have chosen the second one.
+// Two photos at once, a sample, or a pair from the editor make everything chosen before pointless; `latest` counts those.
+let latest = 0, queue = Promise.resolve();
+function take(files, side) { files = [...files].filter(f => f.size); if (!files.length) return queue; trouble(''); if (S.job) S.job.stop = true; if (files.length > 1) latest++; const mine = latest; return queue = queue.then(() => mine === latest && open(files, side, () => mine === latest)).catch(e => trouble(t('failed', { why: e.message }))); }
+async function open(files, side, wanted) {
+  const extra = files.length > 2; if (files.length >= 2) files = inOrder(files.slice(0, 2)); else side = side || (S.sample || !S.before ? 'before' : !S.after ? 'after' : 'before');
   try {
-    const got = []; for (const f of files) got.push(await openPhoto(f, f.name || 'photo')); if (ticket !== taking) return;
+    const got = []; for (const f of files) got.push(await openPhoto(f, f.name || 'photo')); if (!wanted()) return;
     if (S.sample) { S.sample = null; S.before = S.after = null; }
     if (got.length === 2) [S.before, S.after] = got; else S[side] = got[0];
-    changed(); if (extra) trouble(t('three'));
+    changed(); if (S.before && S.after && !wide.matches && far()) go(false); if (extra) trouble(t('three'));
   } catch (e) { hint(); trouble(e instanceof Trouble ? t(e.key, e.values) : t('failed', { why: e.message })); }
 }
 
 async function useSample(name) {
-  const ticket = ++taking, s = SAMPLES[name]; trouble(''); const [a, b] = await Promise.all([loadImage(s.before), loadImage(s.after)]); if (ticket !== taking) return;
+  const mine = ++latest, s = SAMPLES[name]; trouble(''); const [a, b] = await Promise.all([loadImage(s.before), loadImage(s.after)]); if (mine !== latest) return;
   S.sample = name; S.before = asPhoto(a, a.naturalWidth, a.naturalHeight, name); S.after = asPhoto(b, b.naturalWidth, b.naturalHeight, name); changed(s.found);
 }
 
 // `known` is the answer for our own samples, worked out beforehand by the same code (tests/studio checks that it still is).
-function changed(known) { S.found = null; S.hand = null; S.path = null; S.view = { ...PLAIN }; S.file = null; $('result').hidden = true; headline(); slots(); wave(); if (known) { S.found = { ok: true, by: known.by, perspective: known.perspective, full: known.matrix, points: { length: known.points } }; matchNote(); setMode('scrub', true); rebuild(); } else if (S.before && S.after) lineUp(); else { matchNote(); setMode('play'); rebuild(); } }
+function changed(known) { if (S.job) S.job.stop = true; S.said = null; S.found = null; S.hand = null; S.path = null; S.view = { ...PLAIN }; S.file = null; $('result').hidden = true; headline(); slots(); wave(); if (known) { S.found = { ok: true, by: known.by, perspective: known.perspective, full: known.matrix, points: { length: known.points } }; matchNote(); setMode('scrub', true); rebuild(); } else if (S.before && S.after) lineUp(); else { matchNote(); setMode('play'); rebuild(); } }
 
 function slots() {
   for (const [id, photo, key] of [['slotBefore', S.before, 'before'], ['slotAfter', S.after, 'after']]) {
@@ -119,9 +121,10 @@ function subject(m) { const key = m.join(); if (seen.key !== key || seen.before 
 const base = () => S.auto && S.found?.ok ? S.found.full : centred(S.before, S.after);
 function matrix() { const h = S.hand, a = S.after; return h ? multiply(translation(a.w / 2 + h.x * a.w, a.h / 2 + h.y * a.h), multiply(similarity(h.zoom, h.turn * Math.PI / 180, 0, 0), multiply(translation(-a.w / 2, -a.h / 2), base()))) : base(); }
 
+const comparing = () => S.auto && !!S.found?.working;     // saving now would save the photos as they are not going to be
 const moved = h => !!h && (h.x !== 0 || h.y !== 0 || h.turn !== 0 || h.zoom !== 1);
 function matchNote() {
-  const e = $('matchNote'), f = S.found; let words = '', tone = ''; $('byHand').disabled = !(S.before && S.after); $('auto').checked = S.auto;
+  const e = $('matchNote'), f = S.found; let words = '', tone = ''; $('byHand').disabled = !(S.before && S.after) || comparing(); $('auto').checked = S.auto;
   if (S.before && S.after) {
     if (moved(S.hand)) { words = t('manual'); tone = 'good'; } else if (!S.auto) words = t('off'); else if (f?.working) words = t('working'); else if (f?.ok) {
       const d = describe(f.full, S.before.w, S.before.h), usual = centred(S.before, S.after)[0], turn = Math.abs(d.angle * 180 / Math.PI), zoom = (d.scale / usual - 1) * 100, what = f.perspective ? [t('tilted')] : []; if (!f.perspective && turn >= .15) what.push(t('turned', { a: turn.toFixed(1) })); if (!f.perspective && Math.abs(zoom) >= .7) what.push(t(zoom > 0 ? 'larger' : 'smaller', { z: Math.abs(zoom).toFixed(zoom > -10 && zoom < 10 ? 1 : 0) })); if (!what.length && Math.hypot(d.x, d.y) > S.after.w * .008) what.push(t('moved'));
@@ -136,9 +139,19 @@ let layers = null, picture = null, reel = null, live = null, ghost = null, spots
 // Width by height of what will be saved. "As taken" for a picture means both photos whole, next to each other or stacked.
 const own = () => { const p = S.after || S.before; return p ? Math.max(.5, Math.min(2, p.w / p.h)) : .8; }, aspect = () => { const s = SHAPES[S.shape]; return s ? s[0] / s[1] : S.kind !== 'picture' ? own() : own() > 1.15 ? own() / 2 : own() * 2; };
 
+// Next to each other on a wide window. On a phone the settings are below, and everything needed to play fits on the first screen:
+// headline, picture, hint, buttons, and the bar with Save, which stays at the bottom.
+const wide = matchMedia('(min-width:1021px)'), seen0 = { w: 0, h: 0 };
+// A phone's browser changes the height of the window while the page scrolls or a keyboard is open. The picture keeps its size through that.
+function tall() { if (seen0.w !== innerWidth) { seen0.w = innerWidth; seen0.h = innerHeight; } else if (innerHeight < seen0.h && !/^(text|)$/.test(document.activeElement?.type ?? '-')) seen0.h = innerHeight; return seen0.h; }
+const below = () => 26 + (S.sample ? 58 : 99) + 58 + parseFloat(getComputedStyle($('go')).paddingBottom);                    // hint, buttons, bar
+
+// "Move the crop" for a picture shows one half of it, because that is what can be moved.
+const half = () => S.mode === 'frame' && S.kind === 'picture' && S.before && S.after ? halves({ before: S.before, after: S.after, matrix: matrix(), aspect: aspect() }) : null, shown = () => half()?.aspect ?? aspect();
+
 function layout() {
-  const yard = $('yard'), wide = matchMedia('(min-width:1021px)').matches, box = yard.getBoundingClientRect(), a = aspect(), room = [box.width - 44, wide ? box.height - 47 : Math.max(260, Math.min(innerHeight * .60, 640))], w = Math.max(120, Math.min(room[0] - 18, (room[1] - 18) * a)), h = w / a;
-  stage.style.width = w + 'px'; stage.style.height = h + 'px'; yard.style.height = wide ? '' : h + 18 + 35 + 14 + 'px';
+  const yard = $('yard'), box = yard.getBoundingClientRect(), a = shown(), room = [box.width - 44, wide.matches ? box.height - 47 : Math.max(200, Math.min(tall() - box.top - scrollY - 27 - 6 - below(), 640))], w = Math.max(120, Math.min(room[0] - 18, (room[1] - 18) * a)), h = w / a;
+  stage.style.width = w + 'px'; stage.style.height = h + 'px'; yard.style.height = wide.matches ? '' : h + 18 + 27 + 6 + 'px';
   const k = Math.min(devicePixelRatio || 1, 2, 1100 / Math.max(w, h)), W = Math.round(w * k), H = Math.round(h * k); if (stage.width !== W || stage.height !== H) { stage.width = W; stage.height = H; }
   const mid = box.width / 2, left = mid - (w + 18) * .35 + 11, right = mid + (w + 18) * .35 - 11, sag = (x1, y1, x2, y2, d) => `M${x1} ${y1}Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + d} ${x2} ${y2}`; $('rope').querySelector('path').setAttribute('d', sag(-20, 2, left, 13, 16) + sag(left, 13, right, 13, 3) + sag(right, 13, box.width + 20, -2, 16));
   const line = $('line').getBoundingClientRect(), q = line.width / 4; $('line').querySelector('path').setAttribute('d', sag(-30, 4, q, 11, 7) + sag(q, 11, q * 3, 11, 9) + sag(q * 3, 11, line.width + 30, 2, 7));
@@ -148,8 +161,9 @@ function rebuild() { if (!pending) { pending = true; requestAnimationFrame(() =>
 function build() {
   layout(); repaint = true; const w = stage.width, h = stage.height;
   if (!S.before || !S.after) { layers = picture = reel = live = ghost = null; const p = S.before || S.after, g = stage.getContext('2d'); g.fillStyle = '#cfd6ea'; g.fillRect(0, 0, w, h); if (p) { const one = { before: p, after: p, matrix: [1, 0, 0, 0, 1, 0, 0, 0, 1], aspect: aspect() }, c = frameFor(one), l = compose({ ...one, crop: c, w, h, words: S.words }); g.drawImage(l.A, 0, 0); g.drawImage(S.before ? l.tagA : l.tagB, 0, 0); } hint(); controls(); return; }
-  const m = matrix(), all = { before: S.before, after: S.after, matrix: m, aspect: aspect(), view: S.view, subject: subject(m) }; crop = frameFor(all); if (!crop) { crop = frameFor({ ...all, matrix: centred(S.before, S.after) }); trouble(t('noRoom')); }
-  layers = compose({ ...all, crop, w, h, words: S.words }); map = differences(layers.A, layers.B); spots = brightSpots(map); picture = S.kind === 'picture' ? sideBySide({ ...all, w, h, words: S.words }) : null; reel = makeReel(layers, w, h); S.t = Math.min(S.t, reel.seconds - .01); if (S.mode === 'scrub') startScrub(); draftThumbs(); hint(); controls();
+  const m = matrix(), all = { before: S.before, after: S.after, matrix: m, aspect: shown(), view: S.view, subject: subject(m) }; crop = frameFor(all); if (!crop) { crop = frameFor({ ...all, matrix: centred(S.before, S.after) }); trouble(t('noRoom')); }
+  const part = half(), whole = part && (part.stacked ? [w, w / aspect()] : [h * aspect(), h]);                               // words as large, and where, they will be in the whole picture
+  layers = compose({ ...all, crop, w, h, words: part ? { ...S.words, by: '' } : S.words, look: part ? { unit: Math.min(...whole, Math.min(w, h) * 1.7), tall: whole[1] / whole[0] > 1.6 } : {} }); map = differences(layers.A, layers.B); spots = brightSpots(map); picture = S.kind === 'picture' && S.mode !== 'frame' ? sideBySide({ ...all, w, h, words: S.words }) : null; reel = makeReel(layers, w, h); S.t = Math.min(S.t, reel.seconds - .01); if (S.mode === 'scrub') startScrub(); draftThumbs(); hint(); controls(); paint(0);
 }
 const makeReel = (l, w, h, more = {}) => new Reveal({ w, h, before: l.A, after: l.B, tags: [l.tagA, l.tagB], sign: l.sign, effect: S.effect, path: S.path, focus: spots.focus, sparkles: spots.glints, pace: SPEEDS[S.speed], ...more });
 
@@ -183,14 +197,18 @@ function thirds(g, w, h) { g.save(); g.strokeStyle = 'rgba(255,255,255,.75)'; g.
 
 let last = 0, pointer = null;
 function tick(ms) {
-  requestAnimationFrame(tick); const now = ms / 1000, dt = Math.min(.1, now - last); last = now; if (document.hidden || !layers || S.job?.heavy) return; const g = stage.getContext('2d'), w = stage.width, h = stage.height;
+  requestAnimationFrame(tick); const now = ms / 1000, dt = Math.min(.1, now - last); last = now; if (document.hidden || !layers || S.job?.heavy) return; paint(dt);
+  if (hovered >= 0 && thumbs[hovered]) { const q = thumbs[hovered]; q.t = (q.t + dt) % q.r.seconds; q.r.draw(q.c.getContext('2d'), q.t); }
+}
+// Also called right after building, because a stage that got a new size is empty until something is drawn on it.
+function paint(dt) {
+  const g = stage.getContext('2d'), w = stage.width, h = stage.height;
   if (S.mode === 'play' && picture) { if (repaint) g.drawImage(picture, 0, 0); }
   else if (S.mode === 'play') { if (S.playing) S.t = (S.t + dt) % reel.seconds; if (S.playing || repaint) { reel.draw(g, S.t); $('seek').value = Math.round(S.t / reel.seconds * 1000); $('seek').dataset.seconds = reel.seconds; } }
   else if (S.mode === 'scrub') {
     const real = performance.now() / 1000; if (ghost) demonstrate(g, real); else { const over = live.now(g, real - started, pointer || (live.touched ? null : [spots.focus[0], spots.focus[1] - .1])); if (over > 1.5) scrubbed(); }
   } else if (repaint && S.mode === 'frame') { g.drawImage(layers.B, 0, 0); g.drawImage(layers.tagB, 0, 0); if (layers.sign) g.drawImage(layers.sign, 0, 0); thirds(g, w, h); }
   else if (repaint && S.mode === 'hand') { const c = handCrop(), f = [w / c.w, 0, -c.x * w / c.w, 0, h / c.h, -c.y * h / c.h, 0, 0, 1], o = canvas(w, h); g.fillStyle = '#cfd6ea'; g.fillRect(0, 0, w, h); place(g, S.after, f, w, h); place(o.getContext('2d'), S.before, multiply(f, matrix()), w, h); g.globalAlpha = .5; g.drawImage(o, 0, 0); g.globalAlpha = 1; }
-  if (hovered >= 0 && thumbs[hovered]) { const q = thumbs[hovered]; q.t = (q.t + dt) % q.r.seconds; q.r.draw(q.c.getContext('2d'), q.t); }
   repaint = false;
 }
 const handCrop = () => frameFor({ before: S.after, after: S.after, matrix: [1, 0, 0, 0, 1, 0, 0, 0, 1], aspect: aspect() });
@@ -198,8 +216,13 @@ const handCrop = () => frameFor({ before: S.after, after: S.after, matrix: [1, 0
 // ------------------------------------------------------------------ what the stage is for right now
 function setMode(mode, quiet) { S.mode = mode; if (mode !== 'scrub') live = ghost = null; pointer = null; $('print').classList.toggle('scrub', mode === 'scrub'); $('print').classList.toggle('grab', mode === 'frame' || mode === 'hand'); if (mode === 'play') { S.t = 0; S.playing = !still.matches || !!quiet && S.playing; if (still.matches && reel) S.t = reel.pause + reel.length + .1; } if (mode === 'scrub' && layers && !quiet) startScrub(); repaint = true; controls(); hint(); }
 function controls() {
-  const ready = !!(S.before && S.after), edit = S.mode === 'frame' || S.mode === 'hand'; $('playTools').hidden = edit; $('editTools').hidden = !edit; $('handTools').hidden = S.mode !== 'hand'; for (const id of ['play', 'seek', 'scrubIt', 'frameIt', 'save']) $(id).disabled = !ready || (id === 'save' && !!S.job); $('scrubIt').hidden = !ready || S.mode === 'scrub'; $('frameIt').hidden = !ready || !!S.sample; $('seek').hidden = !ready || S.mode === 'scrub' || S.kind === 'picture'; $('play').hidden = !ready || (S.kind === 'picture' && S.mode === 'play'); playButton();
+  const ready = !!(S.before && S.after), edit = S.mode === 'frame' || S.mode === 'hand'; $('playTools').hidden = edit; $('editTools').hidden = !edit; $('handTools').hidden = S.mode !== 'hand'; $('go').classList.toggle('away', edit); for (const id of ['play', 'seek', 'scrubIt', 'frameIt', 'save']) $(id).disabled = !ready || (id === 'save' && (!!S.job || comparing())); $('scrubIt').hidden = !ready || S.mode === 'scrub'; $('scrubIt').textContent = t(S.said ? 'again' : 'scrubIt'); $('frameIt').hidden = !ready || !!S.sample; $('seek').hidden = !ready || S.mode === 'scrub' || S.kind === 'picture'; $('playTools').classList.toggle('sample', !!S.sample); $('play').hidden = !ready || (S.kind === 'picture' && S.mode === 'play'); playButton();
 }
+// On a phone: the button next to Save goes down to the settings, or back up to the picture.
+const far = () => scrollY > $('panel').offsetTop * .45, go = down => scrollTo({ top: down ? $('panel').offsetTop - 8 : 0, behavior: still.matches ? 'auto' : 'smooth' });
+function hop() { const b = $('hop'), up = far(), words = t(up ? 'toPicture' : 'settings'); b.classList.toggle('back', up); if (b.title !== words) { b.title = words; b.setAttribute('aria-label', words); } }
+// Ends moving or cropping by hand, whichever way somebody leaves it: with Done, by saving, by choosing an effect.
+function finish() { if (!moved(S.hand)) S.hand = null; matchNote(); setMode('play'); build(); }
 function playButton() { const on = S.mode === 'play' && S.playing; $('play').classList.toggle('playing', on); $('play').setAttribute('aria-label', t(on ? 'pause' : 'play')); }
 function hint(words) { $('hint').textContent = words ?? (S.mode === 'scrub' ? t('scrubHint') : S.mode === 'frame' ? t('frameHint') : S.mode === 'hand' ? t('handHint') : S.said ? t(S.said) : ''); }
 function trouble(words) { $('trouble').textContent = words; }
@@ -224,19 +247,28 @@ stage.addEventListener('pointermove', e => {
 });
 for (const n of ['pointerup', 'pointercancel']) stage.addEventListener(n, e => { if (live) { live.release(); if (e.pointerType !== 'mouse') pointer = null; } if (touches.delete(e.pointerId) && touches.size) grab(); });
 stage.addEventListener('pointerleave', () => { if (live && !live.holding) pointer = null; });
-stage.addEventListener('wheel', e => { if (S.mode !== 'frame' && S.mode !== 'hand') return; e.preventDefault(); zoomBy(Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0016)) ** (S.mode === 'hand' ? .4 : 1)); }, { passive: false });
+stage.addEventListener('wheel', e => { if (S.mode !== 'frame' && S.mode !== 'hand') return; e.preventDefault(); around(spot(e), Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0016)) ** (S.mode === 'hand' ? .4 : 1)); }, { passive: false });
 stage.addEventListener('keydown', e => {
   const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (S.mode === 'play') { S.playing = !S.playing; playButton(); } else if (S.mode === 'scrub') { S.effect = 'scrub'; reel = makeReel(layers, stage.width, stage.height); setMode('play'); } }
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (S.mode === 'play') { S.playing = !S.playing; playButton(); } else if (S.mode === 'scrub') setMode('play'); else if (e.key === 'Enter') finish(); }
   else if (step && S.mode === 'frame') { e.preventDefault(); shift(-step[0] * .02, -step[1] * .02); } else if (step && S.mode === 'hand') { e.preventDefault(); shift(step[0] * .002, step[1] * .002); }
 });
 function grab() { const p = [...touches.values()]; grip = { x: p.reduce((s, q) => s + q[0], 0) / p.length, y: p.reduce((s, q) => s + q[1], 0) / p.length, d: p.length > 1 ? Math.hypot((p[0][0] - p[1][0]) * stage.width, (p[0][1] - p[1][1]) * stage.height) : 0, a: p.length > 1 ? Math.atan2((p[1][1] - p[0][1]) * stage.height, (p[1][0] - p[0][0]) * stage.width) : 0 }; }
-function pull() { const was = grip; grab(); shift(grip.x - was.x, grip.y - was.y); if (was.d && grip.d) { zoomBy(grip.d / was.d); if (S.mode === 'hand') { S.hand.turn += Math.atan2(Math.sin(grip.a - was.a), Math.cos(grip.a - was.a)) * 180 / Math.PI; repaint = true; } } }
+function pull() { const was = grip; grab(); shift(grip.x - was.x, grip.y - was.y); if (was.d && grip.d) around([grip.x, grip.y], grip.d / was.d, Math.atan2(Math.sin(grip.a - was.a), Math.cos(grip.a - was.a))); }
 function shift(dx, dy) {                                // in fractions of the picture on the stage
   if (S.mode === 'hand') { const c = handCrop(); S.hand.x += dx * c.w / S.after.w; S.hand.y += dy * c.h / S.after.h; repaint = true; return; }
-  const at = [crop.x + crop.w / 2 - dx * crop.w, crop.y + crop.h / 2 - dy * crop.h]; S.view = { ...S.view, x: (at[0] - S.after.w / 2) / S.after.w, y: (at[1] - S.after.h / 2) / S.after.h }; rebuild();
+  show(crop.x + crop.w * (.5 - dx), crop.y + crop.h * (.5 - dy), S.view.zoom);
 }
-function zoomBy(k) { if (S.mode === 'hand') { S.hand.zoom = Math.max(.3, Math.min(3.5, S.hand.zoom * k)); repaint = true; } else { S.view = { x: (crop.x + crop.w / 2 - S.after.w / 2) / S.after.w, y: (crop.y + crop.h / 2 - S.after.h / 2) / S.after.h, zoom: Math.max(1, Math.min(6, S.view.zoom * k)) }; rebuild(); } }
+// Enlarges and turns around the fingers or the mouse pointer: what is under them stays under them.
+function around([x, y], k, turn = 0) {
+  if (S.mode === 'hand') {
+    const { x: hx, y: hy, zoom, turn: old } = S.hand, a = S.after, c = handCrop(), z = Math.max(.3, Math.min(3.5, zoom * k)) / zoom, u = c.x + c.w * x - a.w / 2, v = c.y + c.h * y - a.h / 2, p = hx * a.w - u, q = hy * a.h - v, cos = z * Math.cos(turn), sin = z * Math.sin(turn);
+    S.hand = { x: (u + cos * p - sin * q) / a.w, y: (v + sin * p + cos * q) / a.h, turn: old + turn * 180 / Math.PI, zoom: zoom * z }; repaint = true; return;
+  }
+  const zoom = Math.max(1, Math.min(6, S.view.zoom * k)), f = 1 - S.view.zoom / zoom; show(crop.x + crop.w * (.5 + (x - .5) * f), crop.y + crop.h * (.5 + (y - .5) * f), zoom);
+}
+// The crop is worked out at once, the picture with the next frame: two fingers send two messages per frame, and each goes on from the other.
+function show(x, y, zoom) { const a = S.after, m = matrix(); S.view = { x: x / a.w - .5, y: y / a.h - .5, zoom }; crop = frameFor({ before: S.before, after: a, matrix: m, aspect: shown(), view: S.view, subject: subject(m) }) || crop; rebuild(); }
 
 // ------------------------------------------------------------------ files
 function outputSize() {
@@ -258,15 +290,15 @@ const makers = {
     const a = aspect(), h = Math.min(crop.h, a >= 1 ? 1600 / a : 1600), w = h * a, l = compose({ before: S.before, after: S.after, matrix: matrix(), crop, w: Math.round(w), h: Math.round(h) }); job.progress(.4); const [b, c] = await Promise.all([l.A, l.B].map(async x => dataURL(await encode(x, 'image/jpeg', .86)))); job.progress(.9);
     return [new Blob([sliderPage({ before: b, after: c, w, h, words: S.words, title: [S.words.before, S.words.after].filter(Boolean).join(' / ') || t('title'), lang: S.lang, codeHash: SLIDER_HASH })], { type: 'text/html' }), fileName('html'), 'text/html'];
   },
-  async picture(job) { const [w, h] = outputSize(), c = sideBySide({ before: S.before, after: S.after, matrix: matrix(), w, h, words: S.words, view: S.view, subject: subject(matrix()) }); if (!c) throw new Trouble('noRoom'); job.progress(.6); return [await encode(c, 'image/jpeg', .93), fileName('jpg'), 'image/jpeg']; },
+  async picture(job) { const [w, h] = outputSize(), c = sideBySide({ before: S.before, after: S.after, matrix: matrix(), aspect: aspect(), w, h, words: S.words, view: S.view, subject: subject(matrix()) }); if (!c) throw new Trouble('noRoom'); job.progress(.6); return [await encode(c, 'image/jpeg', .93), fileName('jpg'), 'image/jpeg']; },
 };
 
 async function save() {
-  if (S.job || !layers) return; const job = S.job = { stop: false, heavy: S.kind === 'video' || S.kind === 'gif', progress(p) { $('save').style.setProperty('--done', p); $('saveWord').textContent = t('making', { n: Math.round(p * 100) }); } }; if (S.mode !== 'play') setMode('play'); trouble(''); $('result').hidden = true; $('stop').hidden = !job.heavy; job.progress(0); controls();
+  if (S.job || !layers) return; const job = S.job = { stop: false, heavy: S.kind === 'video' || S.kind === 'gif', progress(p) { $('save').style.setProperty('--done', p); $('saveWord').textContent = t('making', { n: Math.round(p * 100) }); } }, kind = S.kind; trouble(''); if (S.mode !== 'play') finish(); $('result').hidden = true; $('stop').hidden = !job.heavy; job.progress(0); controls();
   try {
-    if (document.fonts?.load) await document.fonts.load('700 40px "Studio Label"').catch(() => {}); await nap(); const [blob, name, type] = await makers[S.kind](job); if (job.stop) throw Object.assign(Error('cancelled'), { code: 'cancelled' });
+    if (document.fonts?.load) await document.fonts.load('700 40px "Studio Label"').catch(() => {}); await nap(); const [blob, name, type] = await makers[kind](job); if (job.stop) throw Object.assign(Error('cancelled'), { code: 'cancelled' });
     S.file = new File([blob], name, { type }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 120000);
-    $('resultNote').textContent = t('saved', { name, size: size(blob.size) }); let can = false; try { can = S.kind !== 'page' && !!navigator.canShare?.({ files: [S.file] }); } catch (_) { /* no sharing here */ } $('share').hidden = !can; $('copyCode').hidden = S.kind !== 'page'; $('copyCode').textContent = t('copyCode'); $('result').hidden = false;
+    $('resultNote').textContent = t('saved', { name, size: size(blob.size) }); let can = false; try { can = kind !== 'page' && !!navigator.canShare?.({ files: [S.file] }); } catch (_) { /* no sharing here */ } $('share').hidden = !can; $('copyCode').hidden = kind !== 'page'; $('copyCode').textContent = t('copyCode'); $('result').hidden = false;
   } catch (e) { trouble(e.code === 'cancelled' ? t('stopped') : e.code === 'no-encoder' ? t('noVideo') : e instanceof Trouble ? t(e.key, e.values) : t('failed', { why: e.message })); }
   finally { S.job = null; $('stop').hidden = true; $('save').style.setProperty('--done', 0); saveWord(); controls(); }
 }
@@ -278,7 +310,7 @@ const word = (tag = 'span') => { const e = document.createElement(tag); e.datase
 
 function furnish() {
   recall(); for (const [k, v] of Object.entries(LANGUAGES)) { const o = document.createElement('option'); o.value = k; o.textContent = v; $('language').append(o); }
-  choices($('effects'), 'effect', EFFECTS, () => { const c = canvas(104, 130); return [c, word()]; }, S.effect, key => { S.effect = key; S.said = null; if (key !== 'scrub') S.path = null; if (S.mode !== 'play') setMode('play'); if (layers) { reel = makeReel(layers, stage.width, stage.height); S.t = Math.max(0, reel.pause - .35); S.playing = !still.matches; playButton(); hint(); } remember(); });
+  choices($('effects'), 'effect', EFFECTS, () => { const c = canvas(104, 130); return [c, word()]; }, S.effect, key => { S.effect = key; S.said = null; if (key !== 'scrub') S.path = null; if (S.mode !== 'play') finish(); if (layers) { reel = makeReel(layers, stage.width, stage.height); S.t = Math.max(0, reel.pause - .35); S.playing = !still.matches; playButton(); hint(); } remember(); });
   choices($('speed'), 'speed', Object.keys(SPEEDS), () => [word()], S.speed, key => { S.speed = key; if (layers) { reel = makeReel(layers, stage.width, stage.height); S.t = 0; } remember(); });
   choices($('shapes'), 'shape', Object.keys(SHAPES), key => { const s = SHAPES[key] || [3, 4], k = 34 / Math.max(...s), i = document.createElement('i'); i.style.width = s[0] * k + 'px'; i.style.height = s[1] * k + 'px'; return [i, word()]; }, S.shape, key => { S.shape = key; S.view = { ...PLAIN }; wave(); rebuild(); remember(); });
   choices($('kinds'), 'kind', KINDS, () => [word('b'), document.createElement('small')], S.kind, key => { const flip = (S.kind === 'picture') !== (key === 'picture'); S.kind = key; saveWord(); trouble(''); $('result').hidden = true; if (flip) { if (key === 'picture' && S.mode === 'scrub') setMode('play'); rebuild(); } remember(); });
@@ -287,25 +319,33 @@ function furnish() {
   $('language').addEventListener('change', e => { speak(e.target.value); rebuild(); remember(); }); $('swap').addEventListener('click', () => { [S.before, S.after] = [S.after, S.before]; changed(); });
   for (const b of document.querySelectorAll('[data-sample]')) b.addEventListener('click', () => useSample(b.dataset.sample));
   for (const [slot, pick, side] of [['slotBefore', 'pickBefore', 'before'], ['slotAfter', 'pickAfter', 'after']]) { $(slot).addEventListener('click', () => $(pick).click()); $(pick).addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; take(f, side); }); }
-  $('auto').addEventListener('change', e => { S.auto = e.target.checked; S.hand = null; matchNote(); rebuild(); }); $('byHand').addEventListener('click', () => { S.hand = S.hand || { x: 0, y: 0, turn: 0, zoom: 1 }; matchNote(); setMode('hand'); stage.focus({ preventScroll: true }); });
-  for (const b of document.querySelectorAll('[data-hand]')) b.addEventListener('click', () => { const [what, by] = b.dataset.hand.split(','); if (what === 'turn') S.hand.turn += +by; else S.hand.zoom *= +by; repaint = true; });
+  $('auto').addEventListener('change', e => { S.auto = e.target.checked; S.hand = S.mode === 'hand' ? { x: 0, y: 0, turn: 0, zoom: 1 } : null; matchNote(); rebuild(); }); $('byHand').addEventListener('click', () => { S.hand = S.hand || { x: 0, y: 0, turn: 0, zoom: 1 }; matchNote(); setMode('hand'); stage.focus({ preventScroll: true }); if (!wide.matches && far()) go(false); });
+  for (const b of document.querySelectorAll('[data-hand]')) b.addEventListener('click', () => { if (S.mode !== 'hand') return; const [what, by] = b.dataset.hand.split(','); if (what === 'turn') S.hand.turn += +by; else S.hand.zoom *= +by; repaint = true; });
   $('editReset').addEventListener('click', () => { if (S.mode === 'hand') { S.hand = { x: 0, y: 0, turn: 0, zoom: 1 }; repaint = true; } else { S.view = { ...PLAIN }; rebuild(); } });
-  $('editDone').addEventListener('click', () => { if (!moved(S.hand)) S.hand = null; trouble(''); matchNote(); setMode('play'); rebuild(); });
+  $('editDone').addEventListener('click', () => { trouble(''); finish(); });
   $('play').addEventListener('click', () => { if (S.mode !== 'play') setMode('play'); else { S.playing = !S.playing; playButton(); } }); $('seek').step = 'any'; $('seek').addEventListener('input', e => { S.playing = false; S.t = Math.min(e.target.value / 1000 * reel.seconds, reel.seconds - .001); repaint = true; playButton(); });
-  $('scrubIt').addEventListener('click', () => { S.said = null; live = null; setMode('scrub'); }); $('mine').addEventListener('click', () => $(S.sample || !S.before ? 'pickBefore' : 'pickAfter').click()); $('frameIt').addEventListener('click', () => { setMode('frame'); stage.focus({ preventScroll: true }); });
+  $('scrubIt').addEventListener('click', () => { S.said = null; live = null; setMode('scrub'); }); $('mine').addEventListener('click', () => $(S.sample || !S.before ? 'pickBefore' : 'pickAfter').click()); $('frameIt').addEventListener('click', () => { setMode('frame'); build(); stage.focus({ preventScroll: true }); });
   let typing = 0; for (const [id, key] of [['word1', 'before'], ['word2', 'after'], ['wordBy', 'by']]) $(id).addEventListener('input', e => { S.words[key] = e.target.value; clearTimeout(typing); typing = setTimeout(() => { rebuild(); remember(); }, 160); });
   $('save').addEventListener('click', save); $('stop').addEventListener('click', () => { if (S.job) S.job.stop = true; }); $('share').addEventListener('click', () => navigator.share({ files: [S.file] }).catch(() => {}));
-  $('copyCode').addEventListener('click', async () => { const a = aspect(), code = `<iframe src="${encodeURI(S.file.name)}" title="${[S.words.before, S.words.after].filter(Boolean).join(' / ').replace(/["&<>]/g, '')}" loading="lazy" style="width:100%;aspect-ratio:${a.toFixed(4)};border:0"></iframe>`; try { await navigator.clipboard.writeText(code); } catch (_) { const x = document.createElement('textarea'); x.value = code; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); } $('copyCode').textContent = t('copied'); });
+  $('copyCode').addEventListener('click', async () => { const a = aspect(), code = `<iframe src="${encodeURIComponent(S.file.name)}" title="${[S.words.before, S.words.after].filter(Boolean).join(' / ').replace(/["&<>]/g, '')}" loading="lazy" style="width:100%;aspect-ratio:${a.toFixed(4)};border:0"></iframe>`; try { await navigator.clipboard.writeText(code); } catch (_) { const x = document.createElement('textarea'); x.value = code; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); } $('copyCode').textContent = t('copied'); });
   const has = e => [...(e.dataTransfer?.types || [])].includes('Files'), over = e => e.target.closest?.('.slot'); addEventListener('dragover', e => { if (!has(e)) return; e.preventDefault(); for (const s of document.querySelectorAll('.slot')) s.classList.toggle('over', s === over(e)); }); addEventListener('dragleave', e => { if (!e.relatedTarget) for (const s of document.querySelectorAll('.slot')) s.classList.remove('over'); });
   addEventListener('drop', e => { if (!has(e)) return; e.preventDefault(); for (const s of document.querySelectorAll('.slot')) s.classList.remove('over'); const s = over(e); take(e.dataTransfer.files, s ? (s.id === 'slotAfter' ? 'after' : 'before') : undefined); });
   addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].filter(x => x.type.startsWith('image/')); if (f.length) { e.preventDefault(); take(f); } });
-  let resizing = 0; addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(rebuild, 120); }); document.fonts?.load?.('700 40px "Studio Label"').then(rebuild, () => {});
+  let resizing = 0, size = ''; addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(() => { const now = innerWidth + ' ' + (wide.matches ? innerHeight : tall()); if (now !== size) { size = now; rebuild(); } hop(); }, 120); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => $('panel').style.setProperty('--bar', $('go').offsetHeight + 'px')).observe($('go'));      // the last lines can be scrolled above the bar
+  addEventListener('scroll', hop, { passive: true }); $('hop').addEventListener('click', () => go(!far())); document.fonts?.load?.('700 40px "Studio Label"').then(rebuild, () => {});
   // The full editor opens this page in a frame and hands over the two photos it is showing.
   addEventListener('message', async e => {
-    if (e.source !== parent || e.source === window || !e.data || e.data.type !== 'studio:open') return; const { before, after, words, names, lang } = e.data; $('editorLink').hidden = true; if (!S.chose && speaks(lang)) speak(lang); if (!(before instanceof Blob) || !(after instanceof Blob)) return; const ticket = ++taking;
-    try { const a = await openPhoto(before, String(names?.[0] || 'before')), b = await openPhoto(after, String(names?.[1] || 'after')); if (ticket !== taking) return; S.sample = null; S.before = a; S.after = b; for (const k of ['before', 'after', 'by']) if (typeof words?.[k] === 'string') S.words[k] = words[k].slice(0, 48); speak(S.lang); changed(); } catch (x) { trouble(x instanceof Trouble ? t(x.key, x.values) : t('failed', { why: x.message })); }
+    if (e.source !== parent || e.source === window || !e.data || e.data.type !== 'studio:open') return; const { before, after, words, names, lang } = e.data; $('editorLink').hidden = true; if (!S.chose && speaks(lang)) speak(lang); if (!(before instanceof Blob) || !(after instanceof Blob)) return; const mine = ++latest;
+    try { const a = await openPhoto(before, String(names?.[0] || 'before')), b = await openPhoto(after, String(names?.[1] || 'after')); if (mine !== latest) return; S.sample = null; S.before = a; S.after = b; for (const k of ['before', 'after', 'by']) if (typeof words?.[k] === 'string') S.words[k] = words[k].slice(0, 48); speak(S.lang); changed(); } catch (x) { trouble(x instanceof Trouble ? t(x.key, x.values) : t('failed', { why: x.message })); }
   });
-  if (parent !== window) { parent.postMessage({ type: 'studio:ready' }, '*'); addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) parent.postMessage({ type: 'studio:close' }, '*'); }); }
+  const framed = parent !== window; if (framed) parent.postMessage({ type: 'studio:ready' }, '*');
+  // Escape goes one step back: out of a text field, out of adjusting, and at last back to the editor. While Chinese or Japanese is being typed, Escape
+  // belongs to the input method.
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+    if (/^text$/.test(e.target.type || '')) e.target.blur(); else if (S.mode === 'hand' || S.mode === 'frame' || (S.mode === 'scrub' && !S.sample)) finish(); else if (framed) parent.postMessage({ type: 'studio:close' }, '*');
+  });
   if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 

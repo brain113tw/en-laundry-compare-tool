@@ -11,11 +11,14 @@ export const SHAPES = { story: [9, 16], post: [4, 5], square: [1, 1], wide: [16,
 // Without a match the best guess is: both photos show the thing in the middle, equally large.
 export function centred(before, after) { const k = Math.max(after.w / before.w, after.h / before.h); return [k, 0, (after.w - before.w * k) / 2, 0, k, (after.h - before.h * k) / 2, 0, 0, 1]; }
 
+// The largest crop of these proportions that both photos fill.
+const room = ({ before, after, matrix, aspect }) => largestRect(overlap(after.w, after.h, [[0, 0], [before.w, 0], [before.w, before.h], [0, before.h]].map(p => apply(matrix, p))), aspect, [after.w / 2, after.h / 2]);
+
 // Which part of the After photo to show so that both photos fill the frame. `subject` is where something changed; `view` = { zoom, x, y } is what
 // the person asked for, and wins.
 export function frameFor({ before, after, matrix, aspect, view, subject }) {
-  const quad = [[0, 0], [before.w, 0], [before.w, before.h], [0, before.h]].map(p => apply(matrix, p)), poly = overlap(after.w, after.h, quad), middle = [after.w / 2, after.h / 2], rect = largestRect(poly, aspect, middle);
-  if (!rect || rect.h < after.h * .12) return null;
+  const middle = [after.w / 2, after.h / 2], rect = room({ before, after, matrix, aspect });
+  if (!rect || rect.h < Math.min(after.h, after.w / aspect) * .12) return null;      // hardly anything is on both photos
   const zoom = Math.max(1, Math.min(8, view?.zoom || 1)), start = [rect.x + rect.w / 2, rect.y + rect.h / 2], goal = h => view && view.x != null ? [middle[0] + view.x * after.w, middle[1] + view.y * after.h] : subject ? aim(subject, h) : middle; let best = null;
   // When a photo had to be turned, the largest crop fits in one single place. So give up a little size where that brings the crop much closer to
   // where it should be. At the straight edge of a photo it never does, and the crop simply stops there.
@@ -39,30 +42,46 @@ export function subjectOf({ before, after, matrix }) {
   return { left: crop.x + e.left * crop.w, right: crop.x + e.right * crop.w, top: crop.y + e.top * crop.h, bottom: crop.y + e.bottom * crop.h };
 }
 
-// ---- drawing a photo through a matrix. Turning, zooming and shifting is what a 2D canvas does anyway; perspective needs WebGL.
-let gl = null;
-function perspective(source, sw, sh, toFrame, w, h) {
-  if (!gl) {
-    const c = canvas(1, 1), g = c.getContext('webgl', { premultipliedAlpha: false, preserveDrawingBuffer: true, antialias: false }); if (!g) return null;
-    const shader = (type, code) => { const s = g.createShader(type); g.shaderSource(s, code); g.compileShader(s); return s; }, prog = g.createProgram();
-    g.attachShader(prog, shader(g.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main() { v = p; gl_Position = vec4(p.x * 2.0 - 1.0, 1.0 - p.y * 2.0, 0.0, 1.0); }'));
-    g.attachShader(prog, shader(g.FRAGMENT_SHADER, 'precision highp float; varying vec2 v; uniform mat3 m; uniform sampler2D t; void main() { vec3 q = m * vec3(v, 1.0); vec2 u = q.xy / q.z; gl_FragColor = texture2D(t, clamp(u, 0.0, 1.0)); }'));
-    g.linkProgram(prog); if (!g.getProgramParameter(prog, g.LINK_STATUS)) return null;
-    g.useProgram(prog); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), g.STATIC_DRAW);
-    const p = g.getAttribLocation(prog, 'p'); g.enableVertexAttribArray(p); g.vertexAttribPointer(p, 2, g.FLOAT, false, 0, 0); g.bindTexture(g.TEXTURE_2D, g.createTexture());
-    for (const [k, v] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v);
-    gl = { c, g, m: g.getUniformLocation(prog, 'm') };
+// ---- drawing a photo through a matrix. Turning, zooming and shifting is what a 2D canvas does anyway; perspective needs the graphics card,
+// or, in a browser without one, a little more time.
+const EMPTY = '#dfe4ee', EDGE = .003;                     // behind a transparent photo; how far past its edge a photo is still drawn
+let card;                                                 // undefined: not tried yet, null: there is none
+function graphics() { if (card === undefined || card?.g.isContextLost()) { try { card = start(); } catch (_) { card = null; } } return card; }
+function start() {
+  const c = canvas(1, 1), g = c.getContext('webgl', { premultipliedAlpha: false, preserveDrawingBuffer: true, antialias: false }); if (!g) return null;
+  const shader = (type, code) => { const s = g.createShader(type); g.shaderSource(s, code); g.compileShader(s); return s; }, prog = g.createProgram();
+  g.attachShader(prog, shader(g.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main() { v = p; gl_Position = vec4(p.x * 2.0 - 1.0, 1.0 - p.y * 2.0, 0.0, 1.0); }'));
+  g.attachShader(prog, shader(g.FRAGMENT_SHADER, `precision highp float; varying vec2 v; uniform mat3 m; uniform sampler2D t; void main() { vec3 q = m * vec3(v, 1.0); vec2 u = q.xy / q.z, o = abs(u - 0.5); gl_FragColor = q.z <= 0.0 || max(o.x, o.y) > ${.5 + EDGE} ? vec4(0.0) : vec4(texture2D(t, clamp(u, 0.0, 1.0)).rgb, 1.0); }`));
+  g.linkProgram(prog); if (!g.getProgramParameter(prog, g.LINK_STATUS)) return null;
+  g.useProgram(prog); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), g.STATIC_DRAW);
+  const p = g.getAttribLocation(prog, 'p'); g.enableVertexAttribArray(p); g.vertexAttribPointer(p, 2, g.FLOAT, false, 0, 0); g.bindTexture(g.TEXTURE_2D, g.createTexture());
+  for (const [k, v] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v);
+  return { c, g, m: g.getUniformLocation(prog, 'm') };
+}
+// Both take a small copy of the photo and `t`, which leads from a place in the frame to the place in the photo, both from 0 to 1.
+function onCard({ c, g, m }, small, t, W, H) {
+  c.width = W; c.height = H; g.viewport(0, 0, W, H); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, small);
+  g.uniformMatrix3fv(m, false, new Float32Array([t[0], t[3], t[6], t[1], t[4], t[7], t[2], t[5], t[8]])); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); return g.getError() ? null : c;
+}
+function byPixel(small, t, W, H) {
+  const w = small.width, h = small.height, from = small.getContext('2d').getImageData(0, 0, w, h).data, c = canvas(W, H), g = c.getContext('2d'), image = g.createImageData(W, H), to = image.data;
+  for (let y = 0, o = 0; y < H; y++) for (let x = 0; x < W; x++, o += 4) {
+    const a = (x + .5) / W, b = (y + .5) / H, q = t[6] * a + t[7] * b + t[8], u = (t[0] * a + t[1] * b + t[2]) / q, v = (t[3] * a + t[4] * b + t[5]) / q; if (!(q > 0) || Math.abs(u - .5) > .5 + EDGE || Math.abs(v - .5) > .5 + EDGE) continue;
+    const px = Math.max(0, Math.min(w - 1, u * w - .5)), py = Math.max(0, Math.min(h - 1, v * h - .5)), i = px | 0, j = py | 0, fx = px - i, fy = py - j, p = (j * w + i) * 4, r = i + 1 < w ? 4 : 0, d = j + 1 < h ? w * 4 : 0;
+    for (let n = 0; n < 3; n++) to[o + n] = (from[p + n] * (1 - fx) + from[p + r + n] * fx) * (1 - fy) + (from[p + d + n] * (1 - fx) + from[p + d + r + n] * fx) * fy; to[o + 3] = 255;
   }
-  const { c, g, m } = gl, back = invert(toFrame); if (!back || g.isContextLost()) { gl = null; return null; }
-  // Bring the photo close to its final size first; the graphics card only averages four neighbours.
-  const k = Math.min(1, 1.25 * Math.max(w, h) / Math.max(sw, sh) * Math.max(1, Math.hypot(toFrame[0], toFrame[3]) * Math.max(sw, sh) / Math.max(w, h))), limit = g.getParameter(g.MAX_TEXTURE_SIZE), f = Math.min(k, limit / Math.max(sw, sh)), small = canvas(sw * f, sh * f), s = small.getContext('2d'); s.imageSmoothingQuality = 'high'; s.drawImage(source, 0, 0, small.width, small.height);
-  c.width = Math.round(w); c.height = Math.round(h); g.viewport(0, 0, c.width, c.height); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, small);
-  const t = multiply(scaling(1 / sw, 1 / sh), multiply(back, scaling(w, h))); g.uniformMatrix3fv(m, false, new Float32Array([t[0], t[3], t[6], t[1], t[4], t[7], t[2], t[5], t[8]])); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
-  return g.getError() ? null : c;
+  g.putImageData(image, 0, 0); return c;
+}
+function perspective(photo, toFrame, w, h) {
+  const back = invert(toFrame); if (!back) return null; const W = Math.round(w), H = Math.round(h), long = Math.max(photo.w, photo.h), gpu = graphics();
+  // Bring the photo close to its final size first; after that only four neighbours are averaged.
+  const k = Math.min(1, 1.25 * Math.max(Math.max(W, H) / long, Math.hypot(toFrame[0], toFrame[3])), gpu ? gpu.g.getParameter(gpu.g.MAX_TEXTURE_SIZE) / long : 1), small = canvas(photo.w * k, photo.h * k), s = small.getContext('2d');
+  s.fillStyle = EMPTY; s.fillRect(0, 0, small.width, small.height); s.imageSmoothingQuality = 'high'; s.drawImage(photo.source, 0, 0, small.width, small.height);
+  const t = multiply(scaling(1 / photo.w, 1 / photo.h), multiply(back, scaling(w, h))); return (gpu && onCard(gpu, small, t, W, H)) || byPixel(small, t, W, H);
 }
 
 export function place(ctx, photo, toFrame, w, h) {
-  const bent = Math.abs(toFrame[6]) > 1e-9 || Math.abs(toFrame[7]) > 1e-9, drawn = bent && perspective(photo.source, photo.w, photo.h, toFrame, w, h);
+  const bent = Math.abs(toFrame[6]) > 1e-9 || Math.abs(toFrame[7]) > 1e-9, drawn = bent && perspective(photo, toFrame, w, h);
   if (drawn) { ctx.drawImage(drawn, 0, 0, w, h); return; }
   const [a, b, c, d, e, f] = toFrame; ctx.save(); ctx.imageSmoothingQuality = 'high'; ctx.transform(a, d, b, e, c, f); ctx.drawImage(photo.source, 0, 0, photo.w, photo.h); ctx.restore();
 }
@@ -88,7 +107,7 @@ function signature(g, words, w, h) {
 // Both pictures, ready to be shown one through the other. The words come on separate sheets, because not every reveal treats them alike.
 export function compose({ before, after, matrix, crop, w, h, words = {}, look = {} }) {
   const sheet = paint => { const c = canvas(w, h); paint(c.getContext('2d')); return c; }, toFrame = [w / crop.w, 0, -crop.x * w / crop.w, 0, h / crop.h, -crop.y * h / crop.h, 0, 0, 1];
-  const photo = (p, m) => sheet(g => { g.fillStyle = '#dfe4ee'; g.fillRect(0, 0, w, h); place(g, p, m, w, h); });
+  const photo = (p, m) => sheet(g => { g.fillStyle = EMPTY; g.fillRect(0, 0, w, h); place(g, p, m, w, h); });
   return { A: photo(before, multiply(toFrame, matrix)), B: photo(after, toFrame), tagA: sheet(g => tag(g, words.before, true, w, h, look)), tagB: sheet(g => tag(g, words.after, false, w, h, look)), sign: words.by ? sheet(g => signature(g, words.by, w, h)) : null };
 }
 
@@ -99,9 +118,15 @@ export function differences(A, B, cols = 24, rows = 24) {
   const top = Math.max(...d) || 1; return { cols, rows, d: d.map(v => v / top) };
 }
 
-// Before and After next to each other or on top of each other, whichever cuts away less: the plain picture.
-export function sideBySide({ before, after, matrix, w, h, words = {}, view, subject }) {
-  const gap = Math.max(2, Math.round(Math.min(w, h) * .008)), ways = [[Math.round((w - gap) / 2), h], [w, Math.round((h - gap) / 2)]].map(([pw, ph]) => ({ pw, ph, crop: frameFor({ before, after, matrix, aspect: pw / ph, view, subject }) })).filter(o => o.crop).sort((p, q) => q.crop.w * q.crop.h - p.crop.w * p.crop.h);
-  if (!ways.length) return null; const { pw, ph, crop } = ways[0], x = w - pw, y = h - ph, c = canvas(w, h), g = c.getContext('2d'), { A, B, tagA, tagB } = compose({ before, after, matrix, crop, w: pw, h: ph, words: { before: words.before, after: words.after }, look: { unit: Math.min(Math.min(w, h), Math.min(pw, ph) * 1.7), tall: h / w > 1.6 } });
+// The plain picture: Before and After next to each other or on top of each other, whichever cuts away clearly less. That is decided by proportions
+// alone, so that the preview, "Move the crop" and the saved file, all of different sizes, always agree.
+const GAP = .008;
+export function halves({ before, after, matrix, aspect }) {
+  const gap = GAP * Math.min(aspect, 1), shows = a => { const r = room({ before, after, matrix, aspect: a }); return r ? r.w * r.h : 0; }, beside = (aspect - gap) / 2, above = aspect / ((1 - gap) / 2), stacked = shows(above) > shows(beside) * 1.03;
+  return { stacked, aspect: stacked ? above : beside };
+}
+export function sideBySide({ before, after, matrix, aspect, w, h, words = {}, view, subject }) {
+  const { stacked } = halves({ before, after, matrix, aspect }), gap = Math.max(2, Math.round(Math.min(w, h) * GAP)), pw = stacked ? w : Math.round((w - gap) / 2), ph = stacked ? Math.round((h - gap) / 2) : h, crop = frameFor({ before, after, matrix, aspect: pw / ph, view, subject });
+  if (!crop) return null; const x = w - pw, y = h - ph, c = canvas(w, h), g = c.getContext('2d'), { A, B, tagA, tagB } = compose({ before, after, matrix, crop, w: pw, h: ph, words: { before: words.before, after: words.after }, look: { unit: Math.min(Math.min(w, h), Math.min(pw, ph) * 1.7), tall: h / w > 1.6 } });
   g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); for (const [layer, u, v] of [[A, 0, 0], [tagA, 0, 0], [B, x, y], [tagB, x, y]]) g.drawImage(layer, u, v); signature(g, words.by, w, h); return c;
 }

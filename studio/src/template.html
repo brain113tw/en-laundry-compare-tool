@@ -29,7 +29,7 @@
     <label class="tongue"><span class="gone" data-t="language">Language</span><select id="language"></select></label>
     <a class="star" href="https://github.com/brain113tw/en-laundry-compare-tool" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#star"/></svg><span data-t="starShort">Star</span></a>
   </header>
-  <div class="hello" id="hello"><h1 id="headline">Go on, scrub the bear.</h1><p data-t="pitch">Then do it with your own two photos. You get a video, a GIF or a slider for your website. Nothing is uploaded.</p></div>
+  <div class="hello" id="hello"><h1 id="headline">Go on, scrub the bear.</h1><p class="long" data-t="pitch">Then do it with your own two photos. You get a video, a GIF or a slider for your website. Nothing is uploaded.</p><p class="short" data-t="pitchShort">Then use your own photos. Nothing is uploaded.</p></div>
   <div class="yard" id="yard">
     <svg class="rope" id="rope" aria-hidden="true"><path/></svg>
     <div class="print" id="print">
@@ -39,11 +39,11 @@
   </div>
   <p class="hint" id="hint" role="status"></p>
   <div class="deck">
-    <div class="tools" id="playTools"><button type="button" id="play" class="round"></button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Time"><button type="button" id="scrubIt" class="pill" data-t="scrubIt">Scrub it yourself</button><button type="button" id="frameIt" class="pill" data-t="frame" hidden>Move the crop</button><button type="button" id="mine" class="pill strong">Use my photos</button></div>
+    <div class="tools" id="playTools"><button type="button" id="play" class="round"></button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Time"><button type="button" id="scrubIt" class="pill">Scrub it yourself</button><button type="button" id="frameIt" class="pill" data-t="frame" hidden>Move the crop</button><button type="button" id="mine" class="pill strong">Use my photos</button></div>
     <div class="tools" id="editTools" hidden><span id="handTools"><button type="button" class="pill" data-hand="turn,-0.5" data-t="turnLeft"></button><button type="button" class="pill" data-hand="turn,0.5" data-t="turnRight"></button><button type="button" class="pill" data-hand="zoom,0.99" data-t="tinier"></button><button type="button" class="pill" data-hand="zoom,1.01" data-t="bigger"></button></span><button type="button" id="editReset" class="pill" data-t="reset"></button><button type="button" id="editDone" class="pill strong" data-t="done"></button></div>
   </div>
 </main>
-<aside class="panel">
+<aside class="panel" id="panel">
   <section>
     <h2 data-t="photos">Your two photos</h2>
     <div class="line" id="line">
@@ -83,7 +83,7 @@
     <p data-t="honest"></p>
     <p id="editorLink"><a href="index.html" data-t="editor"></a></p>
   </footer>
-  <div class="go"><div class="result" id="result" hidden><p id="resultNote" role="status"></p><p class="row"><button type="button" class="pill plain" id="share" data-t="share" hidden></button><button type="button" class="pill plain" id="copyCode" data-t="copyCode" hidden></button></p><p class="thanks"><span data-t="star"></span> <a href="https://github.com/brain113tw/en-laundry-compare-tool" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#star"/></svg><b data-t="starIt"></b></a></p></div><button type="button" id="save"><span id="saveWord"></span><i id="bar"></i></button><button type="button" id="stop" class="pill plain" data-t="stop" hidden></button><p class="trouble" id="trouble" role="alert"></p></div>
+  <div class="go" id="go"><div class="result" id="result" hidden><p id="resultNote" role="status"></p><p class="row"><button type="button" class="pill plain" id="share" data-t="share" hidden></button><button type="button" class="pill plain" id="copyCode" data-t="copyCode" hidden></button></p><p class="thanks"><span data-t="star"></span> <a href="https://github.com/brain113tw/en-laundry-compare-tool" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#star"/></svg><b data-t="starIt"></b></a></p></div><button type="button" id="hop"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="down" d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle class="down" cx="16" cy="7" r="2.500"/><circle class="down" cx="8" cy="17" r="2.500"/><path class="up" d="M12 19V6M6 11.500L12 5.500l6 6"/></svg></button><button type="button" id="save"><span id="saveWord"></span><i id="bar"></i></button><button type="button" id="stop" class="pill plain" data-t="stop" hidden></button><p class="trouble" id="trouble" role="alert"></p></div>
 </aside>
 <script type="application/json" id="samples">{{samples}}</script>
 <script>{{script}}</script>

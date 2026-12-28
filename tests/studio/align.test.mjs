@@ -1,5 +1,5 @@
 // Lining up photos, checked against answers that are known because the second picture was made from the first.
-//   node --test tests/studio/
+//   node --test "tests/studio/*.test.mjs"
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { align } from '../../studio/src/align.js';
