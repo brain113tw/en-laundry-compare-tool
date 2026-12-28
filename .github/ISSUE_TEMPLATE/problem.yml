@@ -1,0 +1,21 @@
+name: Something does not work / 回報問題
+description: Tell us your browser and what you did. 告訴我們你的瀏覽器，以及你做了什麼。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not attach photos of customers or other people. The bear in the page is usually enough to show a problem.
+        請不要附上客人或其他人的照片，頁面裡的熊通常就能重現問題。
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device / 瀏覽器與裝置
+      placeholder: Safari on an iPhone / iPhone 的 Safari
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: What did you do, and what happened? / 你做了什麼？發生了什麼事？
+    validations:
+      required: true

@@ -1,8 +1,8 @@
 # 第三方元件聲明 / Third-party software in this folder
 
-**中文摘要**：這個資料夾的 `heic-decoder.html` 內含一個第三方元件 libheif-js 1.23.5，用來在 Chrome、Edge 這類不能直接顯示 HEIC 的瀏覽器裡解碼 iPhone 的 HEIC 照片。它採用 LGPL-3.0 授權，原樣收錄、沒有修改，授權全文在同資料夾的 `LICENSE-libheif-js.txt`。本專案其餘檔案都不含第三方程式碼。
+**中文摘要**：這個資料夾的 `heic-decoder.html` 內含一個第三方元件 libheif-js 1.23.5，用來在 Chrome、Edge 這類不能直接顯示 HEIC 的瀏覽器裡解碼 iPhone 的 HEIC 照片。它採用 LGPL-3.0 授權，原樣收錄、沒有修改，授權全文在同資料夾的 `LICENSE-libheif-js.txt`。其他第三方內容列在本文件後面：imagetracerjs（v6.5）與標題字型 Archivo（v7.0）。
 
-`heic-decoder.html` contains one third-party component. Nothing else in this repository is third-party code.
+`heic-decoder.html` contains one third-party component. The other third-party parts of this repository are listed further down: imagetracerjs and the font Archivo.
 
 | | |
 |---|---|
@@ -48,3 +48,17 @@ The only code of this project inside `heic-decoder.html` is the small glue scrip
 Source: https://github.com/jankovicsandras/imagetracerjs
 
 How it is used: the page sends the pixels of the chosen image to vendor/vector-worker.js with postMessage, and gets the SVG string back. The worker is loaded from the same site (worker-src 'self'); the page policy keeps connect-src 'none', so neither the page nor the worker can send data anywhere. tests/check_vector.py checks the conversion in Chromium and WebKit.
+
+## Archivo（v7.0 新增的標題字型）
+
+**中文摘要**：`studio.html` 的標題與標籤使用字型 Archivo，採 SIL Open Font License 1.1 授權。只取英文、數字與常用符號的子集，字重與字寬固定成需要的範圍，並依授權的保留名稱慣例改名為「Studio Label」。字型檔是 `studio/assets/label.woff2`，也內嵌在 `studio.html` 裡；授權全文在 `studio/assets/label-LICENSE.txt`。
+
+| | |
+|---|---|
+| Component | Archivo, a typeface by Omnibus-Type |
+| Licence | SIL Open Font License 1.1. Full text: `studio/assets/label-LICENSE.txt` |
+| Changes | Reduced to Latin letters, digits and common signs, limited to the weights and the width the page uses, converted to WOFF2, renamed to "Studio Label" |
+
+Source: https://github.com/Omnibus-Type/Archivo
+
+The sample pictures in `studio/assets` and everything in `docs/media` were made for this repository by the scripts in `studio/samples` and `tools`. They contain no third-party models, textures or photos.

@@ -165,7 +165,7 @@
   {
    "test": "Share sends a JPG file to the share sheet",
    "passed": true,
-   "detail": "{'n': 'a_before_compare.jpg', 't': 'image/jpeg', 's': 132957}"
+   "detail": "{'n': 'a_before_compare.jpg', 't': 'image/jpeg', 's': 132838}"
   },
   {
    "test": "Share button is hidden when the browser has no Web Share",
@@ -175,7 +175,7 @@
   {
    "test": "Ctrl+V of an image adds a photo with a readable name",
    "passed": true,
-   "detail": "['貼上_20261215_233657_1.png']"
+   "detail": "['貼上_20261227_143118_1.png']"
   },
   {
    "test": "Pasting plain text is left alone",
@@ -265,7 +265,7 @@
   {
    "test": "Mobile: the preview canvas starts within the first screen",
    "passed": true,
-   "detail": "476"
+   "detail": "474"
   },
   {
    "test": "Mobile: no horizontal scrolling",

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="{{policy}}">
+<meta name="referrer" content="no-referrer">
+<title>Before/After Studio</title>
+<meta name="description" content="Turn two photos into a before and after video, GIF or website slider. The photos are lined up automatically. Everything happens in your browser; nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Go on, scrub the bear.">
+<meta property="og:description" content="Two photos in, a before and after video out. Free, open source, and nothing is uploaded.">
+<meta property="og:url" content="https://brain113tw.github.io/en-laundry-compare-tool/studio.html">
+<meta property="og:image" content="https://brain113tw.github.io/en-laundry-compare-tool/docs/media/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2536c4">
+<link rel="icon" href="{{icon}}">
+<style>{{style}}</style>
+</head>
+<body>
+<svg class="gone" aria-hidden="true">
+  <defs><linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#ffdf9e"/><stop offset=".48" stop-color="#f0bd68"/><stop offset=".52" stop-color="#d99a45"/><stop offset="1" stop-color="#c07f2f"/></linearGradient></defs>
+  <symbol id="peg" viewBox="0 0 24 66"><path d="M6 2h12v40l-1.500 22h-3.200L12 47l-1.300 17H7.500L6 42z" fill="url(#wood)"/><path d="M12 3v42" stroke="#8a5618" stroke-width="1"/><path d="M6.500 14.500q5.500 4 11 0" fill="none" stroke="#8a5618" stroke-width="1.200"/><g stroke-linecap="round" stroke-width="2.600"><path d="M3.500 25h17M3.500 28.800h17M3.500 32.600h17" stroke="#7f88a8"/><path d="M4 24.400h9M4 28.200h9M4 32h9" stroke="#e6eaf6" stroke-width="1"/></g></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.600l2.900 5.900 6.500.900-4.700 4.600 1.100 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.400l6.500-.9z"/></symbol>
+</svg>
+<main class="field">
+  <header class="bar">
+    <span class="name"><svg aria-hidden="true"><use href="#peg"/></svg><b data-t="title">Before/After Studio</b></span>
+    <label class="tongue"><span class="gone" data-t="language">Language</span><select id="language"></select></label>
+    <a class="star" href="https://github.com/brain113tw/en-laundry-compare-tool" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#star"/></svg><span data-t="starShort">Star</span></a>
+  </header>
+  <div class="hello" id="hello"><h1 id="headline">Go on, scrub the bear.</h1><p class="long" data-t="pitch">Then do it with your own two photos. You get a video, a GIF or a slider for your website. Nothing is uploaded.</p><p class="short" data-t="pitchShort">Then use your own photos. Nothing is uploaded.</p></div>
+  <div class="yard" id="yard">
+    <svg class="rope" id="rope" aria-hidden="true"><path/></svg>
+    <div class="print" id="print">
+      <canvas id="stage" tabindex="0" role="img"></canvas>
+      <svg class="peg left" aria-hidden="true"><use href="#peg"/></svg><svg class="peg right" aria-hidden="true"><use href="#peg"/></svg>
+    </div>
+  </div>
+  <p class="hint" id="hint" role="status"></p>
+  <div class="deck">
+    <div class="tools" id="playTools"><button type="button" id="play" class="round"></button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Time"><button type="button" id="scrubIt" class="pill">Scrub it yourself</button><button type="button" id="frameIt" class="pill" data-t="frame" hidden>Move the crop</button><button type="button" id="mine" class="pill strong">Use my photos</button></div>
+    <div class="tools" id="editTools" hidden><span id="handTools"><button type="button" class="pill" data-hand="turn,-0.5" data-t="turnLeft"></button><button type="button" class="pill" data-hand="turn,0.5" data-t="turnRight"></button><button type="button" class="pill" data-hand="zoom,0.99" data-t="tinier"></button><button type="button" class="pill" data-hand="zoom,1.01" data-t="bigger"></button></span><button type="button" id="editReset" class="pill" data-t="reset"></button><button type="button" id="editDone" class="pill strong" data-t="done"></button></div>
+  </div>
+</main>
+<aside class="panel" id="panel">
+  <section>
+    <h2 data-t="photos">Your two photos</h2>
+    <div class="line" id="line">
+      <svg class="rope" aria-hidden="true"><path/></svg>
+      <button type="button" class="slot" id="slotBefore"><canvas width="300" height="240"></canvas><span class="ask"><b data-t="choose"></b><small data-t="chooseHint"></small></span><i></i><svg class="peg left" aria-hidden="true"><use href="#peg"/></svg><svg class="peg right" aria-hidden="true"><use href="#peg"/></svg></button>
+      <button type="button" class="slot" id="slotAfter"><canvas width="300" height="240"></canvas><span class="ask"><b data-t="choose"></b><small data-t="chooseHint"></small></span><i></i><svg class="peg left" aria-hidden="true"><use href="#peg"/></svg><svg class="peg right" aria-hidden="true"><use href="#peg"/></svg></button>
+    </div>
+    <p class="row"><button type="button" class="text" id="swap" data-t="swap"></button><span class="push" data-t="orTry"></span><button type="button" class="text" data-sample="bear" data-t="bear"></button><button type="button" class="text" data-sample="patio" data-t="patio"></button></p>
+    <p class="note" id="sampleNote" data-t="rendered"></p>
+    <input type="file" id="pickBefore" accept="image/*,.heic,.heif" multiple hidden><input type="file" id="pickAfter" accept="image/*,.heic,.heif" multiple hidden>
+  </section>
+  <section>
+    <h2 data-t="lineup">Line up the photos</h2>
+    <p class="row"><label class="switch"><input type="checkbox" id="auto" checked><i></i><span data-t="auto"></span></label><button type="button" class="text push" id="byHand" data-t="byHand"></button></p>
+    <p class="note" id="matchNote" role="status"></p>
+  </section>
+  <section>
+    <h2 data-t="reveal">How it changes</h2>
+    <div class="tiles" id="effects" role="radiogroup"></div>
+    <div class="segments" id="speed" role="radiogroup"></div>
+  </section>
+  <section>
+    <h2 data-t="shape">Shape</h2>
+    <div class="shapes" id="shapes" role="radiogroup"></div>
+  </section>
+  <section>
+    <h2 data-t="wordsTitle">Words on the picture</h2>
+    <div class="fields"><label><span data-t="label1"></span><input id="word1" maxlength="24" autocomplete="off"></label><label><span data-t="label2"></span><input id="word2" maxlength="24" autocomplete="off"></label><label class="wide"><span data-t="by"></span><input id="wordBy" maxlength="48" autocomplete="off"></label></div>
+    <p class="note" data-t="none"></p>
+  </section>
+  <section>
+    <h2 data-t="save">Save as</h2>
+    <div class="kinds" id="kinds" role="radiogroup"></div>
+  </section>
+  <footer>
+    <p><b data-t="safeTitle"></b> <span data-t="safe"></span></p>
+    <p data-t="honest"></p>
+    <p id="editorLink"><a href="index.html" data-t="editor"></a></p>
+  </footer>
+  <div class="go" id="go"><div class="result" id="result" hidden><p id="resultNote" role="status"></p><p class="row"><button type="button" class="pill plain" id="share" data-t="share" hidden></button><button type="button" class="pill plain" id="copyCode" data-t="copyCode" hidden></button></p><p class="thanks"><span data-t="star"></span> <a href="https://github.com/brain113tw/en-laundry-compare-tool" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#star"/></svg><b data-t="starIt"></b></a></p></div><button type="button" id="hop"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="down" d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle class="down" cx="16" cy="7" r="2.500"/><circle class="down" cx="8" cy="17" r="2.500"/><path class="up" d="M12 19V6M6 11.500L12 5.500l6 6"/></svg></button><button type="button" id="save"><span id="saveWord"></span><i id="bar"></i></button><button type="button" id="stop" class="pill plain" data-t="stop" hidden></button><p class="trouble" id="trouble" role="alert"></p></div>
+</aside>
+<script type="application/json" id="samples">{{samples}}</script>
+<script>{{script}}</script>
+</body>
+</html>
